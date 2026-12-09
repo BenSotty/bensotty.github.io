@@ -1,6 +1,4 @@
 
-# Prise en charge
-
 ## Tout public
 
 Une prise en charge adaptée à chaque âge et à chaque motif de consultation.

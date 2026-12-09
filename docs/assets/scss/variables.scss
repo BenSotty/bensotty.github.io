@@ -22,6 +22,15 @@ $white: #FAF9F6;
 $dark: #242424;
 $text-light: #6b6b6b;
 
+// Links: white-background contrast >= 4.5:1 (WCAG AA)
+$link-color: $primary-700;
+$link-hover-color: $primary-800;
+
+// Cards and shadows
+$box-shadow: 0 .25rem 1rem rgba($dark, .08);
+$card-border-width: 0;
+$card-border-radius: 1rem;
+
 // Icons
 $bootstrap-icons-font-dir: "bootstrap-icons/font/fonts";
 

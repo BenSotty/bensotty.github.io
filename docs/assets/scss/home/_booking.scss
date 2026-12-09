@@ -2,6 +2,21 @@
   .card {
     .card-img-top {
       overflow: hidden;
+
+      > img {
+        object-fit: cover;
+      }
+    }
+
+    .booking-infos li {
+      display: flex;
+      align-items: flex-start;
+      gap: .625rem;
+
+      .bi {
+        color: $primary;
+        line-height: inherit;
+      }
     }
   }
 }

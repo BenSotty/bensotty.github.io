@@ -1,6 +1,4 @@
 
-# Approche
-
 ## Vous écouter avant tout
 
 Je prends le temps de vous écouter pour comprendre le motif qui vous amène à consulter, son impact sur votre vie et vos attentes concernant la consultation. Cet échange est fondamental pour adapter ma prise en charge à votre situation, à vos préférences, vous conseiller efficacement et élaborer un plan de suivi.

@@ -1,6 +1,4 @@
 
-# Formation
-
 ## Diplôme d'Ostéopathe
 
 Je suis diplômé de l'Institut d'Ostéopathie Rennes-Bretagne.

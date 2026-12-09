@@ -24,6 +24,11 @@ ul {
   padding-left: 1rem;
 }
 
+// Comfortable line length for long texts
+.home-about-me p {
+  max-width: 70ch;
+}
+
 .round-section-picture {
   width: 10rem;
   height: 10rem;

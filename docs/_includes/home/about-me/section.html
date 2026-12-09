@@ -25,6 +25,9 @@
     {% endif %}
   </div>
   <div class="col-12 col-md-8 col-xl-9">
+    {% if include.title %}
+      {% include section-title.html title=include.title %}
+    {% endif %}
     {% if include.text_type == "expandable" %}
       <div class="expandable-text-list">
         {{ include.text | markdownify }}

@@ -1,12 +1,9 @@
-<section id="{{ page.sections.booking.id }}" class="booking py-5 bg-gray-200">
+<section id="{{ page.sections.booking.id }}" class="booking py-5 bg-primary-50">
 
   <div class="container-xxl">
     <div class="row">
       <div class="col">
-        {%
-          include heading-with-blur-line.html
-          title=page.sections.booking.title
-          class="mb-4" bg-color="gray-200" %}
+        {% include section-title.html title=page.sections.booking.title %}
       </div>
     </div>
     <div class="row g-4">

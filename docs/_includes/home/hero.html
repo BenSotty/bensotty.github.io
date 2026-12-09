@@ -1,36 +1,61 @@
 <section class="home-hero position-relative">
-  <div class="ratio ratio-4x3 d-sm-none">
-      <img
-      src="{{ '/assets/images/hero/cabinet-saint-gregoire-md-4x3.webp' | relative_url }}"
-      alt="Photo de cabinet d'ostéopathie"
-    />
+  <div class="home-hero-media">
+    <div class="ratio ratio-4x3 d-sm-none">
+        <img
+        src="{{ '/assets/images/hero/cabinet-saint-gregoire-md-4x3.webp' | relative_url }}"
+        alt="Photo de cabinet d'ostéopathie"
+      />
+    </div>
+    <div class="ratio ratio-16x9 d-none d-sm-block d-lg-none">
+        <img
+        src="{{ '/assets/images/hero/cabinet-saint-gregoire-lg-16x9.webp' | relative_url }}"
+        alt="Photo de cabinet d'ostéopathie"
+      />
+    </div>
+    <div class="ratio ratio-21x9 d-none d-lg-block">
+        <img
+        src="{{ '/assets/images/hero/cabinet-saint-gregoire-xxl-21x9.webp' | relative_url }}"
+        alt="Photo de cabinet d'ostéopathie"
+      />
+    </div>
+    <div class="home-hero-overlay position-absolute top-0 end-0 start-0 bottom-0 z-1"></div>
   </div>
-  <div class="ratio ratio-16x9 d-none d-sm-block d-lg-none">
-      <img
-      src="{{ '/assets/images/hero/cabinet-saint-gregoire-lg-16x9.webp' | relative_url }}"
-      alt="Photo de cabinet d'ostéopathie"
-    />
-  </div>
-  <div class="ratio ratio-21x9 d-none d-lg-block">
-      <img
-      src="{{ '/assets/images/hero/cabinet-saint-gregoire-xxl-21x9.webp' | relative_url }}"
-      alt="Photo de cabinet d'ostéopathie"
-    />
-  </div>
-  <div class="home-hero-overlay bg-white position-absolute top-0 end-0 start-0 bottom-0 z-1"></div>
-  <div class="home-hero-text position-absolute top-0 end-0 start-0 bottom-0 z-2">
-    <div class="d-flex flex-column justify-content-center align-items-center w-100 h-100 gap-0 gap-sm-2 gap-md-3 gap-lg-4">
-      {% include logo.html class="text-center fs-2 mb-1" %}
-      <p class="mb-1 text-center">Prise en charge généraliste</p>
-      <p class="mb-1 text-center">
-        <span class="d-md-none">À</span><span class="d-none d-md-inline">Consultation à</span> domicile
-      </p>
-      <p class="mb-1 text-center">
-        <span class="d-md-none">En cabinet à </span>
-        <span class="d-none d-md-inline">Consultation en cabinet à </span>
-        <span>Rennes, Saint-Grégoire et Romillé</span>
-      </p>
-      {% include booking-button.html class="btn-primary btn-responsive" %}
+  <div class="home-hero-text">
+    <div class="container-xxl h-100 px-lg-5">
+      <div class="d-flex flex-column justify-content-center align-items-center align-items-lg-start text-center text-lg-start h-100 gap-2 gap-md-3">
+        <h1 class="logo m-0">
+          <span class="logo-name d-block">Benjamin Sotty</span>
+          <span class="logo-function d-block text-uppercase">Ostéopathe</span>
+        </h1>
+        <p class="home-hero-subtitle m-0">Prise en charge généraliste</p>
+        <ul class="home-hero-places list-unstyled p-0 m-0 d-flex flex-column align-items-center align-items-lg-start gap-1">
+          <li class="d-flex align-items-center gap-2">
+            <i class="bi bi-house-heart text-primary-700" aria-hidden="true"></i>
+            <span><span class="d-none d-md-inline">Consultation à</span><span class="d-md-none">À</span> domicile</span>
+          </li>
+          <li class="d-flex align-items-center gap-2">
+            <i class="bi bi-geo-alt text-primary-700" aria-hidden="true"></i>
+            <span>
+              <span class="d-none d-md-inline">Consultation en cabinet à</span><span class="d-md-none">En cabinet à</span>
+              Rennes, Saint-Grégoire et Romillé
+            </span>
+          </li>
+        </ul>
+        <a class="home-hero-rating link-dark link-underline-opacity-0 d-inline-flex align-items-center gap-2" href="#{{ page.sections.reviews.id }}">
+          <span class="fw-bold">{{ site.data.reviews.stars }},0</span>
+          {% include home/reviews/review-stars.html stars=site.data.reviews.stars class="d-inline-block" noNumber=true %}
+          <span class="text-small text-gray-700">· {{ site.data.reviews.total }} avis Google</span>
+        </a>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-1">
+          {% include booking-button.html class="btn-primary btn-responsive" %}
+          <a role="button" class="booking-cta btn btn-outline-primary btn-responsive rounded-pill px-4" href="tel:{{ site.data.me.phone_international }}" data-booking-at="hero-tel">
+            <div class="d-flex align-items-center gap-2 pe-none">
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              <span>Appeler</span>
+            </div>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

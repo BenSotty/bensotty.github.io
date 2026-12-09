@@ -2,11 +2,12 @@
   <div class="container-xxl">
     <div class="row">
       <div class="col">
-        {% include
-            heading-with-blur-line.html
-            title="Avis de patients"
-            class="mb-4"
-        %}
+        {% include section-title.html title="Avis de patients" class="mb-2" %}
+        <div class="d-flex flex-row align-items-center gap-2 mb-4">
+          <span class="fw-bold">{{ site.data.reviews.stars }},0</span>
+          {% include home/reviews/review-stars.html stars=site.data.reviews.stars class="d-inline-block" noNumber=true %}
+          <span class="text-gray-700">· {{ site.data.reviews.total }} avis Google</span>
+        </div>
       </div>
     </div>
     <div class="row g-4">
@@ -28,11 +29,6 @@
     </div>
     <div class="row mt-4">
       <div class="col-12 text-end">
-        <div class="display-flex flex-row text-gray-600 ">
-          <span>{{ site.data.reviews.stars }},0</span>
-           <span>{% include home/reviews/review-stars.html stars=site.data.reviews.stars class="d-inline-block mb-2" noNumber=true %}</span>
-           <span>({{ site.data.reviews.total }})</span>
-        </div>
         {% include write-review-button.html %}
         <p class="mt-2 text-small text-gray-600">
           Ces témoignages sont issus de la fiche <a href="{{ site.data.me.google }}" target="_blank">Google de Benjamin Sotty.</a>

@@ -3,8 +3,13 @@
     min-height: 200px;
   }
 
+  .ratio > img {
+    object-fit: cover;
+  }
+
+  // Light veil over the picture, at every size
   .home-hero-overlay {
-    opacity: 0.8;
+    background-color: rgba($white, .85);
   }
 
   .home-hero-text {
@@ -19,8 +24,55 @@
       line-height: 2rem;
     }
 
-    p {
+    .home-hero-subtitle {
       @include font-size(1.18rem);
+      font-weight: 500;
+    }
+  }
+
+  // Below md, the text sets the hero height and the picture covers it
+  @include media-breakpoint-down(md) {
+    .home-hero-media {
+      position: absolute;
+      inset: 0;
+
+      // The picture fills the hero instead of setting its height
+      .ratio {
+        height: 100%;
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+
+    .home-hero-text {
+      position: relative;
+      z-index: 2;
+      padding: 3rem 0;
+    }
+  }
+
+  // From md, the picture ratio sets the hero height and the text is laid over it
+  @include media-breakpoint-up(md) {
+    .home-hero-text {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 0;
+    }
+  }
+
+  // Text on the left, picture visible on the right
+  @include media-breakpoint-up(lg) {
+    .home-hero-overlay {
+      background-color: transparent;
+      background-image: linear-gradient(
+        to right,
+        rgba($white, .95) 0%,
+        rgba($white, .85) 40%,
+        rgba($white, 0) 75%
+      );
     }
   }
 }

@@ -6,19 +6,40 @@
     @include button-size($btn-padding-y-sm, $btn-padding-x-sm, $btn-font-size-sm, $btn-border-radius-sm);
   }
 
+  // Darker green so white text keeps a >= 4.5:1 contrast (WCAG AA)
   &.btn-primary {
-    color: $white;
+    @include button-variant(
+      $primary-700,
+      $primary-700,
+      $color: $white,
+      $hover-background: $primary-800,
+      $hover-border: $primary-800,
+      $hover-color: $white,
+      $active-background: $primary-900,
+      $active-border: $primary-900,
+      $active-color: $white
+    );
+  }
+
+  &.btn-outline-primary {
+    @include button-outline-variant(
+      $primary-700,
+      $color-hover: $white,
+      $active-background: $primary-800,
+      $active-border: $primary-800,
+      $active-color: $white
+    );
   }
 
   &.btn-white {
     background-color: $white;
-    color: $primary;
+    color: $primary-700;
 
     &:hover,
     &:active,
     &:focus {
       background-color: $white;
-      color: $primary;
+      color: $primary-800;
     }
   }
 }
