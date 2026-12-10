@@ -1,42 +1,40 @@
 
 ## Tout public
 
-Une prise en charge adaptée à chaque âge et à chaque motif de consultation.
+Du nourrisson à la personne âgée, chaque consultation s’adapte à votre âge et à votre motif.
 
-J’accompagne les personnes de tout âge pour différents motifs de consultation, notamment les douleurs articulaires ou musculaires, qu’elles concernent le dos, le cou ou les membres.
-
-Les consultations peuvent également concerner certaines situations telles que les troubles du transit, les maux de tête d’origine cervicale ou encore les difficultés liées à la mastication.
+Vous pouvez me consulter pour des douleurs articulaires ou musculaires, qu’elles touchent le dos, le cou ou les membres. Je reçois aussi des patients pour des maux de tête d’origine cervicale, des troubles du transit ou des difficultés liées à la mastication.
 
 ## Personne âgée
 
-L’accompagnement vise à améliorer votre confort et préserver votre autonomie.
+Préserver votre confort et votre autonomie au quotidien.
 
-J’accompagne les personnes âgées en tenant compte des changements liés au vieillissement, des antécédents de santé, des traitements en cours et de la mobilité de chacun. Les motifs de consultation peuvent notamment concerner des douleurs articulaires, musculaires ou certaines gênes comme des difficultés de déglutition ou trouble du transit pouvant affecter l'autonomie.
+Je tiens compte des changements liés à l’âge, de vos antécédents de santé, de vos traitements et de votre mobilité. Vous pouvez me consulter pour des douleurs articulaires ou musculaires, ou pour des gênes qui limitent votre autonomie, comme certains troubles du transit. En cas de difficultés à avaler, j’interviens en complément du suivi de votre médecin ou de votre orthophoniste.
 
-Lors de ma formation, j'ai notamment eu l'occasion d'exercer au sein de l'[Unité de Soins de Longue Durée de la Tauvrais](https://www.chu-rennes.fr/patients-visiteurs/accompagnement-et-soins-des-personnes-agees/usld-la-tauvrais-440.html){:target="_blank"}. Cette expérience m'a permis de développer un toucher et une écoute adaptés à des patients âgés atteints de troubles sévères.
+Pendant ma formation, j’ai exercé à l’[Unité de soins de longue durée de la Tauvrais](https://www.chu-rennes.fr/patients-visiteurs/accompagnement-et-soins-des-personnes-agees/usld-la-tauvrais-440.html){:target="_blank"}. J’y ai appris à adapter mon toucher et mon écoute à des patients âgés atteints de troubles sévères.
 
 ## Femme enceinte et post-partum
 
-La prise en charge s’adapte aux transformations de votre corps pendant et après la grossesse.
+Un suivi qui s’adapte aux transformations de votre corps, pendant et après la grossesse.
 
-Je reçois les femmes enceintes confrontées à des douleurs liées aux transformations physiques de la grossesse, notamment au niveau du bassin et des douleurs type sciatique. Il est important de prendre en charge ces douleurs car elles réduisent votre mobilité et peuvent affecter le bon déroulement de la grossesse. Je propose aussi des consultations de préparation à l'accouchement qui ont pour objectif de maximiser votre capacité de mouvement au niveau des hanches, du bassin et du dos.
+Pendant la grossesse, vous pouvez me consulter pour des douleurs liées aux changements du corps, notamment au niveau du bassin, ou pour des douleurs de type sciatique. Ces douleurs peuvent limiter vos mouvements et peser sur votre quotidien : les prendre en charge peut vous aider à vivre votre grossesse plus confortablement. Je propose aussi des séances de préparation à l’accouchement, centrées sur la mobilité des hanches, du bassin et du dos.
 
-L’accompagnement peut également se poursuivre après l’accouchement pour prendre en compte les changements liés au post-partum. Il peut notamment concerner les difficultés rencontrées lors de la mise en place de l’allaitement ou les douleurs liées au portage.
+Après l’accouchement, le suivi peut se poursuivre pour tenir compte des changements du post-partum, par exemple en cas de douleurs liées au portage ou de difficultés lors de la mise en place de l’allaitement, en complément du suivi de votre sage-femme.
 
 ## Nourrisson
 
-Les premiers mois de vie nécessitent une approche particulièrement adaptée au tout-petit.
+Pour les premiers mois de vie, une approche adaptée au tout-petit.
 
-Une consultation peut être envisagée lorsque certaines difficultés sont présentes, notamment en cas de difficultés de succion, de troubles digestifs tels que les régurgitations ou les coliques, ou encore de déformation positionnelle du crâne comme la plagiocéphalie.
+Vous pouvez consulter si votre bébé a des difficultés à téter, des troubles digestifs comme des régurgitations ou des coliques, ou une déformation du crâne liée à sa position (plagiocéphalie). La consultation vient en complément du suivi par votre pédiatre ou votre médecin, qui reste votre premier interlocuteur.
 
 ## Enfant et adolescent
 
-La prise en charge tient compte des changements du corps liés à la croissance et aux activités de votre enfant.
+Un suivi qui tient compte de la croissance et des activités de votre enfant.
 
-J’accompagne les enfants et les adolescents pour différents motifs, notamment les douleurs musculo-squelettiques, les troubles du transit ou les tendinopathies liés à la croissance. J'interviens aussi en parallèle d'un suivi orthodontique. En effet, le port d'un appareil dentaire crée parfois des contraintes maxillo-faciales importantes causant des douleurs cervicales qui peuvent être soulagées par un traitement ostéopathique.
+Vous pouvez consulter pour votre enfant ou votre adolescent en cas de douleurs musculaires ou articulaires, de douleurs liées à la croissance ou de troubles du transit. Je le reçois aussi en parallèle d’un suivi orthodontique : certains enfants ressentent des tensions ou des douleurs, notamment au niveau du cou, pendant le port d’un appareil dentaire.
 
 ## Sportif
 
-L’accompagnement s’adapte aux contraintes de votre activité et aux différentes étapes de votre pratique sportive.
+Une prise en charge qui tient compte de votre sport, de ses contraintes et de vos objectifs.
 
-J’accompagne les sportifs confrontés à des douleurs articulaires ou musculaires, des tendinopathies ou des gênes apparaissant progressivement au cours de leur pratique. Je peux également intervenir lors d’une reprise après une blessure, pour accompagner le retour progressif aux activités sportives, ou dans le cadre d’un bilan avant une échéance sportive. L’accompagnement tient compte des contraintes propres à votre activité et de vos objectifs.
+Vous pouvez me consulter pour des douleurs articulaires ou musculaires, des tendinopathies ou des gênes qui apparaissent progressivement avec votre pratique. Je vous accompagne aussi lors de la reprise après une blessure, pour un retour progressif à votre sport, ou pour un bilan avant une échéance sportive.

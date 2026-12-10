@@ -9,12 +9,12 @@ Dans ma pratique, je m’intéresse à la personne dans sa globalité. Pour trai
 
 ## Vous donner les moyens d’agir
 
-Votre prise en charge ne s’arrête pas nécessairement à la consultation. Je propose parfois des exercices, des étirements ou des conseils adaptés à votre situation afin de vous donner des outils pour mieux gérer vos symptômes au quotidien.
+Votre prise en charge ne s’arrête pas nécessairement à la consultation. Lorsque c’est utile, je vous propose des exercices, des étirements ou des conseils adaptés à votre situation. Ils vous donnent des outils pour mieux gérer vos symptômes au quotidien, entre les consultations.
 
 ## Des décisions guidées par les données scientifiques
 
-Je pratique une ostéopathie éclairée par les connaissances scientifiques actuelles. Mon examen clinique et mes choix thérapeutiques s’appuient sur des connaissances scientifiques dans les domaines de la thérapie manuelle, des troubles musculo-squelettiques et de la santé en général.
+Je pratique une ostéopathie éclairée par les connaissances actuelles en thérapie manuelle, sur les troubles musculo-squelettiques et en santé en général. Concrètement, mon examen clinique vérifie d’abord que votre situation relève bien de l’ostéopathie, et je privilégie les techniques dont l’intérêt est soutenu par la recherche. Je vous explique aussi honnêtement ce que l’ostéopathie peut vous apporter, et ce qu’elle ne peut pas faire.
 
-## Une vision globale du parcours de soin
+## Travailler avec vos autres soignants
 
-L’ostéopathie s’inscrit souvent dans un parcours de soins plus large. Je veille à travailler en complémentarité avec les professionnels de santé qui vous accompagnent déjà. Je peux également vous orienter vers une autre prise en charge lorsque votre situation le nécessite.
+L’ostéopathie s’inscrit souvent dans un parcours de soins plus large. Je travaille en complémentarité avec les professionnels de santé qui vous suivent déjà, et je vous oriente vers une autre prise en charge lorsque votre situation le nécessite.

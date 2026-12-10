@@ -35,3 +35,9 @@ Deployment goes through the GitHub Actions workflow "Deploy Jekyll site to Pages
 
 ## Build
 - Ne lance pas et ne propose pas les commandes de build : un build en mode watch tourne déjà en permanence dans un autre terminal.
+
+## Ton des textes du site
+- Les textes s'adressent aux patients. Ils doivent être professionnels, chaleureux, rassurants et clairs.
+- Facile à lire : phrases courtes, vocabulaire courant
+- Lexique médical précis et juste tout en restant accessible : termes techniques expliqués quand ils sont nécessaires.
+- Toujours vouvoyer le lecteur.
