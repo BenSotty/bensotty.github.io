@@ -51,6 +51,11 @@
       z-index: 2;
       padding: 3rem 0;
     }
+
+    // The first word is capitalized when "Consultation" is hidden
+    .home-hero-place-first-word {
+      text-transform: capitalize;
+    }
   }
 
   // From md, the picture ratio sets the hero height and the text is laid over it
