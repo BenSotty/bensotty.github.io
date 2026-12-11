@@ -1,0 +1,12 @@
+{% comment %}
+  Sets homeSections (sections of the home page) and homeAnchorPrefix ('' on the home page, '/' elsewhere),
+  so that navigation and booking links also work from articles.
+{% endcomment %}
+{% if page.sections %}
+  {% assign homeSections = page.sections %}
+  {% assign homeAnchorPrefix = '' %}
+{% else %}
+  {% assign homePage = site.pages | where: "url", "/" | first %}
+  {% assign homeSections = homePage.sections %}
+  {% assign homeAnchorPrefix = '/' %}
+{% endif %}

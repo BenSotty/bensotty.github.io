@@ -1,52 +1,125 @@
 .expandable-text {
-  cursor: pointer;
-  border-left: solid 1px $gray-300;
-  padding-left: 0.5rem;
+  border-left: solid 2px $gray-300;
+  padding-left: 0.75rem;
   @include rfs(1.5rem, margin-bottom);
+  transition: border-color 200ms ease;
 
-  .expandable-header,
-  .expandable-body {
-    p:last-child::after {
-      display: inline;
-      transition: opacity 400ms ease;
-      background-color: $primary-100;
-      font-family: $font-family-sans-serif;
-      font-size: $font-size-sm;
-      border-radius: var(--bs-border-radius-pill);
-      padding: 0.1rem 0.5rem;
-      margin-left: 0.5rem;
-      margin-bottom: 0;
+  &:not(.is-open) {
+    cursor: pointer;
+  }
+
+  &:hover,
+  &.is-open {
+    border-left-color: $primary-400;
+  }
+
+  h2 {
+    scroll-margin-top: calc(#{$header-height} + 1rem);
+  }
+
+  .expandable-toggle {
+    &:focus-visible {
+      outline: 2px solid $primary-700;
+      outline-offset: 2px;
     }
   }
 
-  .expandable-header p:last-child::after {
-    opacity: 1;
-    content: "Lire\00A0plus";
+  // The heading text, turned into a button by the JS
+  .expandable-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+
+    .bi {
+      flex-shrink: 0;
+      font-size: 1rem;
+      color: $primary-700;
+      transition: transform 300ms ease;
+    }
+  }
+
+  // "Lire plus" / "Réduire" pills, at the end of the text
+  .expandable-more,
+  .expandable-less {
+    display: inline-block;
+    border: 0;
+    background-color: $primary-100;
+    color: $primary-900;
+    font-family: $font-family-sans-serif;
+    font-size: $font-size-sm;
+    line-height: 1.5;
+    border-radius: var(--bs-border-radius-pill);
+    padding: 0.1rem 0.5rem;
+    margin-left: 0.25rem;
+    transition: background-color 200ms ease;
+
+    &:hover {
+      background-color: $primary-200;
+    }
+  }
+
+  // When the text ends with a list, the pill goes on its own line
+  .expandable-header > .expandable-more,
+  .expandable-body > .expandable-less {
+    margin-left: 0;
+  }
+
+  .expandable-less {
+    display: none;
   }
 
   .expandable-body {
     transition: max-height 400ms ease;
     max-height: 0;
     overflow: hidden;
-
-     p:last-child::after {
-     opacity: 0;
-      content: "Réduire";
-    }
   }
 
   &.is-open {
+    .expandable-title .bi {
+      transform: rotate(180deg);
+    }
+
     .expandable-body {
       max-height: var(--open-height);
       padding-top: 1rem;
-
-      p:last-child::after {
-        opacity: 1;
-      }
     }
 
-    .expandable-header p:last-child::after {
-      opacity: 0;
+    .expandable-more {
+      display: none;
     }
+
+    .expandable-less {
+      display: inline-block;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expandable-text,
+  .expandable-text .expandable-body,
+  .expandable-text .expandable-title .bi {
+    transition: none;
+  }
+}
+
+@media print {
+  .expandable-text .expandable-body {
+    max-height: none;
+    padding-top: 1rem;
+  }
+
+  .expandable-text .expandable-toggle .bi,
+  .expandable-more,
+  .expandable-less {
+    display: none !important;
   }
 }

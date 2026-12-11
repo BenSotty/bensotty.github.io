@@ -1,71 +1,222 @@
-function updateHeightsAndRestoreState(expandable, isOpen) {
+// Turns each h2 of an .expandable-text-list, and the elements that follow it, into a collapsible block:
+// the first element stays visible, the others are revealed by "Lire plus".
+// Inside an article (.article-content), a table of contents with a "Tout déplier" button is added.
+
+let expandableCount = 0;
+
+function createElement(tagName, className, text) {
+  const element = document.createElement(tagName);
+
+  if (className) {
+    element.className = className;
+  }
+  if (text) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+function createToggleButton(className, label, bodyId) {
+  const button = createElement('button', `expandable-toggle ${className}`, label);
+
+  button.type = 'button';
+  button.setAttribute('aria-controls', bodyId);
+  button.setAttribute('aria-expanded', 'false');
+
+  return button;
+}
+
+// Puts the button at the end of the last paragraph, or after the element when it is not a paragraph
+function appendInline(container, button) {
+  const lastElement = container.lastElementChild;
+
+  if (lastElement && lastElement.tagName === 'P') {
+    lastElement.append(' ', button);
+  } else {
+    container.append(button);
+  }
+}
+
+function isOpen(expandable) {
+  return expandable.classList.contains('is-open');
+}
+
+function updateToggleAllButtons() {
+  document.querySelectorAll('.article-toc-toggle-all').forEach((button) => {
+    const expandables = [...button.closest('.article-content').querySelectorAll('.expandable-text')];
+    const allOpen = expandables.every(isOpen);
+
+    button.textContent = allOpen ? 'Tout replier' : 'Tout déplier';
+    button.setAttribute('aria-pressed', String(allOpen));
+  });
+}
+
+function setOpen(expandable, open) {
+  expandable.classList.toggle('is-open', open);
+  expandable.querySelectorAll('.expandable-toggle').forEach((button) => {
+    button.setAttribute('aria-expanded', String(open));
+  });
+  // Hidden text must not be reachable with the keyboard
+  expandable.querySelector('.expandable-body').inert = !open;
+  updateToggleAllButtons();
+}
+
+function buildExpandable(list, heading, elements, nextElement) {
+  const bodyId = `expandable-body-${++expandableCount}`;
+  const expandable = createElement('div', 'expandable-text');
+  const header = createElement('div', 'expandable-header');
+  const body = createElement('div', 'expandable-body');
+
+  body.id = bodyId;
+
+  // The heading text becomes a button, so that the block can be opened with the keyboard
+  const titleButton = createToggleButton('expandable-title', '', bodyId);
+  const chevron = createElement('i', 'bi bi-chevron-down');
+
+  chevron.setAttribute('aria-hidden', 'true');
+  titleButton.append(...heading.childNodes, chevron);
+  heading.append(titleButton);
+
+  header.append(heading, elements[0]);
+  body.append(...elements.slice(1));
+  appendInline(header, createToggleButton('expandable-more', 'Lire plus', bodyId));
+  appendInline(body, createToggleButton('expandable-less', 'Réduire', bodyId));
+
+  expandable.append(header, body);
+  list.insertBefore(expandable, nextElement);
+
+  expandable.addEventListener('click', (event) => {
+    const onToggle = event.target.closest('.expandable-toggle');
+
+    if (!onToggle) {
+      // Links keep working, selecting text does not toggle, and an open block only closes from its buttons
+      const hasSelection = window.getSelection().toString().length > 0;
+
+      if (event.target.closest('a') || hasSelection || isOpen(expandable)) {
+        return;
+      }
+    }
+
+    setOpen(expandable, !isOpen(expandable));
+  });
+
+  setOpen(expandable, false);
+
+  return expandable;
+}
+
+function buildTableOfContents(list, expandables) {
+  const nav = createElement('nav', 'article-toc');
+  const header = createElement('div', 'article-toc-header');
+  const toggleAll = createElement('button', 'article-toc-toggle-all');
+  const items = createElement('ol', 'article-toc-list');
+
+  nav.setAttribute('aria-label', 'Sommaire');
+  toggleAll.type = 'button';
+  toggleAll.addEventListener('click', () => {
+    const open = !expandables.every(isOpen);
+
+    expandables.forEach((expandable) => setOpen(expandable, open));
+  });
+
+  header.append(createElement('p', 'article-toc-title', 'Dans cet article'), toggleAll);
+
+  expandables.forEach((expandable) => {
+    const heading = expandable.querySelector('h2');
+    const link = createElement('a', '', heading.textContent.trim());
+    const item = createElement('li');
+
+    link.href = `#${heading.id}`;
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      history.pushState(null, '', link.hash);
+      openTarget(heading.id);
+    });
+    item.append(link);
+    items.append(item);
+  });
+
+  nav.append(header, items);
+  list.insertBefore(nav, expandables[0]);
+  updateToggleAllButtons();
+}
+
+// Opens the block that contains the element with this id, then scrolls to it
+function openTarget(id) {
+  const target = id && document.getElementById(id);
+  const expandable = target && target.closest('.expandable-text');
+
+  if (!expandable) {
+    return;
+  }
+
+  setOpen(expandable, true);
+  target.scrollIntoView({ block: 'start' });
+}
+
+function openTargetFromHash() {
+  openTarget(decodeURIComponent(window.location.hash.slice(1)));
+}
+
+function updateHeightsAndRestoreState(expandable, wasOpen) {
   const body = expandable.querySelector('.expandable-body');
   const openHeight = body.scrollHeight;
 
   body.style.setProperty('--open-height', `${openHeight}px`);
 
-  if (!isOpen) {
+  if (!wasOpen) {
     expandable.classList.remove('is-open');
   }
 }
 
 function updateAllExpandableTextHeights() {
   document.querySelectorAll('.expandable-text').forEach((expandable) => {
-    const isOpen = expandable.classList.contains('is-open');
+    const wasOpen = isOpen(expandable);
 
-    if (!isOpen) {
+    if (!wasOpen) {
       expandable.classList.add('is-open');
     }
-    updateHeightsAndRestoreState(expandable, isOpen);
+    updateHeightsAndRestoreState(expandable, wasOpen);
   });
 };
 
 export function initPageExpandableTextLists() {
   document.querySelectorAll('.expandable-text-list').forEach((list) => {
-    list.querySelectorAll('h2').forEach((heading) => {
-      const paragraphs = [];
+    const expandables = [];
+
+    list.querySelectorAll('h2').forEach((heading, index) => {
+      const elements = [];
 
       let element = heading.nextElementSibling;
 
       while (element && element.tagName !== 'H2') {
-        paragraphs.push(element);
+        elements.push(element);
         element = element.nextElementSibling;
       }
 
-      if (paragraphs.length < 2) {
+      if (elements.length < 2) {
         return;
       }
 
-      const expandable = document.createElement('div');
-      expandable.classList.add('expandable-text');
-      expandable.appendChild(heading);
-      paragraphs.forEach((paragraph) => {
-        expandable.appendChild(paragraph);
-      });
-      list.insertBefore(expandable, element);
-
-      const expandableBody = document.createElement('div');
-      expandableBody.classList.add('expandable-body');
-      for (let i = 1; i < paragraphs.length; i++) {
-        expandableBody.appendChild(paragraphs[i]);
+      if (!heading.id) {
+        heading.id = `section-${index + 1}`;
       }
-      expandable.insertBefore(expandableBody, paragraphs[0]);
 
-      const expandableHeader = document.createElement('div');
-      expandableHeader.classList.add('expandable-header');
-      expandableHeader.append(heading);
-      expandableHeader.append(paragraphs[0]);
-      expandable.insertBefore(expandableHeader, expandableBody);
-
-      expandable.addEventListener('click', () => {
-        expandable.classList.toggle('is-open');
-      });
+      expandables.push(buildExpandable(list, heading, elements, element));
     });
+
+    if (list.classList.contains('article-content') && expandables.length > 1) {
+      buildTableOfContents(list, expandables);
+    }
   });
 
   requestAnimationFrame(() => {
     updateAllExpandableTextHeights();
+    openTargetFromHash();
   });
+
+  window.addEventListener('hashchange', openTargetFromHash);
 
   let resizeTimeout;
   window.addEventListener('resize', () => {

@@ -1,0 +1,78 @@
+// Header of the articles (docs/_includes/article-header.html)
+.article-header {
+  background-color: $primary-700;
+  color: $white;
+
+  .article-header-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+  }
+
+  .article-header-brand {
+    flex-shrink: 0;
+    color: $white;
+    text-decoration: none;
+    // Same size as the logo of the home page header
+    font-size: $navbar-brand-font-size;
+  }
+
+  .article-header-logo-short {
+    display: none;
+  }
+
+  // min-width: 0 lets the title shrink and be truncated
+  .article-header-context {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 1rem;
+    border-left: 1px solid $white;
+    line-height: 1.5;
+  }
+
+  .article-header-section {
+    font-size: $font-size-sm;
+    font-weight: 500;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+  }
+
+  .article-header-title {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    font-weight: $font-weight-bold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: max-height 250ms ease, opacity 250ms ease;
+  }
+
+  &.show-title .article-header-title {
+    max-height: 1.5em;
+    opacity: 1;
+  }
+
+  // On phones, the logo is shortened when the title shows, to leave it enough room
+  @include media-breakpoint-down(sm) {
+    .article-header-title {
+      font-size: $font-size-sm;
+    }
+
+    &.show-title {
+      .article-header-logo-full {
+        display: none;
+      }
+
+      .article-header-logo-short {
+        display: block;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-header .article-header-title {
+    transition: none;
+  }
+}

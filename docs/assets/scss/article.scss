@@ -1,0 +1,120 @@
+// Layout of the Markdown articles (docs/_layouts/article.html)
+
+.article {
+  line-height: 1.7;
+
+  h1 {
+    color: $primary-800;
+    line-height: 1.2;
+    @include rfs(1.5rem, margin-bottom);
+  }
+
+  h2 {
+    color: $primary-800;
+    line-height: 1.3;
+  }
+
+  p,
+  ul,
+  ol {
+    margin-bottom: 1rem;
+  }
+
+  li + li {
+    margin-top: 0.25rem;
+  }
+}
+
+// Table of contents, built by expandable-text-list.js
+.article-toc {
+  margin-top: 1.5rem;
+  @include rfs(2rem, margin-bottom);
+  padding: 1rem 1.25rem;
+  border-radius: var(--bs-border-radius-lg);
+  background-color: $primary-50;
+
+  .article-toc-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .article-toc-title {
+    margin: 0;
+    font-weight: $font-weight-bold;
+    color: $primary-800;
+  }
+
+  .article-toc-toggle-all {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: $link-color;
+    font-size: $font-size-sm;
+    text-decoration: underline;
+
+    &:hover {
+      color: $link-hover-color;
+    }
+  }
+
+  .article-toc-list {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+}
+
+// Box for warning signs: add {: .callout-warning } on the line right after a list in the Markdown
+.callout-warning {
+  position: relative;
+  padding: 1rem 1rem 1rem 3rem;
+  border-left: 4px solid $warning;
+  border-radius: var(--bs-border-radius);
+  background-color: tint-color($warning, 85%);
+  list-style-position: outside;
+
+  &::before {
+    content: map-get($bootstrap-icons-map, "exclamation-triangle-fill");
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    font-family: $bootstrap-icons-font;
+    line-height: 1.7;
+    color: shade-color($warning, 40%);
+  }
+
+  li {
+    margin-left: 0.5rem;
+  }
+}
+
+// Call to action at the end of an article
+.article-cta {
+  @include rfs(3rem, margin-top);
+  padding: 1.5rem;
+  border-radius: var(--bs-border-radius-lg);
+  background-color: $primary-50;
+  border: 1px solid $primary-100;
+
+  .article-cta-title {
+    margin-bottom: 0.25rem;
+    font-weight: $font-weight-bold;
+    @include font-size(1.25rem);
+    color: $primary-800;
+  }
+
+  .article-cta-contact {
+    text-decoration: none;
+    font-weight: 500;
+  }
+}
+
+@media print {
+  .article-toc-toggle-all,
+  .article-cta {
+    display: none;
+  }
+}

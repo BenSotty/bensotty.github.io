@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+  {% include head.html %}
+  <body class="js-not-loaded">
+    {% include article-header.html %}
+    <main tabindex="0">
+      <div class="container min-vh-100 py-4 py-md-5">
+        <div class="row justify-content-center">
+          <article class="col-12 col-lg-9 col-xl-8 article">
+            <div class="article-content {{ page.articleType }}">
+              {{ content }}
+            </div>
+            <aside class="article-cta">
+              <p class="article-cta-title">Une question sur votre situation ?</p>
+              <p>Prenez rendez-vous, ou contactez-moi : je vous réponds volontiers.</p>
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                {% include booking-button.html class="btn-primary" %}
+                <a class="article-cta-contact" href="tel:{{ site.data.me.phone_international }}">
+                  <i class="bi bi-phone-fill" aria-hidden="true"></i> {{ site.data.me.phone_display }}
+                </a>
+              </div>
+            </aside>
+          </article>
+        </div>
+      </div>
+    </main>
+    {% include footer.html %}
+    <noscript><style>body { visibility: visible !important; }</style></noscript>
+  </body>
+</html>

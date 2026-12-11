@@ -1,4 +1,4 @@
 <div class="logo d-inline-block {{ include.class }}">
-  <div class="logo-name">Benjamin Sotty</div>
-  <div class="logo-function text-uppercase">OSTÉOPATHE</div>
+  <div class="logo-name">{% if include.short %}B. Sotty{% else %}Benjamin Sotty{% endif %}</div>
+  <div class="logo-function text-uppercase">{% if include.short %}OSTÉO{% else %}OSTÉOPATHE{% endif %}</div>
 </div>
