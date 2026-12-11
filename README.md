@@ -12,7 +12,7 @@ Build scss and js assets while developing:
 Serve and build while developing:
 
 ```
-  bundle exec jekyll serve
+  bundle exec jekyll serve  --livereload
 ```
 
 # Deploy
