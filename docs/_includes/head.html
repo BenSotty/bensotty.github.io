@@ -8,7 +8,7 @@
 {% assign summary = page.summary | default: 'Benjamin Sotty, ostéopathe à domicile et en cabinet dans la région rennaise.' %}
 {% assign ogImgPath = '/assets/images/benjamin-sotty-activity-summary.png' | absolute_url %}
 {% assign relativeUrl = page.url | replace: 'index.html', '' %}
-{% assign url = [site.url,  relativeUrl] | join: ""  %}
+{% assign url = site.url | append: relativeUrl %}
 {% assign favicon = '/assets/images/icons/favicon.png' | absolute_url %}
 {% if site.url == "https://benjamin-sotty.fr" %}
   {% assign trackActivity = true %}
