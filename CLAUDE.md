@@ -34,7 +34,7 @@ Deployment goes through the GitHub Actions workflow "Deploy Jekyll site to Pages
 **SCSS.** `styles.scss` imports Bootstrap one part at a time. Unused parts stay commented out, so an unstyled Bootstrap component probably needs its import uncommented. Bootstrap variables are overridden in `variables.scss`, which is imported before Bootstrap's own variables. Styles for `sm` and up live in separate `*-sm.scss` files, imported inside `media-breakpoint-up(sm)`.
 
 ## Build
-- Ne lance pas et ne propose pas les commandes de build : un build en mode watch tourne déjà en permanence dans un autre terminal.
+- Ne lance pas et ne propose pas les commandes de build, sauf quand l'utilisateur demande « start dev » : utilise alors la commande `/start-dev`, qui vérifie d'abord ce qui tourne déjà.
 
 ## Ton des textes du site
 - Les textes s'adressent aux patients. Ils doivent être professionnels, chaleureux, rassurants et clairs.

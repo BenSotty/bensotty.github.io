@@ -3,6 +3,8 @@ My professional website still under construction
 
 # Develop:
 
+With Claude Code, run both commands below at once in the background: say "start dev" (or type `/start-dev`).
+
 Build scss and js assets while developing:
 
 ```
