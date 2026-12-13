@@ -1,6 +1,6 @@
 ---
 layout: article
-permalink: /articles/ma-pratique-expliquee.html
+permalink: /articles/ma-pratique-expliquee
 title: "Ma pratique expliquée"
 description: "Manipulations, tenue, quand consulter un ostéopathe, questions posées en consultation : les réponses de Benjamin Sotty, ostéopathe dans la région rennaise, aux questions fréquentes des patients."
 articleType: expandable-text-list

@@ -19,5 +19,5 @@ Je pratique une ostéopathie éclairée par les connaissances actuelles en thér
 
 L’ostéopathie s’inscrit souvent dans un parcours de soins plus large. Je travaille en complémentarité avec les professionnels de santé qui vous suivent déjà, et je vous oriente vers une autre prise en charge lorsque votre situation le nécessite.
 
-<a href="/articles/ma-pratique-expliquee.html">En savoir plus : ma pratique expliquée <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+<a href="/articles/ma-pratique-expliquee">En savoir plus : ma pratique expliquée <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
 {: .mt-4 .text-semi-bold }

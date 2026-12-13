@@ -3,14 +3,13 @@
 .article {
   line-height: 1.7;
 
+  // Same title as the home page sections: green, with a short line below
   h1 {
-    color: $primary-800;
+    @include section-title;
     line-height: 1.2;
-    @include rfs(1.5rem, margin-bottom);
   }
 
   h2 {
-    color: $primary-800;
     line-height: 1.3;
   }
 

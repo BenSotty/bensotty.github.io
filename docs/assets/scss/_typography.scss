@@ -165,8 +165,8 @@ p + h2 {
   @include rfs(1.5rem, margin-top);
 }
 
-// Shared title of the home page sections
-h2.section-title {
+// Shared title of the home page sections and of the articles
+@mixin section-title {
   @include font-size(2rem);
   @include rfs(-0.03125rem, letter-spacing);
   font-weight: 700;
@@ -183,6 +183,10 @@ h2.section-title {
     border-radius: 2px;
     background-color: $primary;
   }
+}
+
+h2.section-title {
+  @include section-title;
 }
 
 a.link-white {
