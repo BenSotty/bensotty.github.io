@@ -1,0 +1,27 @@
+---
+---
+{%- assign me = site.data.me -%}
+# {{ me.full_name }}, ostéopathe D.O.
+
+> Ostéopathe à domicile (25 km autour de Rennes) et en cabinet à Rennes, Saint-Grégoire et Romillé (Ille-et-Vilaine). Prise en charge généraliste : douleurs lombaires, cervicales et articulaires, troubles digestifs, suites d'entorses, accompagnement des personnes âgées, femmes enceintes, nourrissons, enfants et sportifs.
+{% if me.absence.active %}
+**Absence en cours** : {{ me.absence.message }}
+{% endif %}
+## Lieux de consultation et tarifs
+{% for place in site.data.booking %}
+- **{{ place.name }}** ({{ place.address }}) : {{ place.price }} €. Horaires : {{ place.schedule }}. Paiement : {{ place.pay-type }}. Rendez-vous : {{ place.booking.label }}{% if place.booking.type == 'web' %} ({{ place.booking.href }}){% endif %}.
+{%- endfor %}
+
+## Contact
+
+- Téléphone : {{ me.phone_display }}
+- Email : {{ me.email }}
+- Site : {{ '/' | absolute_url }}
+- Avis Google : {{ site.data.reviews.total }} avis, note moyenne {{ site.data.reviews.stars }}/5 ({{ me.google }})
+
+## Articles
+
+- [Vos questions avant de consulter]({{ site.data.faq.url | absolute_url }}) : réponses aux questions fréquentes des patients.
+{%- for question in site.data.faq.questions %}
+  - [{{ question.title }}]({{ site.data.faq.url | append: '#' | append: question.id | absolute_url }})
+{%- endfor %}

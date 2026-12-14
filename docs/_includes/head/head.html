@@ -2,10 +2,15 @@
 {% if page.title %}
   {% assign title = page.title | append: " – " | append: siteName %}
 {% else %}
-  {% assign title = 'Benjamin Sotty, ostéopathe à domicile et en cabinet dans la région rennaise.' %}
+  {% assign title = 'Benjamin Sotty, ostéopathe à Rennes, Saint-Grégoire et Romillé' %}
 {% endif %}
-{% assign description = page.description | default: "Benjamin Sotty, ostéopathe à domicile et en cabinet dans la région rennaise. Consultations pour douleurs lombaires, cervicales, articulaires, troubles digestifs, suites d'entorses et accompagnement de personnes âgées, femmes enceintes, nourrissons, enfants et sportifs." %}
-{% assign summary = page.summary | default: 'Benjamin Sotty, ostéopathe à domicile et en cabinet dans la région rennaise.' %}
+{% assign description = page.description | default: "Benjamin Sotty, ostéopathe à domicile autour de Rennes et en cabinet à Rennes, Saint-Grégoire et Romillé. Consultations pour douleurs lombaires, cervicales, articulaires, troubles digestifs, suites d'entorses et accompagnement de personnes âgées, femmes enceintes, nourrissons, enfants et sportifs." %}
+{% assign summary = page.summary | default: page.description | default: 'Benjamin Sotty, ostéopathe à domicile autour de Rennes et en cabinet à Rennes, Saint-Grégoire et Romillé.' %}
+{% if page.layout == 'article' %}
+  {% assign ogType = 'article' %}
+{% else %}
+  {% assign ogType = 'website' %}
+{% endif %}
 {% assign ogImgPath = '/assets/images/benjamin-sotty-activity-summary.png' | absolute_url %}
 {% assign relativeUrl = page.url | replace: 'index.html', '' %}
 {% assign url = site.url | append: relativeUrl %}
@@ -21,12 +26,12 @@
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}" />
   <link rel="canonical" href="{{ url }}" />
-  <link rel="icon" type="png" href="{{ favicon }}" />
+  <link rel="icon" type="image/png" href="{{ favicon }}" />
 
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="{{ ogType }}" />
   <meta property="og:title" content="{{ title }}" />
   <meta property="og:description" content="{{ summary }}" />
-  <meta property="og:url"content="{{ url }}" />
+  <meta property="og:url" content="{{ url }}" />
   <meta property="og:image" content="{{ ogImgPath }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -38,6 +43,8 @@
   <meta name="twitter:title" content="{{ title }}" />
   <meta name="twitter:description" content="{{ summary }}" />
   <meta name="twitter:image" content="{{ ogImgPath }}" />
+
+  {% include head/structured-data.html %}
 
   <link rel="stylesheet" href="{{ '/dist/main.css' | relative_url }}" />
   <script defer src="{{ '/dist/app-min.js' | relative_url }}"></script>

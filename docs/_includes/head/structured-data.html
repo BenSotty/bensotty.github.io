@@ -1,0 +1,82 @@
+{% comment %}
+  schema.org data (JSON-LD) for search engines and AI assistants, built from me.yml and booking.yml.
+  No aggregateRating: Google does not accept reviews shown by the business itself.
+{% endcomment %}
+{% assign me = site.data.me %}
+{% assign homeUrl = '/' | absolute_url %}
+{% assign personId = homeUrl | append: '#benjamin-sotty' %}
+{% assign businessId = homeUrl | append: '#cabinet' %}
+{% assign prices = site.data.booking | map: 'price' | sort %}
+{% capture person %}
+  {
+    "@type": "Person",
+    "@id": {{ personId | jsonify }},
+    "name": {{ me.full_name | jsonify }},
+    "jobTitle": "Ostéopathe D.O.",
+    "url": {{ homeUrl | jsonify }},
+    "image": {{ '/assets/images/profil-sm-1x1.webp' | absolute_url | jsonify }},
+    "sameAs": [{{ me.linkedin | jsonify }}]
+  }
+{% endcapture %}
+<script type="application/ld+json">
+{% if page.layout == 'article' %}
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "inLanguage": "fr-FR",
+  "image": {{ '/assets/images/benjamin-sotty-activity-summary.png' | absolute_url | jsonify }},
+  "author": {{ person | strip }},
+  "publisher": { "@id": {{ businessId | jsonify }} }
+}
+{% else %}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {{ person | strip }},
+    {
+      "@type": "MedicalBusiness",
+      "@id": {{ businessId | jsonify }},
+      "name": "Benjamin Sotty, ostéopathe D.O.",
+      "description": "Ostéopathe à domicile, dans un rayon de 25 km autour de Rennes, et en cabinet à Rennes, Saint-Grégoire et Romillé.",
+      "url": {{ homeUrl | jsonify }},
+      "telephone": {{ me.phone_international | jsonify }},
+      "email": {{ me.email | jsonify }},
+      "image": {{ '/assets/images/benjamin-sotty-activity-summary.png' | absolute_url | jsonify }},
+      "priceRange": "{{ prices | first }} € – {{ prices | last }} €",
+      "currenciesAccepted": "EUR",
+      "founder": { "@id": {{ personId | jsonify }} },
+      "sameAs": [{{ me.google | jsonify }}, {{ me.linkedin | jsonify }}],
+      "areaServed": {
+        "@type": "GeoCircle",
+        "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 48.1173, "longitude": -1.6778 },
+        "geoRadius": 25000
+      },
+      "location": [
+        {% assign first = true %}
+        {% for place in site.data.booking %}
+          {% unless place.address contains ',' %}{% continue %}{% endunless %}
+          {% assign parts = place.address | split: ', ' %}
+          {% assign locality = parts | last %}
+          {% assign street = parts | pop | join: ', ' %}
+          {% unless first %},{% endunless %}{% assign first = false %}
+          {
+            "@type": "Place",
+            "name": {{ 'Cabinet de ' | append: place.name | jsonify }},
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": {{ street | jsonify }},
+              "addressLocality": {{ locality | jsonify }},
+              "addressCountry": "FR"
+            }
+          }
+        {% endfor %}
+      ]
+    }
+  ]
+}
+{% endif %}
+</script>
