@@ -8,7 +8,6 @@ const ACTIVE_SECTION_TOLERANCE = 4;
 
 export class NavBarMenu {
   constructor(id) {
-    this.delayMs = 900;
     this.menuElt = document.getElementById(id);
     this.menu = Offcanvas.getOrCreateInstance(this.menuElt);
     this.header = document.querySelector('header');
@@ -22,11 +21,32 @@ export class NavBarMenu {
     this.initActiveLink();
   }
   onLinkClicked (event) {
+    const link = event.currentTarget;
+
     if (this.isMenuOpen()) {
-      setTimeout(this.closeMenu.bind(this), this.delayMs);
+      // On mobile, close the menu first, then scroll to the section
+      event.preventDefault();
+      this.menuElt.addEventListener('hidden.bs.offcanvas', () => {
+        this.scrollToSection(link.hash);
+      }, { once: true });
+      this.closeMenu();
     }
 
-    this.trackNalinkClicked(event.target);
+    this.trackNalinkClicked(link);
+  }
+  // Does what the anchor link would do: put the hash in the address and scroll.
+  // scrollIntoView follows the CSS scroll-padding-top (header) and smooth scroll.
+  scrollToSection (hash) {
+    const section = document.getElementById(hash.slice(1));
+
+    if (!section) {
+      return;
+    }
+
+    if (window.location.hash !== hash) {
+      history.pushState(null, '', hash);
+    }
+    section.scrollIntoView();
   }
   isMenuOpen () {
     return this.menuElt.classList.contains('show');
