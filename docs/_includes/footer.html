@@ -11,10 +11,17 @@
             </a>
           </li>
           <li class="mb-2 d-flex flow-row align-items-center">
-            <a class="link-white d-flex flow-row align-items-center gap-2" href="tel:{{ site.data.me.phone_international }}">
-              <i class="bi bi-phone-fill text-white fs-4"></i>
-              <span>{{ site.data.me.phone_display }}</span>
-            </a>
+            {% if site.data.me.absence.active %}
+              <span class="absence-phone text-white d-flex flow-row align-items-center gap-2" tabindex="0" data-bs-toggle="tooltip" data-bs-title="{{ site.data.me.absence.tooltip }}">
+                <i class="bi bi-phone-fill text-white fs-4"></i>
+                <span>{{ site.data.me.phone_display }}</span>
+              </span>
+            {% else %}
+              <a class="link-white d-flex flow-row align-items-center gap-2" href="tel:{{ site.data.me.phone_international }}">
+                <i class="bi bi-phone-fill text-white fs-4"></i>
+                <span>{{ site.data.me.phone_display }}</span>
+              </a>
+            {% endif %}
           </li>
           <li class="mb-2">
             <div class= "d-flex flow-row align-items-center gap-3 text-white">

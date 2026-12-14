@@ -48,12 +48,17 @@
         </a>
         <div class="d-flex flex-wrap justify-content-center gap-2 mt-1">
           {% include booking-button.html class="btn-primary btn-responsive" %}
-          <a role="button" class="booking-cta btn btn-outline-primary btn-responsive rounded-pill px-4" href="tel:{{ site.data.me.phone_international }}" data-booking-at="hero-tel">
+          {% capture callButtonContent %}
             <div class="d-flex align-items-center gap-2 pe-none">
               <i class="bi bi-telephone" aria-hidden="true"></i>
               <span>Appeler</span>
             </div>
-          </a>
+          {% endcapture %}
+          {% if site.data.me.absence.active %}
+            {% include absence-disabled.html class="btn btn-outline-primary btn-responsive rounded-pill px-4" content=callButtonContent %}
+          {% else %}
+            <a role="button" class="booking-cta btn btn-outline-primary btn-responsive rounded-pill px-4" href="tel:{{ site.data.me.phone_international }}" data-booking-at="hero-tel">{{ callButtonContent }}</a>
+          {% endif %}
         </div>
       </div>
     </div>

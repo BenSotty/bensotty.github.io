@@ -35,3 +35,11 @@ $card-border-radius: 1rem;
 $bootstrap-icons-font-dir: "bootstrap-icons/font/fonts";
 
 $header-height: 80px;
+
+// Tooltips go under the fixed header (Bootstrap $zindex-fixed is 1030)
+$zindex-tooltip: 1025;
+
+// Tooltips: site green, white-text contrast >= 4.5:1 (WCAG AA)
+$tooltip-bg: $primary-700;
+$tooltip-color: $white;
+$tooltip-opacity: 1;

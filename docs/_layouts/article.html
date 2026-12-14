@@ -12,12 +12,18 @@
             </div>
             <aside class="article-cta">
               <p class="article-cta-title">Une question sur votre situation ?</p>
-              <p>Prenez rendez-vous, ou contactez-moi : je vous réponds volontiers.</p>
+              {% if site.data.me.absence.active %}
+                <p>{{ site.data.me.absence.message }}</p>
+              {% else %}
+                <p>Prenez rendez-vous, ou contactez-moi : je vous réponds volontiers.</p>
+              {% endif %}
               <div class="d-flex flex-wrap align-items-center gap-3">
                 {% include booking-button.html class="btn-primary" %}
-                <a class="article-cta-contact" href="tel:{{ site.data.me.phone_international }}">
-                  <i class="bi bi-phone-fill" aria-hidden="true"></i> {{ site.data.me.phone_display }}
-                </a>
+                {% unless site.data.me.absence.active %}
+                  <a class="article-cta-contact" href="tel:{{ site.data.me.phone_international }}">
+                    <i class="bi bi-phone-fill" aria-hidden="true"></i> {{ site.data.me.phone_display }}
+                  </a>
+                {% endunless %}
               </div>
             </aside>
           </article>

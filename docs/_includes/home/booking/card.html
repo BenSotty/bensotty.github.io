@@ -29,7 +29,7 @@
         </li>
       </ul>
       <p class="card-text m-0 text-center">
-        <a href="{{ include.place.booking.href }}" target="_blank" class="booking-cta btn btn-primary stretched-link rounded-pill px-4" data-booking-at="{{ include.place.name }}">
+        {% capture bookingLabel %}
           {% if include.place.booking.type == "web" %}
             Réserver en ligne
           {% else if include.place.booking.type == "tel" %}
@@ -37,7 +37,13 @@
           {% else %}
             {{ include.place.booking.label }}
           {% endif %}
-        </a>
+        {% endcapture %}
+        {% if site.data.me.absence.active %}
+          {% comment %} No stretched-link: the whole card must not be clickable {% endcomment %}
+          {% include absence-disabled.html class="btn btn-primary rounded-pill px-4" content=bookingLabel %}
+        {% else %}
+          <a href="{{ include.place.booking.href }}" target="_blank" class="booking-cta btn btn-primary stretched-link rounded-pill px-4" data-booking-at="{{ include.place.name }}">{{ bookingLabel }}</a>
+        {% endif %}
       </p>
     </div>
   </div>

@@ -3,6 +3,7 @@ import { initPageBookingBtns } from './components/booking-btns';
 import { initPageCollapseableLists } from './components/collapsable-list';
 import {initPageExpandableTextLists } from './components/expandable-text-list';
 import { NavBarMenu, NAV_BAR_MENU_ID } from  './components/nav-bar-menu';
+import { initPageTooltips } from './components/tooltips';
 
 export default class OnDomReady {
   async run () {
@@ -13,6 +14,7 @@ export default class OnDomReady {
       new NavBarMenu(NAV_BAR_MENU_ID);
     }
     initArticleHeader();
+    initPageTooltips();
     initPageCollapseableLists();
     // Collapse the blocks right away: the page must not change height after it shows,
     // or the header links would scroll to a wrong position

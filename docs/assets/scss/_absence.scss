@@ -1,0 +1,36 @@
+// Absence mode (absence in docs/_data/me.yml)
+
+.absence-banner {
+  padding: 0.75rem 0;
+  background-color: $primary-100;
+  color: $primary-900;
+  border-bottom: 1px solid $primary-200;
+  font-weight: 500;
+  text-align: center;
+
+  .bi {
+    flex-shrink: 0;
+    color: $primary-700;
+  }
+}
+
+// Wrapper of a disabled button: it carries the tooltip
+.absence-disabled {
+  cursor: not-allowed;
+  border-radius: var(--bs-border-radius-pill);
+
+  &:focus-visible {
+    outline: 2px solid $primary-700;
+    outline-offset: 2px;
+  }
+}
+
+// Footer phone number: still shown, but no call link
+.absence-phone {
+  cursor: not-allowed;
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 2px;
+  }
+}

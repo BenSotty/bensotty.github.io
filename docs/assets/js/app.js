@@ -11,10 +11,10 @@ import {
 // Modal,
   Offcanvas,
 // Popover,
-// ScrollSpy
+// ScrollSpy,
 // Tab,
 // Toast,
-// Tooltip
+  Tooltip
 } from 'bootstrap';
 
 import OnDomReady from './on-dom-ready';

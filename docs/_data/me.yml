@@ -5,3 +5,7 @@ phone_international: +33610975203
 linkedin: https://www.linkedin.com/in/benjamin-sotty-5aa83348/
 google: https://maps.app.goo.gl/aDAQNdJScXnLhgLYA
 github: https://github.com/BenSotty/bensotty.github.io
+absence:
+  active: true
+  message: "Je suis actuellement absent pour des raisons de santé et ne peux pas recevoir de nouveaux rendez-vous pour le moment. Merci de votre compréhension."
+  tooltip: "Absent temporairement"
