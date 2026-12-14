@@ -1,6 +1,9 @@
-.btn {
-  &.btn-responsive {
-    // .btn normal size
-    @include button-size($btn-padding-y, $btn-padding-x, $btn-font-size, $btn-border-radius);
+// Buttons from the sm breakpoint
+@include media-breakpoint-up(sm) {
+  .btn {
+    &.btn-responsive {
+      // .btn normal size
+      @include button-size($btn-padding-y, $btn-padding-x, $btn-font-size, $btn-border-radius);
+    }
   }
 }

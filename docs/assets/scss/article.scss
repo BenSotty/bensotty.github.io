@@ -1,11 +1,14 @@
 // Layout of the Markdown articles (docs/_layouts/article.html)
 
+@use "sass:map";
+
 .article {
   line-height: 1.7;
 
   // Same title as the home page sections: green, with a short line below
   h1 {
     @include section-title;
+
     line-height: 1.2;
   }
 
@@ -27,7 +30,9 @@
 // Table of contents, built by expandable-text-list.js
 .article-toc {
   margin-top: 1.5rem;
+
   @include rfs(2rem, margin-bottom);
+
   padding: 1rem 1.25rem;
   border-radius: var(--bs-border-radius-lg);
   background-color: $primary-50;
@@ -76,7 +81,7 @@
   list-style-position: outside;
 
   &::before {
-    content: map-get($bootstrap-icons-map, "exclamation-triangle-fill");
+    content: map.get($bootstrap-icons-map, "exclamation-triangle-fill");
     position: absolute;
     top: 1rem;
     left: 1rem;
@@ -93,6 +98,7 @@
 // Call to action at the end of an article
 .article-cta {
   @include rfs(3rem, margin-top);
+
   padding: 1.5rem;
   border-radius: var(--bs-border-radius-lg);
   background-color: $primary-50;
@@ -101,7 +107,9 @@
   .article-cta-title {
     margin-bottom: 0.25rem;
     font-weight: $font-weight-bold;
+
     @include font-size(1.25rem);
+
     color: $primary-800;
   }
 

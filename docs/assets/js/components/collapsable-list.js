@@ -19,7 +19,7 @@ export default class CollapsableList {
 
   closeOtherCollapsables (id) {
     this.collapses.forEach((elt) => {
-      if (elt.id != id) {
+      if (elt.id !== id) {
         const collapse = this.collapsesById[elt.id];
         setTimeout(() => collapse.hide(), 500);
       }
@@ -28,6 +28,6 @@ export default class CollapsableList {
 }
 
 export function initPageCollapseableLists () {
-  const collapseEltLists = document.querySelectorAll("." + containerClass);
+  const collapseEltLists = document.querySelectorAll(`.${containerClass}`);
   [...collapseEltLists].map(elt => new CollapsableList(elt));
 }

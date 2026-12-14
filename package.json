@@ -7,15 +7,21 @@
   "scripts": {
     "build": "webpack build --mode=production",
     "watch": "webpack --watch",
+    "lint": "npm run lint:js && npm run lint:scss && npm run test:build && npm run lint:html",
+    "lint:js": "biome lint",
+    "lint:scss": "stylelint \"docs/assets/scss/**/*.scss\"",
+    "lint:html": "html-validate \"_site-test/**/*.html\"",
     "test:build": "node tests/build.mjs",
     "test": "npm run test:build && playwright test",
     "test:quick": "npm run test:build && playwright test --project=desktop-chromium --project=mobile-pixel",
     "postinstall": "simple-git-hooks"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
     "@playwright/test": "^1.66.0",
     "autoprefixer": "^10.5.4",
     "css-loader": "^7.1.5",
+    "html-validate": "^11.29.0",
     "html-webpack-plugin": "^5.6.8",
     "mini-css-extract-plugin": "^2.10.2",
     "postcss-loader": "^8.2.1",
@@ -24,11 +30,13 @@
     "serve": "^14.2.8",
     "simple-git-hooks": "^2.14.0",
     "style-loader": "^4.0.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0",
     "webpack": "^5.110.2",
     "webpack-cli": "^7.2.3",
     "yaml": "^2.9.1"
   },
   "simple-git-hooks": {
-    "pre-commit": "npm run test:quick"
+    "pre-commit": "npm run lint && npx playwright test --project=desktop-chromium --project=mobile-pixel"
   }
 }

@@ -117,7 +117,9 @@ function buildTableOfContents(list, expandables) {
   toggleAll.addEventListener('click', () => {
     const open = !expandables.every(isOpen);
 
-    expandables.forEach((expandable) => setOpen(expandable, open));
+    expandables.forEach((expandable) => {
+      setOpen(expandable, open);
+    });
   });
 
   header.append(createElement('p', 'article-toc-title', 'Dans cet article'), toggleAll);
@@ -144,8 +146,8 @@ function buildTableOfContents(list, expandables) {
 
 // Opens the block that contains the element with this id, then scrolls to it
 function openTarget(id) {
-  const target = id && document.getElementById(id);
-  const expandable = target && target.closest('.expandable-text');
+  const target = id ? document.getElementById(id) : null;
+  const expandable = target?.closest('.expandable-text');
 
   if (!expandable) {
     return;

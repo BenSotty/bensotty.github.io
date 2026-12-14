@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
   {% include head/head.html %}
   <body class="js-not-loaded">
@@ -21,7 +21,7 @@
                 {% include booking-button.html class="btn-primary" %}
                 {% unless site.data.me.absence.active %}
                   <a class="article-cta-contact" href="tel:{{ site.data.me.phone_international }}">
-                    <i class="bi bi-phone-fill" aria-hidden="true"></i> {{ site.data.me.phone_display }}
+                    <i class="bi bi-phone-fill" aria-hidden="true"></i> {{ site.data.me.phone_display | replace: ' ', '&nbsp;' }}
                   </a>
                 {% endunless %}
               </div>
@@ -31,6 +31,5 @@
       </div>
     </main>
     {% include footer.html %}
-    <noscript><style>body { visibility: visible !important; }</style></noscript>
   </body>
 </html>

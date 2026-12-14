@@ -1,13 +1,12 @@
 // fonts
-$font-family-sans-serif: Poppins, "Helvetica Neue", Helvetica, Arial, sans-serif;
-
+$font-family-sans-serif: poppins, "Helvetica Neue", helvetica, arial, sans-serif;
 $font-size-base: 1rem;
 $headings-font-weight: 700;
 $h1-font-size: $font-size-base * 2.5;
 
 // Colors
 $primary: #3A9D8F;
-$primary-50:  #F0F8F6;
+$primary-50: #F0F8F6;
 $primary-100: #D9EEEA;
 $primary-200: #B5DED7;
 $primary-300: #8CCBC1;
@@ -17,7 +16,6 @@ $primary-600: #31897D;
 $primary-700: #287268;
 $primary-800: #205B53;
 $primary-900: #17443E;
-
 $white: #FAF9F6;
 $dark: #242424;
 $text-light: #6b6b6b;
@@ -33,7 +31,6 @@ $card-border-radius: 1rem;
 
 // Icons
 $bootstrap-icons-font-dir: "bootstrap-icons/font/fonts";
-
 $header-height: 80px;
 
 // Tooltips go under the fixed header (Bootstrap $zindex-fixed is 1030)

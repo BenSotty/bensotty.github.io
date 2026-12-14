@@ -1,7 +1,9 @@
 .expandable-text {
   border-left: solid 2px $gray-300;
   padding-left: 0.75rem;
+
   @include rfs(1.5rem, margin-bottom);
+
   transition: border-color 200ms ease;
 
   &:not(.is-open) {
@@ -82,6 +84,7 @@
     transition: max-height 400ms ease;
     max-height: 0;
     overflow: hidden;
+
     // overflow: hidden also clips the list bullets, drawn left of the text:
     // widen the box to the left without moving the text
     margin-left: -0.75rem;

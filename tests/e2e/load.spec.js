@@ -19,7 +19,7 @@ for (const url of pages) {
     // on-dom-ready.js removes this class: the JS bundle ran
     await expect(page.locator('body')).not.toHaveClass(/js-not-loaded/);
     // main.css is applied (Poppins is the site font)
-    expect(await page.locator('body').evaluate((body) => getComputedStyle(body).fontFamily)).toContain('Poppins');
+    expect(await page.locator('body').evaluate((body) => getComputedStyle(body).fontFamily)).toMatch(/poppins/i);
 
     const brokenImages = await page.locator('img').evaluateAll((images) =>
       images.filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src));

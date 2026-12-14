@@ -3,6 +3,7 @@
 // with false, all of that is gone and the booking and phone links work.
 // Each case builds its own throwaway copy of the site (tests/site-variant.js).
 const { test, expect } = require('@playwright/test');
+const { FileSystemConfigLoader, HtmlValidate } = require('html-validate');
 const { readArticles, readData } = require('../helpers');
 const { buildSiteVariant } = require('../site-variant');
 
@@ -23,6 +24,21 @@ for (const active of [true, false]) {
 
     test.afterAll(() => site?.close());
 
+    // The HTML differs between both cases: each one is validated (.htmlvalidate.json)
+    test('the HTML of every page is valid', async ({ request }, testInfo) => {
+      test.skip(testInfo.project.name !== 'desktop-chromium', 'Checked once, on desktop Chromium');
+
+      const validator = new HtmlValidate(new FileSystemConfigLoader());
+
+      for (const url of pages) {
+        const html = await (await request.get(site.url + url)).text();
+        const report = await validator.validateString(html, url);
+        const errors = report.results.flatMap((result) => result.messages.map((message) => `${message.line}: ${message.message} (${message.ruleId})`));
+
+        expect(errors, url).toEqual([]);
+      }
+    });
+
     if (active) {
       for (const url of pages) {
         test(`${url}: no way to book or call`, async ({ page }) => {
@@ -31,12 +47,11 @@ for (const active of [true, false]) {
           await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
           await expect(page.locator('.booking-cta')).toHaveCount(0);
 
-          const disabled = page.locator('.absence-disabled a');
+          const disabled = page.locator('.absence-disabled button');
 
           expect(await disabled.count()).toBeGreaterThan(0);
           for (const button of await disabled.all()) {
-            await expect(button).toHaveAttribute('aria-disabled', 'true');
-            await expect(button).toHaveClass(/disabled/);
+            await expect(button).toBeDisabled();
           }
         });
       }

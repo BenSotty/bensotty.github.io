@@ -1,24 +1,27 @@
-.home-hero {
-  .home-hero-text {
-    .logo {
-      .logo-name {
-        @include font-size(2rem);
-        @include rfs(2.4rem, line-height);
+// Hero from the sm breakpoint
+@include media-breakpoint-up(sm) {
+  .home-hero {
+    .home-hero-text {
+      .logo {
+        .logo-name {
+          @include font-size(2rem);
+          @include rfs(2.4rem, line-height);
+        }
+
+        .logo-function {
+          @include font-size(2rem);
+          @include rfs(0.4rem, letter-spacing);
+          @include rfs(2.2rem, line-height);
+        }
       }
 
-      .logo-function {
-        @include font-size(2rem);
-        @include rfs(0.4rem, letter-spacing);
-        @include rfs(2.2rem, line-height);
+      .home-hero-subtitle {
+        @include font-size(1.375rem);
       }
-    }
 
-    .home-hero-subtitle {
-      @include font-size(1.375rem);
-    }
-
-    .home-hero-places {
-      @include font-size(1.125rem);
+      .home-hero-places {
+        @include font-size(1.125rem);
+      }
     }
   }
 }

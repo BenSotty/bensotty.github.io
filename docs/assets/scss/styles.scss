@@ -1,5 +1,5 @@
 // Import all of Bootstrap’s CSS
-//@import "bootstrap/scss/bootstrap";
+// @import "bootstrap/scss/bootstrap";
 
 // Include parts of Bootstrap
 @import "bootstrap/scss/functions";
@@ -16,15 +16,18 @@
 @import "bootstrap/scss/images";
 @import "bootstrap/scss/containers";
 @import "bootstrap/scss/grid";
+
 // @import "bootstrap/scss/tables";
 // @import "bootstrap/scss/forms";
 @import "bootstrap/scss/buttons";
 @import "bootstrap/scss/transitions";
+
 // @import "bootstrap/scss/dropdown";
 // @import "bootstrap/scss/button-group";
 @import "bootstrap/scss/nav";
 @import "bootstrap/scss/navbar";
 @import "bootstrap/scss/card";
+
 // @import "bootstrap/scss/accordion";
 // @import "bootstrap/scss/breadcrumb";
 // @import "bootstrap/scss/pagination";
@@ -33,19 +36,23 @@
 // @import "bootstrap/scss/progress";
 @import "bootstrap/scss/list-group";
 @import "bootstrap/scss/close";
+
 // @import "bootstrap/scss/toasts";
 // @import "bootstrap/scss/modal";
 @import "bootstrap/scss/tooltip";
+
 // @import "bootstrap/scss/popover";
 // @import "bootstrap/scss/carousel";
 // @import "bootstrap/scss/spinners";
 @import "bootstrap/scss/offcanvas";
+
 // @import "bootstrap/scss/placeholders";
 @import "bootstrap/scss/helpers";
 @import "bootstrap/scss/utilities/api";
 
 // Include icons
 @import "bootstrap-icons/font/bootstrap-icons";
+
 // Include theme
 @import "theme";
 @import "typography";
@@ -53,6 +60,7 @@
 @import "header";
 @import "article-header";
 @import "logo";
+
 // Include partials
 @import "collapsable";
 @import "collapsable-text-section";
@@ -63,8 +71,6 @@
 // pages
 @import "home";
 
-// media
-@include media-breakpoint-up(sm) {
-  @import "button-sm";
-  @import "home/hero-sm";
-}
+// From the sm breakpoint (each file holds its own media query)
+@import "button-sm";
+@import "home/hero-sm";

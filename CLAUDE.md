@@ -13,11 +13,11 @@ npm run watch            # webpack: compile SCSS + JS into _site/dist/ on change
 bundle exec jekyll serve # build and serve the site (Jekyll 4.4, source = ./docs)
 ```
 
-Production assets: `npm run build`. There is no linter.
+Production assets: `npm run build`. Lint: `npm run lint` (JS, SCSS and HTML, about 8 s because it builds the test site for the HTML check).
 
 Tests: `npm test` runs every test on 6 browser and device profiles, in about 2 minutes. `npm run test:quick` runs on desktop Chromium and Pixel 7 only, in about 30 seconds. See the Tests section.
 
-Deployment goes through the GitHub Actions workflow "Deploy Jekyll site to Pages" (`.github/workflows/deploy.yml`). It is triggered manually only, because the trigger on push is commented out. It runs `jekyll build`, then `npm run build`, then `npm test`, and uploads `_site/`. If a test fails, nothing is deployed.
+Deployment goes through the GitHub Actions workflow "Deploy Jekyll site to Pages" (`.github/workflows/deploy.yml`). It is triggered manually only, because the trigger on push is commented out. It runs `jekyll build`, then `npm run build`, then `npm run lint` and the Playwright tests, and uploads `_site/`. If the lint or a test fails, nothing is deployed.
 
 ## Architecture
 
@@ -33,14 +33,24 @@ Deployment goes through the GitHub Actions workflow "Deploy Jekyll site to Pages
 
 **Analytics.** `components/activity-tracker.js` wraps `umami.track`. The Umami script loads, and `window.activityTrackerEnabled` is true, only when `site.url` is `https://benjamin-sotty.fr`, which is the production build. Locally, `jekyll serve` replaces `site.url` with localhost, so events are only logged to the console. Interactions to track call `ActivityTracker.getInstance().trackEvent(name, data)`.
 
-**SCSS.** `styles.scss` imports Bootstrap one part at a time. Unused parts stay commented out, so an unstyled Bootstrap component probably needs its import uncommented. Bootstrap variables are overridden in `variables.scss`, which is imported before Bootstrap's own variables. Styles for `sm` and up live in separate `*-sm.scss` files, imported inside `media-breakpoint-up(sm)`.
+**SCSS.** `styles.scss` imports Bootstrap one part at a time. Unused parts stay commented out, so an unstyled Bootstrap component probably needs its import uncommented. Bootstrap variables are overridden in `variables.scss`, which is imported before Bootstrap's own variables. Styles for `sm` and up live in separate `*-sm.scss` files. Each file wraps its rules in its own `@include media-breakpoint-up(sm)`, because an `@import` nested in a rule is not allowed. Sass built-in functions are called through their modules (`@use "sass:map"`, `map.get`), not as globals.
+
+**Lint.** Fix the code to satisfy a rule, even a purely stylistic one: never turn a rule off to silence it.
+- **JS and JSON: Biome** (`biome.json`, `npm run lint:js`). Its formatter is off. Indentation is 2 spaces, set in `.editorconfig`. Three rules are off for some files only, because they are false positives there:
+  - `noUnusedImports` for `app.js`, where the Bootstrap plugin imports must stay even though they look unused;
+  - `noEmptyPattern` in the tests, because Playwright requires `({}, testInfo)`;
+  - `noRedundantUseStrict` for the CommonJS config files.
+- **SCSS: Stylelint** with `stylelint-config-standard-scss` (`.stylelintrc.json`, `npm run lint:scss`). `stylelint --fix` fixes most findings.
+- **HTML: html-validate** with `html-validate:recommended` (`.htmlvalidate.json`, `npm run lint:html`). It checks the built pages in `_site-test`, because the templates contain Liquid. Fix each finding in the source template.
+  - `docs/_plugins/strip-trailing-whitespace.rb` removes the trailing spaces that Liquid tags leave in the output.
+  - `absence.spec.js` also validates the HTML of both absence cases, since their markup differs.
 
 **Tests.** End-to-end tests use Playwright (`playwright.config.js`, `tests/e2e/*.spec.js`).
 - **Build.** `tests/build.mjs` builds the site from the real data into `_site-test`, which is served on port 4100. It never touches `_site/` or the dev server. Its local `url` keeps Umami off, so test runs never count as visits.
 - **Data settings as specifications.** A test that checks what a data setting does builds its own throwaway copy of the site with `buildSiteVariant()` (`tests/site-variant.js`). That function copies `docs/` to a temporary folder, changes the data, builds the copy, serves it, and deletes it on `close()`. `absence.spec.js` checks `absence.active: true`, then `false`, whatever the value in `me.yml`.
 - **Data.** Tests read their expected values from the YAML data and the articles, through `tests/helpers.js`. They are not hard-coded, so new articles, places or sections are covered without editing the tests.
 - **Projects.** The 6 profiles are desktop Chromium, Firefox and WebKit, Pixel 7, iPhone 14 and iPad. Checks that do not depend on the browser (links, sitemap) run on desktop-chromium only.
-- **Pre-commit hook.** `simple-git-hooks` installs it (`npm install` reinstalls it) and it runs `npm run test:quick`. `git commit --no-verify` skips it.
+- **Pre-commit hook.** `simple-git-hooks` installs it (`npm install` reinstalls it) and it runs `npm run lint` (which builds the test site), then the Playwright tests on desktop-chromium and mobile-pixel. `git commit --no-verify` skips it.
 - **CI.** The deploy workflow caches the Playwright browsers. On failure it uploads the HTML report as the `playwright-report` artifact.
 
 ## Build

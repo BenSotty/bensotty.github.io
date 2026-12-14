@@ -15,7 +15,7 @@ function builtPages() {
       if (statSync(file).isDirectory()) {
         if (name !== 'dist') walk(file);
       } else if (name.endsWith('.html')) {
-        const url = '/' + path.relative(BUILD_DIR, file).replace(/index\.html$/, '').replace(/\.html$/, '');
+        const url = `/${path.relative(BUILD_DIR, file).replace(/index\.html$/, '').replace(/\.html$/, '')}`;
         const isRedirect = readFileSync(file, 'utf8').includes('http-equiv="refresh"');
 
         pages.push({ url, isRedirect, html: readFileSync(file, 'utf8') });

@@ -4,19 +4,19 @@
         <img
         src="{{ '/assets/images/hero/cabinet-saint-gregoire-md-4x3.webp' | relative_url }}"
         alt="Photo de cabinet d'ostéopathie"
-      />
+      >
     </div>
     <div class="ratio ratio-16x9 d-none d-sm-block d-lg-none">
         <img
         src="{{ '/assets/images/hero/cabinet-saint-gregoire-lg-16x9.webp' | relative_url }}"
         alt="Photo de cabinet d'ostéopathie"
-      />
+      >
     </div>
     <div class="ratio ratio-21x9 d-none d-lg-block">
         <img
         src="{{ '/assets/images/hero/cabinet-saint-gregoire-xxl-21x9.webp' | relative_url }}"
         alt="Photo de cabinet d'ostéopathie"
-      />
+      >
     </div>
     <div class="home-hero-overlay position-absolute top-0 end-0 start-0 bottom-0 z-1"></div>
   </div>
@@ -49,15 +49,15 @@
         <div class="d-flex flex-wrap justify-content-center gap-2 mt-1">
           {% include booking-button.html class="btn-primary btn-responsive" %}
           {% capture callButtonContent %}
-            <div class="d-flex align-items-center gap-2 pe-none">
+            <span class="d-flex align-items-center gap-2 pe-none">
               <i class="bi bi-telephone" aria-hidden="true"></i>
               <span>Appeler</span>
-            </div>
+            </span>
           {% endcapture %}
           {% if site.data.me.absence.active %}
             {% include absence-disabled.html class="btn btn-outline-primary btn-responsive rounded-pill px-4" content=callButtonContent %}
           {% else %}
-            <a role="button" class="booking-cta btn btn-outline-primary btn-responsive rounded-pill px-4" href="tel:{{ site.data.me.phone_international }}" data-booking-at="hero-tel">{{ callButtonContent }}</a>
+            <a class="booking-cta btn btn-outline-primary btn-responsive rounded-pill px-4" href="tel:{{ site.data.me.phone_international }}" data-booking-at="hero-tel">{{ callButtonContent }}</a>
           {% endif %}
         </div>
       </div>

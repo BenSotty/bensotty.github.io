@@ -14,12 +14,12 @@
             {% if site.data.me.absence.active %}
               <span class="absence-phone text-white d-flex flow-row align-items-center gap-2" tabindex="0" data-bs-toggle="tooltip" data-bs-title="{{ site.data.me.absence.tooltip }}">
                 <i class="bi bi-phone-fill text-white fs-4"></i>
-                <span>{{ site.data.me.phone_display }}</span>
+                <span>{{ site.data.me.phone_display | replace: ' ', '&nbsp;' }}</span>
               </span>
             {% else %}
               <a class="link-white d-flex flow-row align-items-center gap-2" href="tel:{{ site.data.me.phone_international }}">
                 <i class="bi bi-phone-fill text-white fs-4"></i>
-                <span>{{ site.data.me.phone_display }}</span>
+                <span>{{ site.data.me.phone_display | replace: ' ', '&nbsp;' }}</span>
               </a>
             {% endif %}
           </li>
@@ -30,17 +30,20 @@
             </a>
           </li>
           <li class="mb-2">
-            <div class= "d-flex flow-row align-items-center gap-3 text-white">
+            <div class="d-flex flow-row align-items-center gap-3 text-white">
               <a class="link-white" href="{{ site.data.me.google }}" target="_blank">
-                <i class="bi bi-google fs-4"></i>
+                <i class="bi bi-google fs-4" aria-hidden="true"></i>
+                <span class="visually-hidden">Fiche Google</span>
               </a>
               <div class="vr text-white opacity-100 align-self-center"></div>
               <a class="link-white" href="{{ site.data.me.linkedin }}" target="_blank">
-                <i class="bi bi-linkedin fs-4"></i>
+                <i class="bi bi-linkedin fs-4" aria-hidden="true"></i>
+                <span class="visually-hidden">LinkedIn</span>
               </a>
               <div class="vr text-white opacity-100 align-self-center"></div>
               <a class="link-white" href="{{ site.data.me.github }}" target="_blank">
-                <i class="bi bi-github fs-4"></i>
+                <i class="bi bi-github fs-4" aria-hidden="true"></i>
+                <span class="visually-hidden">Code source du site sur GitHub</span>
               </a>
             </div>
           </li>

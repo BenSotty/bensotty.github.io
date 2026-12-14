@@ -19,6 +19,6 @@ import {
 
 import OnDomReady from './on-dom-ready';
 
-document.addEventListener("DOMContentLoaded", (event) => {
+document.addEventListener("DOMContentLoaded", () => {
   new OnDomReady().run();
 });

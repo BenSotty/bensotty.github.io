@@ -57,6 +57,9 @@ jobs:
       - name: Build Assets
         # Fill the './_site/dist' folder
         run: npm run build
+      # Lint JS, SCSS, then the HTML of the test build (_site-test, also used by the tests)
+      - name: Lint
+        run: npm run lint
       # Tests (see CLAUDE.md > Tests): they build their own copy of the site in
       # _site-test*, so the _site folder uploaded below is not changed.
       # If a test fails, the job stops and nothing is deployed.
@@ -76,7 +79,8 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium firefox webkit
       - name: Test
-        run: npm test
+        # The Lint step has already built _site-test
+        run: npx playwright test
       - name: Upload test report
         if: failure()
         uses: actions/upload-artifact@v4

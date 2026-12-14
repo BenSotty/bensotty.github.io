@@ -1,8 +1,7 @@
 'use strict'
 
-const path = require('path');
+const path = require('node:path');
 const autoprefixer = require('autoprefixer');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
 const miniCssExtractPlugin = require('mini-css-extract-plugin');
 
 module.exports = {

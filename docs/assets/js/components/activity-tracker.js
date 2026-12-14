@@ -15,9 +15,9 @@ export class ActivityTracker {
   trackEvent (event, data) {
     if (this.enabled) {
       umami.track(event, data);
-      console.log("ActivityTracker enabled:track:" + event, data);
+      console.log(`ActivityTracker enabled:track:${event}`, data);
     } else {
-      console.log("ActivityTracker disabled:track:" + event, data);
+      console.log(`ActivityTracker disabled:track:${event}`, data);
     }
   }
 }
