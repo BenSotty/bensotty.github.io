@@ -28,4 +28,4 @@ Attends que `curl -s -o /dev/null -w "%{http_code}" http://localhost:4000/` renv
 En deux ou trois lignes, en français :
 - ce qui a été lancé, et ce qui tournait déjà ;
 - l'adresse du site : http://localhost:4000 ;
-- les deux processus s'arrêtent quand la session Claude Code se ferme. Pour les arrêter avant, l'utilisateur peut me demander « stop dev ».
+- les deux processus s'arrêtent quand la session Claude Code se ferme. Pour les arrêter avant, l'utilisateur peut dire « stop dev » (commande `/stop-dev`).
