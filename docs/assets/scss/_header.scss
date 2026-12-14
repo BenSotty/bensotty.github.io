@@ -30,6 +30,19 @@ header {
       }
 
       .offcanvas {
+        // Mobile menu only: articles block, set apart from the section links
+        .nav-articles {
+          background-color: $primary-50;
+          border: 1px solid $primary-100;
+        }
+
+        .nav-articles-title {
+          font-weight: $font-weight-bold;
+          letter-spacing: .05em;
+          text-transform: uppercase;
+          color: $primary-700;
+        }
+
         &:not(.show) {
           .nav-link {
             color: #fff;

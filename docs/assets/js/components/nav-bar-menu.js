@@ -22,8 +22,10 @@ export class NavBarMenu {
   }
   onLinkClicked (event) {
     const link = event.currentTarget;
+    // Links to another page (articles) open normally
+    const isSectionLink = link.getAttribute('href').startsWith('#');
 
-    if (this.isMenuOpen()) {
+    if (isSectionLink && this.isMenuOpen()) {
       // On mobile, close the menu first, then scroll to the section
       event.preventDefault();
       this.menuElt.addEventListener('hidden.bs.offcanvas', () => {

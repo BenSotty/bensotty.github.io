@@ -11,6 +11,7 @@ articleType: expandable-text-list
 Avant une première consultation, ou même après, certaines questions reviennent souvent. Est-ce que je fais craquer ? Faut-il se mettre en sous-vêtements ? Votre problème relève-t-il de l’ostéopathie ? Pourquoi est-ce que je vous pose autant de questions, parfois sur votre vie privée ou vos habitudes ? Cet article répond simplement à chacune d’elles.
 
 ## Est-ce que je fais craquer ?
+{: #manipulations}
 
 Les manipulations articulaires, celles qui peuvent produire un « craquement », font partie des techniques que je peux utiliser. Mais elles ne sont jamais imposées : votre consentement passe toujours en premier.
 
@@ -21,6 +22,7 @@ Si je pense qu’une manipulation peut vous être utile, je vous la propose et j
 Lorsque je pratique une manipulation, je veille toujours à votre confort. Je m’assure que vous êtes bien installé et détendu, et je reste attentif à vos ressentis pendant tout le geste.
 
 ## Quelle tenue pendant la consultation ?
+{: #tenue}
 
 Il n’y a pas de tenue obligatoire. Vous n’êtes pas obligé de vous mettre en sous-vêtements : c’est vous qui décidez comment vous restez habillé pendant la consultation. Votre consentement passe avant tout.
 
@@ -37,6 +39,7 @@ Ensuite parce que la liberté de mouvement est importante. Un jean ou un pantalo
 Une bonne solution intermédiaire, souvent choisie par les femmes, est la tenue de sport : short, legging ou brassière. Vous restez couverte tout en me permettant de travailler dans de bonnes conditions.
 
 ## Quand consulter un ostéopathe ?
+{: #quand-consulter}
 
 L’ostéopathie prend en charge les troubles dits fonctionnels, c’est-à-dire les situations où aucune lésion n’a été identifiée. Elle peut aussi accompagner certaines conséquences d’une lésion déjà prise en charge par un médecin. En revanche, elle ne remplace pas un avis médical lorsqu’une maladie ou une urgence doit être recherchée.
 
@@ -58,6 +61,7 @@ Certains signes doivent vous inciter à consulter d’abord votre médecin, avan
 D’après mon expérience, lorsque vous hésitez entre consulter un médecin ou un ostéopathe, il vaut généralement mieux voir d’abord votre médecin.
 
 ## Pourquoi est-ce que je pose autant de questions ?
+{: #questions-posees}
 
 Pendant notre échange, je vous pose de nombreuses questions, parfois sur votre vie privée ou vos habitudes de vie. Elles peuvent sembler éloignées de votre motif de consultation. Elles ont pourtant deux objectifs : vérifier que votre situation ne nécessite pas une prise en charge médicale, puis orienter au mieux mon traitement.
 

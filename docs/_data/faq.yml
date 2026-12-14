@@ -1,0 +1,13 @@
+# Frequently asked questions: article "Ma pratique expliquée"
+# Each id is set on the matching h2 of the article ({: #id})
+url: /articles/ma-pratique-expliquee
+nav_title: Questions fréquentes
+questions:
+  - title: Est-ce que je fais craquer ?
+    id: manipulations
+  - title: Quelle tenue pendant la consultation ?
+    id: tenue
+  - title: Quand consulter un ostéopathe ?
+    id: quand-consulter
+  - title: Pourquoi est-ce que je pose autant de questions ?
+    id: questions-posees
