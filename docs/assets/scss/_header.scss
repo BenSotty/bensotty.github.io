@@ -43,3 +43,8 @@ header {
 main {
   margin-top: $header-height;
 }
+
+// Anchor links (#reservation…) stop right under the fixed header
+html {
+  scroll-padding-top: $header-height;
+}

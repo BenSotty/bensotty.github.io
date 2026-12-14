@@ -1,18 +1,15 @@
 import { ActivityTracker } from  './activity-tracker';
 
 export function initPageBookingBtns () {
-  const bookBtnElts = document.querySelectorAll(".booking-btn");
-  [...bookBtnElts].map((elt) => {
-    elt.addEventListener("click", function (e) {
-      const bookNavItem = document.querySelector('#header-navbar .nav-booking-link');
+  // The booking buttons are plain anchor links (#reservation): the browser scrolls by itself
+  document.querySelectorAll(".booking-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pagePath = window.location.pathname;
 
-      // Without the navbar link, let the button follow its own href
-      if (!bookNavItem) {
-        return;
-      }
-
-      e.preventDefault();
-      bookNavItem.click();
+      ActivityTracker.getInstance().trackEvent("booking-link-clicked", {
+        page: pagePath === "/" ? "home" : pagePath,
+        href: btn.getAttribute("href")
+      });
     });
   });
 

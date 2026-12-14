@@ -14,7 +14,8 @@ export default class OnDomReady {
     }
     initArticleHeader();
     initPageCollapseableLists();
-    await document.fonts.ready;
+    // Collapse the blocks right away: the page must not change height after it shows,
+    // or the header links would scroll to a wrong position
     initPageExpandableTextLists();
   }
 }

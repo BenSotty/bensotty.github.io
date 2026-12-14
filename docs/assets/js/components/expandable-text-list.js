@@ -216,6 +216,9 @@ export function initPageExpandableTextLists() {
     openTargetFromHash();
   });
 
+  // The open heights depend on the font: measure them again once it is loaded
+  document.fonts.ready.then(updateAllExpandableTextHeights);
+
   window.addEventListener('hashchange', openTargetFromHash);
 
   let resizeTimeout;

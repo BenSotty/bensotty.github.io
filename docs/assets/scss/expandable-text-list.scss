@@ -14,7 +14,8 @@
   }
 
   h2 {
-    scroll-margin-top: calc(#{$header-height} + 1rem);
+    // Added to the header height set by scroll-padding-top on html
+    scroll-margin-top: 1rem;
   }
 
   .expandable-toggle {

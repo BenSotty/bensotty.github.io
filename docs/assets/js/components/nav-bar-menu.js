@@ -3,11 +3,15 @@ import { ActivityTracker } from  './activity-tracker';
 
 export const NAV_BAR_MENU_ID = 'offcanvasNavbar';
 
+// Tolerance in pixels when comparing a section with the bottom of the header
+const ACTIVE_SECTION_TOLERANCE = 4;
+
 export class NavBarMenu {
   constructor(id) {
     this.delayMs = 900;
     this.menuElt = document.getElementById(id);
     this.menu = Offcanvas.getOrCreateInstance(this.menuElt);
+    this.header = document.querySelector('header');
     this.links = [...this.menuElt.querySelectorAll('.nav-link')];
     this.links.forEach((link) => {
       link.addEventListener('click', event => {
@@ -15,6 +19,7 @@ export class NavBarMenu {
       });
     });
     this.activityTracker = ActivityTracker.getInstance();
+    this.initActiveLink();
   }
   onLinkClicked (event) {
     if (this.isMenuOpen()) {
@@ -28,6 +33,57 @@ export class NavBarMenu {
   }
   closeMenu () {
     this.menu.hide();
+  }
+  // Shows in bold the link of the section being read: the last section whose top has
+  // gone under the header. At the very bottom of the page, the last section is active,
+  // since it may be too short to reach the header.
+  initActiveLink () {
+    this.sections = this.links
+      .map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+      .filter(({ section }) => section);
+
+    if (this.sections.length === 0) {
+      return;
+    }
+
+    let frame;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => this.updateActiveLink());
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    // Opening or closing a collapsible block changes the page height without scrolling
+    document.addEventListener('transitionend', update);
+    this.updateActiveLink();
+  }
+  updateActiveLink () {
+    const headerBottom = this.header.getBoundingClientRect().bottom;
+    const isAtBottom = window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - ACTIVE_SECTION_TOLERANCE;
+    let active = null;
+
+    if (isAtBottom) {
+      active = this.sections[this.sections.length - 1];
+    } else {
+      this.sections.forEach((item) => {
+        if (item.section.getBoundingClientRect().top <= headerBottom + ACTIVE_SECTION_TOLERANCE) {
+          active = item;
+        }
+      });
+    }
+
+    this.sections.forEach((item) => {
+      const isActive = item === active;
+
+      item.link.classList.toggle('active', isActive);
+      if (isActive) {
+        item.link.setAttribute('aria-current', 'location');
+      } else {
+        item.link.removeAttribute('aria-current');
+      }
+    });
   }
   trackNalinkClicked (link) {
     const isBooking = link.classList.contains('nav-booking-link');
