@@ -2,3 +2,7 @@
 _site
 node_modules
 private
+_site-test
+tests/.config-test.yml
+test-results
+playwright-report
