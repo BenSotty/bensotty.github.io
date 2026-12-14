@@ -1,0 +1,18 @@
+---
+# Old URL of a renamed page: sends the visitor to page.redirect_to.
+# The script keeps the #anchor (meta refresh drops it), the meta refresh works without JS.
+---
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <title>Redirection…</title>
+    <link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
+    <meta name="robots" content="noindex">
+    <script>window.location.replace({{ page.redirect_to | jsonify }} + window.location.hash);</script>
+    <meta http-equiv="refresh" content="0; url={{ page.redirect_to }}">
+  </head>
+  <body>
+    <p>Cette page a changé d'adresse : <a href="{{ page.redirect_to }}">{{ page.redirect_to | absolute_url }}</a></p>
+  </body>
+</html>

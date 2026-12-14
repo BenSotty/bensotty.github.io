@@ -1,12 +1,12 @@
 ---
 layout: article
-permalink: /articles/ma-pratique-expliquee
-title: "Ma pratique expliquée"
+permalink: /articles/vos-questions-avant-de-consulter
+title: "Vos questions avant de consulter"
 description: "Manipulations, tenue, quand consulter un ostéopathe, questions posées en consultation : les réponses de Benjamin Sotty, ostéopathe dans la région rennaise, aux questions fréquentes des patients."
 articleType: expandable-text-list
 ---
 
-# Ma pratique expliquée
+# Vos questions avant de consulter
 
 Avant une première consultation, ou même après, certaines questions reviennent souvent. Est-ce que je fais craquer ? Faut-il se mettre en sous-vêtements ? Votre problème relève-t-il de l’ostéopathie ? Pourquoi est-ce que je vous pose autant de questions, parfois sur votre vie privée ou vos habitudes ? Cet article répond simplement à chacune d’elles.
 
