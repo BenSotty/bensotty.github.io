@@ -57,13 +57,13 @@ Deployment goes through the GitHub Actions workflow "Deploy Jekyll site to Pages
 - **Playwright version.** `@playwright/test` is pinned to an exact version in `package.json`, and the image tag in `tests.yml` must match it. A step in `tests.yml` fails if they differ. When upgrading Playwright, change all three: `package.json`, the image tag and that check.
 
 ## Build
-- Ne lance pas et ne propose pas les commandes de build, sauf quand l'utilisateur demande « start dev » : utilise alors la commande `/start-dev`, qui vérifie d'abord ce qui tourne déjà. Quand il dit « stop dev », utilise `/stop-dev`.
+- Do not run or suggest the build commands, unless the user asks for "start dev": then use the `/start-dev` command, which first checks what is already running. When the user says "stop dev", use `/stop-dev`.
 
-## To-do du site
-- La to-do du site est dans `private/to-do.md`. Quand on commence une tâche, déplace-la dans « En cours ». Quand elle est finie, déplace-la dans « Fait », avec la date.
+## Site to-do list
+- The site to-do list is in `private/to-do.md`. When a task starts, move it to « En cours ». When it is done, move it to « Fait », with the date.
 
-## Ton des textes du site
-- Les textes s'adressent aux patients. Ils doivent être professionnels, chaleureux, rassurants et clairs.
-- Facile à lire : phrases courtes, vocabulaire courant
-- Lexique médical précis et juste tout en restant accessible : termes techniques expliqués quand ils sont nécessaires.
-- Toujours vouvoyer le lecteur.
+## Tone of the site texts
+- The texts are written for patients. They must be professional, warm, reassuring and clear.
+- Easy to read: short sentences, everyday words.
+- Precise and accurate medical vocabulary that stays accessible: technical terms are explained when they are needed.
+- The site texts are in French and always address the reader with « vous ».

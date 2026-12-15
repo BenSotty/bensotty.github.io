@@ -1,6 +1,6 @@
 ---
 name: new-article
-description: Rédige un article de blog pour le site du cabinet à partir d'une dictée orale ou de notes en vrac, et le crée dans docs/articles/. À utiliser quand Benjamin veut écrire, dicter, compléter ou reprendre un article.
+description: Rédige un article de blog pour le site du cabinet à partir d'une dictée orale ou de notes en vrac, le crée dans docs/articles/ et dessine son image d'en-tête (petite BD au trait). À utiliser quand Benjamin veut écrire, dicter, compléter ou reprendre un article.
 ---
 
 # Rédiger un article à partir d'une dictée
@@ -25,7 +25,7 @@ Avant d'écrire :
 
 ## 3. Écrire l'article
 
-Respecte la section « Ton des textes du site » de `CLAUDE.md` : professionnel, chaleureux, rassurant, clair ; phrases courtes ; vocabulaire courant ; termes techniques expliqués ; toujours vouvoyer le lecteur.
+Respecte la section « Tone of the site texts » de `CLAUDE.md` : professionnel, chaleureux, rassurant, clair ; phrases courtes ; vocabulaire courant ; termes techniques expliqués ; toujours vouvoyer le lecteur.
 
 Structure :
 - **Titre** : clair et concret, celui qu'un patient taperait dans un moteur de recherche (par exemple « Ostéopathie et mal de dos : quand consulter ? »).
@@ -45,10 +45,47 @@ Contenu :
 - `articleType: expandable-text-list` : à mettre seulement si l'article est une suite de sections `##` qui ont presque toutes au moins 2 paragraphes (chaque section devient alors un bloc dépliable). Dans le doute, suis ce que font les articles existants.
 - Ne lance et ne propose aucune commande de build : un build en mode watch tourne déjà.
 
-## 5. Rapport
+## 5. Dessiner l'image d'en-tête
+
+Chaque article commence par une bannière : une petite BD dessinée au trait, posée sur un fond papier (voir « Article banner » dans `CLAUDE.md`). Toutes les images suivent le même style.
+
+**Choisir la scène avec Benjamin**
+- Propose 2 ou 3 idées de scène, courtes, avec une touche d'humour bienveillant, liées au sujet de l'article.
+- Le décor est toujours le même : Benjamin est assis à son bureau, le patient est assis sur une chaise face à lui.
+- Le patient parle dans une bulle : 2 lignes au plus, environ 25 caractères par ligne.
+- Attends son choix avant de dessiner.
+
+**Dessiner avec le générateur** (`private/bd/generateur/`, en Node)
+- Dans `draw.js`, ajoute une fonction de scène sur le modèle de `questions()`. Réutilise les fonctions existantes :
+  - `osteo()` : l'avatar de Benjamin. L'option `mood` règle son expression : `slight`, `smile`, `neutral` ou `surprised`.
+  - `bubble()` : la bulle dessinée à la main.
+  - `hidden()` et `osteoSilhouette()` : pour couper les traits cachés.
+  - `toward()` : pour arrêter un bras au bord d'une main.
+  - `tunicWash()` : le vert aquarelle de la blouse.
+- Génère le dessin avec `BD_WASH=1 BD_SUFFIX=-aquarelle node draw.js`, puis l'aperçu avec `node render.js <scène>-aquarelle`. Montre le PNG à Benjamin et ajuste selon ses retours.
+- Règles de style :
+  - le dessin est au trait noir, sans fond et sans aucun remplissage blanc ;
+  - le seul aplat est le vert aquarelle de la blouse de Benjamin (`#8CCBC1`), qui peut déborder un peu ;
+  - un trait caché derrière un objet est coupé avec `hidden()`, jamais recouvert d'une forme blanche ;
+  - Benjamin a le crâne chauve, une barbe courte, une blouse à col en V et pas de boucles d'oreilles ; les patients sont des bonshommes bâtons expressifs ;
+  - le texte de la bulle est en Patrick Hand SC (taille 76 environ), pour rester lisible sur mobile ;
+  - tout le dessin doit tenir dans le cadre `110 40 1260 740`.
+- La scène `arthrose()` existe déjà, mais elle n'a pas encore été convertie au trait : elle utilise encore des remplissages blancs. Corrige-la avant de l'utiliser.
+- Si le dossier du générateur a disparu, pars de `docs/assets/images/articles/questions.svg` comme modèle. Il contient les filtres, la police et l'avatar.
+
+**Ajouter l'image à l'article**
+- Exporte le dessin avec `node export.js <scène>-aquarelle`. Le script recadre l'image en 1260 × 740, retire le fond de l'aperçu, et refuse un dessin qui contient encore du blanc.
+- Copie le fichier `<scène>-aquarelle-banniere.svg` dans `docs/assets/images/articles/<slug>.svg`, et garde une copie du PNG dans `private/bd/`.
+- Ajoute deux clés au front matter :
+  - `banner: /assets/images/articles/<slug>.svg` ;
+  - `banner_alt` : une phrase qui décrit le dessin et cite le texte de la bulle, pour les personnes qui ne voient pas l'image.
+- Le test `tests/e2e/banner.spec.js` vérifie automatiquement la bannière de chaque article qui a ces clés.
+
+## 6. Rapport
 
 Termine par un court résumé en français :
 - le chemin du fichier créé ou modifié et le titre ;
+- le chemin de l'image d'en-tête et le texte de sa bulle ;
 - le plan de l'article (titres des sections) ;
 - les mots ou passages dont tu n'es pas sûr, et ceux que tu as dû reformuler fortement ;
 - ce qui pourrait manquer pour que l'article soit complet.
