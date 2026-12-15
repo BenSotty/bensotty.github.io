@@ -23,7 +23,7 @@ Deployment goes through the GitHub Actions workflow "Deploy Jekyll site to Pages
 
 **Two build tools write into the same `_site/` folder.** Jekyll renders HTML from `docs/` (set by `source: ./docs` in the root `_config.yml`). Webpack bundles `docs/assets/js/app.js` and the SCSS it imports into `_site/dist/` (`app-min.js` and `main.css`), and `docs/_includes/head.html` loads those two files. Because of `keep_files: ['dist']`, Jekyll does not delete the webpack output when it rebuilds. So, in CI, Jekyll must run before webpack, and in local development both processes must be running.
 
-**Content is data-driven.** Business content is stored in YAML under `docs/_data/`. `me.yml` holds the contact details, `booking.yml` the consultation locations, prices and schedules, and `reviews.yml` the Google reviews, including the totals shown on the page. To change these, edit the YAML, not the templates.
+**Content is data-driven.** Business content is stored in YAML under `docs/_data/`. `me.yml` holds the contact details, `booking.yml` the consultation locations, prices and schedules, `reviews.yml` the Google reviews, including the totals shown on the page, and `articles.yml` the articles of the "Articles" block of the menu (every article must be listed there, a test checks it). To change these, edit the YAML, not the templates.
 
 **Home page.** The front matter of `docs/index.html` declares `sections` (title and anchor id). `header.html` loops over `page.sections` to build the navbar, which Bootstrap ScrollSpy then follows. The section partials live in `docs/_includes/home/`. Long texts are stored as Markdown includes (`home/about-me/texts/*.md`), captured, then passed to `section.html`.
 

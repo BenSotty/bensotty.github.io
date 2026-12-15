@@ -36,9 +36,11 @@
                 Articles
               </p>
               <ul class="navbar-nav">
-                <li class="nav-item">
-                  <a class="nav-link nav-article-link" href="{{ site.data.faq.url }}">{{ site.data.faq.nav_title }}</a>
-                </li>
+                {% for article in site.data.articles %}
+                  <li class="nav-item">
+                    <a class="nav-link nav-article-link" href="{{ article.url }}">{{ article.nav_title }}</a>
+                  </li>
+                {% endfor %}
               </ul>
             </div>
           </div>

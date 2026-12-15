@@ -1,7 +1,7 @@
 // Header menu of the home page: each link scrolls to its section and becomes active.
 // Below md, the links are in the burger menu, which closes before the page scrolls.
 const { test, expect } = require('@playwright/test');
-const { readData, readHomeSections, isMobileLayout } = require('../helpers');
+const { readArticles, readData, readHomeSections, isMobileLayout } = require('../helpers');
 
 const sections = readHomeSections();
 
@@ -54,14 +54,26 @@ test('the burger menu opens and closes', async ({ page }) => {
   await expect(menu).toBeHidden();
 });
 
-test('the "Articles" link of the mobile menu opens the article', async ({ page }) => {
-  await page.goto('/');
-  test.skip(!isMobileLayout(page), 'Articles block only below md');
+const menuArticles = readData('articles');
 
-  const faq = readData('faq');
+test('every article is listed in the "Articles" block of the menu', ({}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-chromium', 'Checked once, on desktop Chromium');
 
-  await page.locator('.navbar-toggler').click();
-  await page.locator('.nav-article-link').click();
-  await expect(page).toHaveURL(new RegExp(`${faq.url}$`));
-  await expect(page.locator('h1')).toBeVisible();
+  const menuUrls = menuArticles.map((article) => article.url);
+
+  for (const article of readArticles()) {
+    expect(menuUrls, `${article.file} is missing from docs/_data/articles.yml`).toContain(article.permalink);
+  }
 });
+
+for (const article of menuArticles) {
+  test(`the "Articles" link "${article.nav_title}" of the mobile menu opens the article`, async ({ page }) => {
+    await page.goto('/');
+    test.skip(!isMobileLayout(page), 'Articles block only below md');
+
+    await page.locator('.navbar-toggler').click();
+    await page.locator('.nav-article-link', { hasText: article.nav_title }).click();
+    await expect(page).toHaveURL(new RegExp(`${article.url}$`));
+    await expect(page.locator('h1')).toBeVisible();
+  });
+}
