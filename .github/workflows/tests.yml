@@ -26,6 +26,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Install Ruby system libraries
+        # The image has no libyaml (needed by Ruby) and no compiler (needed by some Jekyll gems)
+        run: apt-get update && apt-get install -y --no-install-recommends libyaml-0-2 build-essential
       - name: Setup Ruby
         # Jekyll builds the test site, and the absence spec builds its own copies
         uses: ruby/setup-ruby@4a9ddd6f338a97768b8006bf671dfbad383215f4
