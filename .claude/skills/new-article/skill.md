@@ -43,7 +43,16 @@ Contenu :
 - Chemin : `docs/articles/<slug>.md`. Le slug est tiré du titre : minuscules, sans accents, mots séparés par des tirets (par exemple `osteopathie-mal-de-dos.md`).
 - Front matter : reprends les clés des articles existants. Au minimum `layout: article`, `title` et une `description` d'environ 150 caractères qui résume l'article pour Google.
 - `articleType: expandable-text-list` : à mettre seulement si l'article est une suite de sections `##` qui ont presque toutes au moins 2 paragraphes (chaque section devient alors un bloc dépliable). Dans le doute, suis ce que font les articles existants.
+- **Ajoute l'article au menu de la page d'accueil** : ajoute une entrée à la fin de `docs/_data/articles.yml`, avec `url` (le `permalink` de l'article) et `nav_title` (un titre court, 3 ou 4 mots, par exemple « Arthrose et douleur »). Le bloc « Articles » du menu reprend cette liste. Le test `tests/e2e/navigation.spec.js` échoue si un article de `docs/articles/` n'y figure pas.
 - Ne lance et ne propose aucune commande de build : un build en mode watch tourne déjà.
+
+### Sourcer l'article
+
+Chaque article se termine par une section `## Sources`, qui liste au plus 5 sources : les plus utilisées dans l'article.
+- Si Benjamin cite des sources dans sa dictée, pars de celles-là.
+- Cherche aussi les affirmations principales de l'article (définitions, chiffres, mécanismes, conseils) dans ses documents, avec les outils de `.claude/skills/article-from-sources/skill.md` : étapes 2 à 5 (`search.sh`, choix et lecture des sources, fiche des sources dans `private/articles-sources/<slug>/sources.md`).
+- Ne change pas le propos de Benjamin pour coller aux sources. Si une affirmation n'est appuyée par aucun document, ou si un document la contredit, garde-la et signale-la dans le rapport.
+- Rédige la section en suivant « Section « Sources » de l'article » dans `.claude/skills/article-from-sources/skill.md` : nombre de sources, ordre, format, informations prises dans les documents eux-mêmes.
 
 ## 5. Dessiner l'image d'en-tête
 
@@ -70,7 +79,7 @@ Chaque article commence par une bannière : une petite BD dessinée au trait, po
   - Benjamin a le crâne chauve, une barbe courte, une blouse à col en V et pas de boucles d'oreilles ; les patients sont des bonshommes bâtons expressifs ;
   - le texte de la bulle est en Patrick Hand SC (taille 76 environ), pour rester lisible sur mobile ;
   - tout le dessin doit tenir dans le cadre `110 40 1260 740`.
-- La scène `arthrose()` existe déjà, mais elle n'a pas encore été convertie au trait : elle utilise encore des remplissages blancs. Corrige-la avant de l'utiliser.
+- Les scènes `arthrose()` et `questions()` sont des modèles au trait : pars de l'une d'elles. Chaque scène commence par `maskCount = 0;`.
 - Si le dossier du générateur a disparu, pars de `docs/assets/images/articles/questions.svg` comme modèle. Il contient les filtres, la police et l'avatar.
 
 **Ajouter l'image à l'article**
@@ -85,6 +94,8 @@ Chaque article commence par une bannière : une petite BD dessinée au trait, po
 
 Termine par un court résumé en français :
 - le chemin du fichier créé ou modifié et le titre ;
+- le titre court ajouté au menu de la page d'accueil ;
+- les sources citées, le chemin de la fiche des sources, et les affirmations que les documents n'appuient pas ou contredisent ;
 - le chemin de l'image d'en-tête et le texte de sa bulle ;
 - le plan de l'article (titres des sections) ;
 - les mots ou passages dont tu n'es pas sûr, et ceux que tu as dû reformuler fortement ;
