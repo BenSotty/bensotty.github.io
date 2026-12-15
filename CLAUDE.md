@@ -17,7 +17,7 @@ Production assets: `npm run build`. Lint: `npm run lint` (JS, SCSS and HTML, abo
 
 Tests: `npm test` runs every test on 6 browser and device profiles, in about 2 minutes. `npm run test:quick` runs on desktop Chromium and Pixel 7 only, in about 30 seconds. See the Tests section.
 
-Deployment goes through the GitHub Actions workflow "Deploy Jekyll site to Pages" (`.github/workflows/deploy.yml`). It is triggered manually only, because the trigger on push is commented out. It runs `jekyll build`, then `npm run build`, then `npm run lint` and the Playwright tests, and uploads `_site/`. If the lint or a test fails, nothing is deployed.
+Deployment goes through the GitHub Actions workflow "Deploy Jekyll site to Pages" (`.github/workflows/deploy.yml`). It is triggered manually only, because the trigger on push is commented out. Its `build` job runs `jekyll build`, then `npm run build`, and uploads `_site/`. At the same time, it calls the "Lint and test" workflow (`.github/workflows/tests.yml`). The `deploy` job waits for both, so if the lint or a test fails, nothing is deployed.
 
 ## Architecture
 
@@ -51,7 +51,8 @@ Deployment goes through the GitHub Actions workflow "Deploy Jekyll site to Pages
 - **Data.** Tests read their expected values from the YAML data and the articles, through `tests/helpers.js`. They are not hard-coded, so new articles, places or sections are covered without editing the tests.
 - **Projects.** The 6 profiles are desktop Chromium, Firefox and WebKit, Pixel 7, iPhone 14 and iPad. Checks that do not depend on the browser (links, sitemap) run on desktop-chromium only.
 - **Pre-commit hook.** `simple-git-hooks` installs it (`npm install` reinstalls it) and it runs `npm run lint` (which builds the test site), then the Playwright tests on desktop-chromium and mobile-pixel. `git commit --no-verify` skips it.
-- **CI.** The deploy workflow caches the Playwright browsers. On failure it uploads the HTML report as the `playwright-report` artifact.
+- **CI.** `tests.yml` runs `npm run lint`, then `npx playwright test`, in the official Playwright Docker image, which already has the browsers and their system libraries. It can also be run on its own from the Actions tab. On failure it uploads the HTML report as the `playwright-report` artifact.
+- **Playwright version.** `@playwright/test` is pinned to an exact version in `package.json`, and the image tag in `tests.yml` must match it. A step in `tests.yml` fails if they differ. When upgrading Playwright, change all three: `package.json`, the image tag and that check.
 
 ## Build
 - Ne lance pas et ne propose pas les commandes de build, sauf quand l'utilisateur demande « start dev » : utilise alors la commande `/start-dev`, qui vérifie d'abord ce qui tourne déjà. Quand il dit « stop dev », utilise `/stop-dev`.

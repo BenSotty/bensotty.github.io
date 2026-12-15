@@ -1,0 +1,61 @@
+# Lint and end-to-end tests (see CLAUDE.md > Lint and Tests).
+# Called by the deploy workflow before it deploys, and can be run on its own
+# from the Actions tab.
+name: Lint and test
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # Official Playwright image: the browsers and their system libraries are already
+    # installed, so nothing is downloaded or installed for them at each run.
+    # Its version must be the one of @playwright/test in package.json (checked below).
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+    env:
+      # Firefox refuses to start as root when HOME belongs to another user
+      HOME: /root
+      # No git hook to install in CI
+      SKIP_INSTALL_SIMPLE_GIT_HOOKS: 1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Ruby
+        # Jekyll builds the test site, and the absence spec builds its own copies
+        uses: ruby/setup-ruby@4a9ddd6f338a97768b8006bf671dfbad383215f4
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Setup Node
+        # Stylelint and html-validate need Node 22.22 or later
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+      - name: Install node dependencies
+        run: npm ci
+      - name: Check that the image matches @playwright/test
+        run: |
+          version=$(node -p "require('@playwright/test/package.json').version")
+          if [ "$version" != "1.66.0" ]; then
+            echo "::error::@playwright/test is $version: update the image tag and this check in .github/workflows/tests.yml"
+            exit 1
+          fi
+      # Lint JS, SCSS, then the HTML of the test build (_site-test, also used by the tests)
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        # The Lint step has already built _site-test
+        run: npx playwright test
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7

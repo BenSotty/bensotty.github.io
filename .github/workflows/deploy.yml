@@ -27,6 +27,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Lint and tests, in the Playwright image (tests.yml). They run while the site builds.
+  test:
+    uses: ./.github/workflows/tests.yml
+
   # Build job
   build:
     runs-on: ubuntu-latest
@@ -57,37 +61,6 @@ jobs:
       - name: Build Assets
         # Fill the './_site/dist' folder
         run: npm run build
-      # Lint JS, SCSS, then the HTML of the test build (_site-test, also used by the tests)
-      - name: Lint
-        run: npm run lint
-      # Tests (see CLAUDE.md > Tests): they build their own copy of the site in
-      # _site-test*, so the _site folder uploaded below is not changed.
-      # If a test fails, the job stops and nothing is deployed.
-      - name: Get Playwright version
-        id: playwright
-        run: echo "version=$(npx playwright --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
-      - name: Cache Playwright browsers
-        id: playwright-cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
-      - name: Install Playwright browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps chromium firefox webkit
-      - name: Install Playwright system dependencies
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: npx playwright install-deps chromium firefox webkit
-      - name: Test
-        # The Lint step has already built _site-test
-        run: npx playwright test
-      - name: Upload test report
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-report
-          path: playwright-report
-          retention-days: 7
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3
@@ -98,7 +71,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    # Nothing is deployed unless the lint and the tests pass
+    needs: [build, test]
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
