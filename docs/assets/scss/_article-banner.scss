@@ -1,0 +1,51 @@
+// Banner at the top of the articles (docs/_includes/article-banner.html):
+// an SVG drawing over a paper texture.
+// Below lg, full width, right under the header. From lg, as wide as the text column.
+
+.article-banner-paper {
+  padding: 1rem 0;
+
+  // Light veil over the texture, so that the drawing stands out
+  background:
+    linear-gradient(rgba($white, 0.3), rgba($white, 0.3)),
+    url("../images/articles/banner-paper.webp") center / cover;
+}
+
+.article-banner-img {
+  display: block;
+  width: auto;
+  max-width: calc(100% - 1.5rem);
+  height: auto;
+  max-height: clamp(120px, 22vh, 220px);
+  margin: 0 auto;
+
+  // The ink and the green watercolour take on the paper grain, like real paint on paper
+  mix-blend-mode: multiply;
+}
+
+// Full width: the banner grid loses its margins and gutters
+@include media-breakpoint-down(lg) {
+  .article-banner {
+    max-width: none;
+    padding-inline: 0;
+
+    > .row {
+      margin-inline: 0;
+
+      > * {
+        padding-inline: 0;
+      }
+    }
+  }
+}
+
+// In the text column, with the same space above as the article without a banner
+@include media-breakpoint-up(lg) {
+  .article-banner {
+    padding-top: 3rem;
+  }
+
+  .article-banner-paper {
+    border-radius: var(--bs-border-radius-lg);
+  }
+}

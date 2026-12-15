@@ -1,0 +1,14 @@
+{% comment %}
+  Banner at the top of an article: an SVG drawing over the paper texture (banner-paper.webp, set in _article-banner.scss).
+  Below lg, full width under the header; from lg, as wide as the text column (same grid as article.html).
+  Parameters: image (path of the SVG), alt, and width / height of the SVG (1260 × 740 by default).
+{% endcomment %}
+<div class="article-banner container">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-9 col-xl-8">
+      <div class="article-banner-paper">
+        <img class="article-banner-img" src="{{ include.image | relative_url }}" alt="{{ include.alt }}" width="{{ include.width | default: 1260 }}" height="{{ include.height | default: 740 }}">
+      </div>
+    </div>
+  </div>
+</div>

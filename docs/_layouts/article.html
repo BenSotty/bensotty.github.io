@@ -4,7 +4,10 @@
   <body class="js-not-loaded">
     {% include article-header.html %}
     <main tabindex="0">
-      <div class="container min-vh-100 py-4 py-md-5">
+      {% if page.banner %}
+        {% include article-banner.html image=page.banner alt=page.banner_alt %}
+      {% endif %}
+      <div class="container min-vh-100 py-4 py-md-5{% if page.banner %} pt-lg-4{% endif %}">
         <div class="row justify-content-center">
           <article class="col-12 col-lg-9 col-xl-8 article">
             <div class="article-content {{ page.articleType }}">
