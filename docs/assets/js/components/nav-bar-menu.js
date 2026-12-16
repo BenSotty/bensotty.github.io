@@ -11,7 +11,8 @@ export class NavBarMenu {
     this.menuElt = document.getElementById(id);
     this.menu = Offcanvas.getOrCreateInstance(this.menuElt);
     this.header = document.querySelector('header');
-    this.links = [...this.menuElt.querySelectorAll('.nav-link')];
+    // Section links, and the article links of the "Articles" menu (md and up)
+    this.links = [...this.menuElt.querySelectorAll('.nav-link, .dropdown-item')];
     this.links.forEach((link) => {
       link.addEventListener('click', event => {
         this.onLinkClicked(event);

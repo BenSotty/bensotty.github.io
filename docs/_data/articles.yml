@@ -1,4 +1,5 @@
-# Articles of the "Articles" block of the menu (burger menu, below md), in this order.
+# Articles of the home page menu, in this order: "Articles" block of the burger menu below md,
+# "Articles" dropdown menu from md.
 # Every article of docs/articles/ must be listed here (checked by tests/e2e/navigation.spec.js).
 - url: /articles/vos-questions-avant-de-consulter
   nav_title: Questions fréquentes

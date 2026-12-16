@@ -1,6 +1,6 @@
 // Layout by screen size (Bootstrap breakpoints md = 768px and lg = 992px).
 const { test, expect } = require('@playwright/test');
-const { LG, MD, readArticles } = require('../helpers');
+const { LG, MD, readArticles, readHomeSections } = require('../helpers');
 
 test('the header shows the right menu for the screen size', async ({ page }) => {
   await page.goto('/');
@@ -23,6 +23,39 @@ test('the header shows the right menu for the screen size', async ({ page }) => 
     // The articles block is only for the mobile menu
     await expect(page.locator('.nav-articles')).toBeHidden();
   }
+});
+
+test('the "Articles" menu and the short labels follow the screen size', async ({ page }) => {
+  await page.goto('/');
+
+  const width = page.viewportSize().width;
+  const toggle = page.locator('.nav-articles-toggle');
+  const dots = toggle.locator('.bi-three-dots-vertical');
+  const text = toggle.getByText('Articles');
+
+  if (width < MD) {
+    // In the burger menu, the articles have their own block
+    await expect(page.locator('.nav-articles-dropdown')).toBeHidden();
+    return;
+  }
+
+  // Below lg: three dots, from lg: "Articles" and a chevron
+  await expect(dots).toBeVisible({ visible: width < LG });
+  await expect(text).toBeVisible({ visible: width >= LG });
+
+  // Sections with a short title show it below lg, so the menu fits on one line
+  for (const section of readHomeSections().filter((item) => item.short_title)) {
+    const label = width < LG ? section.short_title : section.title;
+
+    await expect(page.locator(`#header-navbar-${section.id}`)).toHaveText(label, { useInnerText: true });
+  }
+
+  const menu = page.locator('#offcanvasNavbar');
+  const menuBox = await menu.locator('.navbar-nav').first().boundingBox();
+  const sectionLink = await menu.locator('.nav-link').first().boundingBox();
+
+  // The menu fits on one line
+  expect(menuBox.height).toBeLessThan(sectionLink.height * 1.5);
 });
 
 test('the hero text is on the left on large screens, centered below', async ({ page }) => {
