@@ -50,8 +50,18 @@ Contenu :
 - Chemin : `docs/articles/<slug>.md`. Le slug est tiré du titre : minuscules, sans accents, mots séparés par des tirets (par exemple `osteopathie-mal-de-dos.md`).
 - Front matter : reprends les clés des articles existants. Au minimum `layout: article`, `title` et une `description` d'environ 150 caractères qui résume l'article pour Google.
 - Pas d'`articleType: expandable-text-list` : les articles s'affichent sans parties repliables. Seule exception : un article construit comme une FAQ (une question par section `##`, comme « Vos questions avant de consulter »), où chaque question devient un bloc dépliable. Un sommaire « Dans cet article » s'ajoute tout seul dès que l'article a plus de 2 sections `##`.
-- **Ajoute l'article au menu de la page d'accueil** : ajoute une entrée à la fin de `docs/_data/articles.yml`, avec `url` (le `permalink` de l'article) et `nav_title` (un titre court, 3 ou 4 mots, par exemple « Arthrose et douleur »). Le bloc « Articles » du menu reprend cette liste. Le test `tests/e2e/navigation.spec.js` échoue si un article de `docs/articles/` n'y figure pas.
+- **Ajoute l'article au menu de la page d'accueil** : ajoute une entrée à la fin de `docs/_data/articles.yml`, avec `url` (le `permalink` de l'article) `nav_title` (un titre court, 3 ou 4 mots, par exemple « Arthrose et douleur ») et `link_terms` (2 à 5 mots précis, en minuscules, qui désignent le sujet de l'article, par exemple `[arthrose, arthrosique, coxarthrose, gonarthrose]` ; pas de mots trop larges comme « douleur »). Le bloc « Articles » du menu reprend cette liste. Le test `tests/e2e/navigation.spec.js` échoue si un article de `docs/articles/` n'y figure pas.
 - Ne lance et ne propose aucune commande de build : un build en mode watch tourne déjà.
+
+### Relier les pages du site
+
+Les articles et la page d'accueil sont liés entre eux : quand un texte mentionne le sujet d'un article du site (un de ses `link_terms` dans `docs/_data/articles.yml`), cette mention mène à l'article.
+- **Où** : dans le texte des articles (`docs/articles/*.md`) et de la page d'accueil (`docs/_includes/home/`). Jamais dans les titres (`#`, `##`), dans la section « Sources » ni dans les avis Google.
+- **Quand** : à la première mention dans la page, si la page n'a pas déjà un lien vers cet article. Une page ne se lie jamais à elle-même.
+- **Comment** : sans changer le texte, sur le mot lui-même : `[arthrose](/articles/arthrose-vivre-sans-douleur)`. Pour la FAQ, vise la question concernée, avec son ancre de `docs/_data/faq.yml` : `[manipulations](/articles/vos-questions-avant-de-consulter#manipulations)`.
+- **Dans le nouvel article** : lie la première mention des termes des autres articles.
+- **Dans les pages existantes** : cherche les termes du nouvel article (`grep -rniE '<terme1>|<terme2>' docs/articles docs/_includes/home`) et lie leur première mention dans chaque page.
+- Le test `tests/e2e/content.spec.js` échoue si une page mentionne le sujet d'un autre article sans lien vers lui.
 
 ### Sourcer l'article
 
@@ -104,6 +114,7 @@ Termine par un court résumé en français :
 - le chemin du fichier créé ou modifié et le titre ;
 - le nombre de mots du corps de l'article ;
 - le titre court ajouté au menu de la page d'accueil ;
+- les liens ajoutés entre les pages du site (dans le nouvel article et dans les pages existantes) ;
 - les sources citées, le chemin de la fiche des sources, et les affirmations que les documents n'appuient pas ou contredisent ;
 - le chemin de l'image d'en-tête et le texte de sa bulle ;
 - le plan de l'article (titres des sections) ;

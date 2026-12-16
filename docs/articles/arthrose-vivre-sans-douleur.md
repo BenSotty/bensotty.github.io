@@ -61,7 +61,7 @@ Que disent les études ? Les techniques manuelles semblent diminuer la douleur d
 
 Les effets des techniques manuelles sur la douleur et le mouvement sont modestes et temporaires. Leur intérêt est surtout de vous aider à reprendre confiance dans vos mouvements, en complément des explications et du fait d’être rassuré<sup>[6](#source-6)</sup>. La consultation est aussi l’occasion de vous expliquer ce qui se passe, de vous conseiller sur vos exercices et votre mode de vie, et de vous encourager à rester actif<sup>[6](#source-6)</sup>.
 
-Ces techniques sont sûres : aucun effet indésirable grave n’a été rapporté dans les études sur l’arthrose du genou<sup>[13](#source-13)</sup>. Elles sont toujours adaptées à votre arthrose : pendant une poussée inflammatoire, je n’utilise pas de manipulations ; en dehors des poussées, elles sont possibles, sauf si l’arthrose est très évoluée<sup>[16](#source-16)</sup>. L’ostéopathie vient en complément du suivi par votre médecin et, si besoin, du travail avec un kinésithérapeute.
+Ces techniques sont sûres : aucun effet indésirable grave n’a été rapporté dans les études sur l’arthrose du genou<sup>[13](#source-13)</sup>. Elles sont toujours adaptées à votre arthrose : pendant une poussée inflammatoire, je n’utilise pas de [manipulations](/articles/vos-questions-avant-de-consulter#manipulations) ; en dehors des poussées, elles sont possibles, sauf si l’arthrose est très évoluée<sup>[16](#source-16)</sup>. L’ostéopathie vient en complément du suivi par votre médecin et, si besoin, du travail avec un kinésithérapeute.
 
 ## Quand consulter un médecin ?
 

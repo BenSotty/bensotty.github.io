@@ -147,7 +147,7 @@ Crée `private/articles-sources/<slug>/sources.md`, en français, pour que Benja
 
 ## 6. Écrire l'article
 
-Suis les étapes « 3. Écrire l'article » et « 4. Créer le fichier » de `.claude/skills/new-article/skill.md` (ton, structure, longueur, front matter, slug, ajout au menu de la page d'accueil dans `docs/_data/articles.yml`, pas de build), avec ces différences :
+Suis les étapes « 3. Écrire l'article » et « 4. Créer le fichier » de `.claude/skills/new-article/skill.md` (ton, structure, longueur, front matter, slug, ajout au menu de la page d'accueil dans `docs/_data/articles.yml` avec ses `link_terms`, liens entre les pages du site selon « Relier les pages du site », pas de build), avec ces différences :
 - Le contenu vient des sources (étape 4), pas d'une dictée. La règle d'or ci-dessus remplace « n'ajoute aucun fait que Benjamin n'a pas dit ».
 - L'article répond à l'**objectif** donné : chaque volet a sa section, dans l'ordre logique pour un patient (comprendre, puis se rassurer, puis agir).
 - Vulgarise : le niveau des sources est celui d'étudiants, de soignants et de chercheurs, l'article est pour des patients. Explique chaque terme technique en mots simples, garde les détails utiles au patient et laisse le reste. Un chiffre tiré d'une étude est donné simplement (« environ un tiers des personnes »), sans jargon statistique.
@@ -209,7 +209,7 @@ Suis l'étape « 5. Dessiner l'image d'en-tête » de `.claude/skills/new-articl
 En français, court :
 - le chemin de l'article créé, son titre et son plan en une ligne par section ;
 - **le nombre de mots** du corps de l'article (méthode dans `new-article`) ;
-- le titre court ajouté au menu de la page d'accueil (`docs/_data/articles.yml`) ;
+- le titre court et les `link_terms` ajoutés à `docs/_data/articles.yml`, et les liens ajoutés entre les pages du site ;
 - le chemin de la fiche des sources, le nombre de sources par type (livres, articles, recommandations, Cochrane, revues d'ostéopathie, études, cours non publiés) et les sources de la section « Sources » ;
 - le bilan des manques, et les questions de recherche si Consensus a servi ;
 - les manques, les contradictions et les termes à vérifier, s'il y en a, ainsi que les sites qui ont bloqué la lecture ;

@@ -147,3 +147,39 @@ test('the reviews section shows the totals of reviews.yml', async ({ page }) => 
 
   await expect(page.locator('.home-hero-rating')).toContainText(`${reviews.total} avis Google`);
 });
+
+// Pages linked together: on the home page and in each article, a mention of the subject of another
+// article (one of its link_terms in articles.yml) comes with a link to that article.
+const linkedArticles = readData('articles');
+const linkedPages = [
+  { url: '/', content: 'main', excluded: '.reviews' },
+  ...linkedArticles.map((article) => ({ url: article.url, content: '.article-content', excluded: '.article-sources' })),
+];
+
+for (const linkedPage of linkedPages) {
+  test(`${linkedPage.url} links to the articles whose subject it mentions`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop-chromium', 'Checked once, on desktop Chromium');
+    await page.goto(linkedPage.url);
+
+    const { text, hrefs } = await page.locator(linkedPage.content).first().evaluate((content, excluded) => {
+      const copy = content.cloneNode(true);
+
+      for (const element of copy.querySelectorAll(excluded)) {
+        element.remove();
+      }
+
+      return {
+        text: copy.textContent.replace(/\s+/g, ' ').toLowerCase(),
+        hrefs: [...copy.querySelectorAll('a[href]')].map((link) => link.getAttribute('href')),
+      };
+    }, linkedPage.excluded);
+
+    for (const article of linkedArticles.filter((article) => article.url !== linkedPage.url)) {
+      const mentioned = (article.link_terms || []).filter((term) => new RegExp(`(?<!\\p{L})${term}`, 'u').test(text));
+
+      if (mentioned.length > 0) {
+        expect(hrefs.some((href) => href.startsWith(article.url)), `mentions « ${mentioned.join(' », « ')} » without a link to ${article.url}`).toBe(true);
+      }
+    }
+  });
+}

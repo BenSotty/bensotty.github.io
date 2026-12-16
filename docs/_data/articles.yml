@@ -1,9 +1,15 @@
 # Articles of the home page menu, in this order: "Articles" block of the burger menu below md,
 # "Articles" dropdown menu from md.
 # Every article of docs/articles/ must be listed here (checked by tests/e2e/navigation.spec.js).
+# link_terms: lower-case words that name the subject of the article. In the other articles and in
+# the texts of the home page, the first mention of one of them links to the article
+# (checked by tests/e2e/content.spec.js). A term also matches the words that start with it.
 - url: /articles/vos-questions-avant-de-consulter
   nav_title: Questions fréquentes
+  link_terms: [manipulation, craquer, craquement]
 - url: /articles/arthrose-vivre-sans-douleur
   nav_title: Arthrose et douleur
+  link_terms: [arthrose, arthrosique, coxarthrose, gonarthrose]
 - url: /articles/coherence-cardiaque-respirer-pour-aller-mieux
   nav_title: Cohérence cardiaque
+  link_terms: [cohérence cardiaque, stress]

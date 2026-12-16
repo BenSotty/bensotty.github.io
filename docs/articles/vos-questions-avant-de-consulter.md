@@ -69,6 +69,6 @@ Pendant notre échange, je vous pose de nombreuses questions, parfois sur votre 
 
 Le premier objectif est votre sécurité. Je m’assure qu’aucun problème plus sérieux ne se cache derrière vos symptômes. Par exemple, pour une douleur dans le dos, je peux vous demander si vous avez de la fièvre, si vous avez perdu du poids ou si vous avez remarqué des changements en urinant.
 
-Le second objectif est d’adapter le traitement à votre situation. Votre sommeil, votre niveau de stress, votre activité physique, votre poste de travail, votre digestion, ou encore vos anciennes chutes et opérations peuvent tous jouer un rôle. Ils m’aident à comprendre d’où viennent certaines tensions, parfois situées loin de la zone douloureuse.
+Le second objectif est d’adapter le traitement à votre situation. Votre sommeil, votre niveau de [stress](/articles/coherence-cardiaque-respirer-pour-aller-mieux), votre activité physique, votre poste de travail, votre digestion, ou encore vos anciennes chutes et opérations peuvent tous jouer un rôle. Ils m’aident à comprendre d’où viennent certaines tensions, parfois situées loin de la zone douloureuse.
 
 Toutes ces informations restent bien sûr confidentielles. Et vous restez libre de ne pas répondre à une question qui vous met mal à l’aise.
