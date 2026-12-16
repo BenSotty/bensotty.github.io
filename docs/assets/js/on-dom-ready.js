@@ -1,4 +1,6 @@
 import { initArticleHeader } from './components/article-header';
+import { initArticleSources } from './components/article-sources';
+import { initArticleToc } from './components/article-toc';
 import { initPageBookingBtns } from './components/booking-btns';
 import { initPageCollapseableLists } from './components/collapsable-list';
 import {initPageExpandableTextLists } from './components/expandable-text-list';
@@ -16,6 +18,9 @@ export default class OnDomReady {
     initArticleHeader();
     initPageTooltips();
     initPageCollapseableLists();
+    // Before the expandable blocks, which add "Tout déplier" to it
+    initArticleToc();
+    initArticleSources();
     // Collapse the blocks right away: the page must not change height after it shows,
     // or the header links would scroll to a wrong position
     initPageExpandableTextLists();

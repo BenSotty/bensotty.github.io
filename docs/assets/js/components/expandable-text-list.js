@@ -1,6 +1,6 @@
 // Turns each h2 of an .expandable-text-list, and the elements that follow it, into a collapsible block:
 // the first element stays visible, the others are revealed by "Lire plus".
-// Inside an article (.article-content), a table of contents with a "Tout déplier" button is added.
+// Inside a FAQ article (.article-content), a "Tout déplier" button is added to the table of contents.
 
 let expandableCount = 0;
 
@@ -106,13 +106,17 @@ function buildExpandable(list, heading, elements, nextElement) {
   return expandable;
 }
 
-function buildTableOfContents(list, expandables) {
-  const nav = createElement('nav', 'article-toc');
-  const header = createElement('div', 'article-toc-header');
-  const toggleAll = createElement('button', 'article-toc-toggle-all');
-  const items = createElement('ol', 'article-toc-list');
+// Adds "Tout déplier" to the table of contents of the article (article-toc.js),
+// and makes its links open the block they point to
+function connectTableOfContents(list, expandables) {
+  const nav = list.querySelector('.article-toc');
 
-  nav.setAttribute('aria-label', 'Sommaire');
+  if (!nav) {
+    return;
+  }
+
+  const toggleAll = createElement('button', 'article-toc-toggle-all');
+
   toggleAll.type = 'button';
   toggleAll.addEventListener('click', () => {
     const open = !expandables.every(isOpen);
@@ -121,26 +125,23 @@ function buildTableOfContents(list, expandables) {
       setOpen(expandable, open);
     });
   });
+  nav.querySelector('.article-toc-header').append(toggleAll);
 
-  header.append(createElement('p', 'article-toc-title', 'Dans cet article'), toggleAll);
-
-  expandables.forEach((expandable) => {
-    const heading = expandable.querySelector('h2');
-    const link = createElement('a', '', heading.textContent.trim());
-    const item = createElement('li');
-
-    link.href = `#${heading.id}`;
+  nav.querySelectorAll('.article-toc-list a').forEach((link) => {
     link.addEventListener('click', (event) => {
+      const id = decodeURIComponent(link.hash.slice(1));
+
+      // A heading outside a block (a section too short to collapse) keeps the default jump
+      if (!document.getElementById(id)?.closest('.expandable-text')) {
+        return;
+      }
+
       event.preventDefault();
       history.pushState(null, '', link.hash);
-      openTarget(heading.id);
+      openTarget(id);
     });
-    item.append(link);
-    items.append(item);
   });
 
-  nav.append(header, items);
-  list.insertBefore(nav, expandables[0]);
   updateToggleAllButtons();
 }
 
@@ -209,7 +210,7 @@ export function initPageExpandableTextLists() {
     });
 
     if (list.classList.contains('article-content') && expandables.length > 1) {
-      buildTableOfContents(list, expandables);
+      connectTableOfContents(list, expandables);
     }
   });
 

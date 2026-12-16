@@ -15,11 +15,6 @@
     border-left-color: $primary-400;
   }
 
-  h2 {
-    // Added to the header height set by scroll-padding-top on html
-    scroll-margin-top: 1rem;
-  }
-
   .expandable-toggle {
     &:focus-visible {
       outline: 2px solid $primary-700;

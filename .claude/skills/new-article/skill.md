@@ -32,6 +32,13 @@ Structure :
 - **Introduction** : 2 à 4 phrases qui disent au lecteur ce qu'il va apprendre.
 - **Sections** en `##` (et `###` si vraiment nécessaire), avec des titres explicites. Paragraphes courts de 2 à 4 phrases. Listes à puces seulement pour de vraies énumérations.
 - **Conclusion** : un court résumé et, si c'est naturel, une invitation douce à prendre rendez-vous. Pas de ton commercial.
+- **Pas de parties repliables** : toutes les sections sont ouvertes et visibles, avec de simples titres `##` et des paragraphes.
+
+Longueur :
+- Vise **1 000 à 1 500 mots** pour le corps de l'article, sans compter la section « Sources ».
+- Ne rallonge jamais pour atteindre ce chiffre : si le sujet tient en 900 mots, c'est très bien. Pas de répétitions ni de remplissage.
+- Compte les mots à la fin, sans le front matter et sans la section « Sources » :
+  `awk 'NR==1 && /^---$/ {fm=1; next} fm && /^---$/ {fm=0; next} fm {next} /^## Sources/ {exit} {print}' docs/articles/<slug>.md | sed -E 's/<[^>]+>//g; s/\(#source-[0-9]+\)//g' | wc -w`
 
 Contenu :
 - N'ajoute aucun fait, chiffre, étude ou promesse que Benjamin n'a pas dit. Tu peux reformuler, ordonner, relier les idées et expliquer un terme, rien de plus.
@@ -42,17 +49,18 @@ Contenu :
 
 - Chemin : `docs/articles/<slug>.md`. Le slug est tiré du titre : minuscules, sans accents, mots séparés par des tirets (par exemple `osteopathie-mal-de-dos.md`).
 - Front matter : reprends les clés des articles existants. Au minimum `layout: article`, `title` et une `description` d'environ 150 caractères qui résume l'article pour Google.
-- `articleType: expandable-text-list` : à mettre seulement si l'article est une suite de sections `##` qui ont presque toutes au moins 2 paragraphes (chaque section devient alors un bloc dépliable). Dans le doute, suis ce que font les articles existants.
+- Pas d'`articleType: expandable-text-list` : les articles s'affichent sans parties repliables. Seule exception : un article construit comme une FAQ (une question par section `##`, comme « Vos questions avant de consulter »), où chaque question devient un bloc dépliable. Un sommaire « Dans cet article » s'ajoute tout seul dès que l'article a plus de 2 sections `##`.
 - **Ajoute l'article au menu de la page d'accueil** : ajoute une entrée à la fin de `docs/_data/articles.yml`, avec `url` (le `permalink` de l'article) et `nav_title` (un titre court, 3 ou 4 mots, par exemple « Arthrose et douleur »). Le bloc « Articles » du menu reprend cette liste. Le test `tests/e2e/navigation.spec.js` échoue si un article de `docs/articles/` n'y figure pas.
 - Ne lance et ne propose aucune commande de build : un build en mode watch tourne déjà.
 
 ### Sourcer l'article
 
-Chaque article se termine par une section `## Sources`, qui liste au plus 5 sources : les plus utilisées dans l'article.
+Chaque article se termine par une section `## Sources`, et ses affirmations importantes ont des appels de note numérotés. Suis les règles de `.claude/skills/article-from-sources/skill.md` : « Les sources autorisées », « Règle des revues d'ostéopathie », « Règle des cours », « Appels de note » et « Section « Sources » de l'article ».
 - Si Benjamin cite des sources dans sa dictée, pars de celles-là.
-- Cherche aussi les affirmations principales de l'article (définitions, chiffres, mécanismes, conseils) dans ses documents, avec les outils de `.claude/skills/article-from-sources/skill.md` : étapes 2 à 5 (`search.sh`, choix et lecture des sources, fiche des sources dans `private/articles-sources/<slug>/sources.md`).
-- Ne change pas le propos de Benjamin pour coller aux sources. Si une affirmation n'est appuyée par aucun document, ou si un document la contredit, garde-la et signale-la dans le rapport.
-- Rédige la section en suivant « Section « Sources » de l'article » dans `.claude/skills/article-from-sources/skill.md` : nombre de sources, ordre, format, informations prises dans les documents eux-mêmes.
+- Cherche aussi les affirmations principales de l'article (définitions, chiffres, mécanismes, conseils) dans les sources autorisées : étapes 2a à 2e d'article-from-sources (ses documents, les recommandations françaises, Cochrane, et les revues d'ostéopathie pour la partie sur l'ostéopathie), puis les étapes 3 à 5 (choix et lecture des sources, fiche des sources dans `private/articles-sources/<slug>/sources.md`).
+- **Consensus** ne sert que s'il manque des références : fais le bilan des manques (étape 2e), dis à Benjamin si une recherche Consensus est utile, propose-lui des questions de recherche en français et en anglais, et attends son accord avant de la lancer.
+- Les revues d'ostéopathie (IJOM, JOM, *Mains Libres*) et ses cours ne servent que pour la partie sur le rôle de l'ostéopathie. Les cours n'apparaissent jamais dans la section « Sources ».
+- Ne change pas le propos de Benjamin pour coller aux sources. Si une affirmation n'est appuyée par aucune source, ou si une source la contredit, garde-la et signale-la dans le rapport.
 
 ## 5. Dessiner l'image d'en-tête
 
@@ -94,6 +102,7 @@ Chaque article commence par une bannière : une petite BD dessinée au trait, po
 
 Termine par un court résumé en français :
 - le chemin du fichier créé ou modifié et le titre ;
+- le nombre de mots du corps de l'article ;
 - le titre court ajouté au menu de la page d'accueil ;
 - les sources citées, le chemin de la fiche des sources, et les affirmations que les documents n'appuient pas ou contredisent ;
 - le chemin de l'image d'en-tête et le texte de sa bulle ;

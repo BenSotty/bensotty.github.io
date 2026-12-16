@@ -22,6 +22,79 @@ for (const article of readArticles()) {
   });
 }
 
+for (const article of readArticles().filter((article) => !article.articleType)) {
+  test(`article ${article.file} shows every section open, without collapsible blocks`, async ({ page }) => {
+    await page.goto(article.permalink);
+
+    await expect(page.locator('.expandable-text, .expandable-toggle')).toHaveCount(0);
+    for (const heading of await page.locator('.article-content h2').all()) {
+      await expect(heading).toBeVisible();
+      await expect(heading.locator('xpath=following-sibling::*[1]')).toBeVisible();
+    }
+  });
+}
+
+for (const article of readArticles().filter((article) => article.h2Count > 2)) {
+  test(`article ${article.file} has a table of contents with a link to each section`, async ({ page }) => {
+    await page.goto(article.permalink);
+
+    const links = page.locator('.article-toc-list a');
+    const headings = page.locator('.article-content h2');
+
+    await expect(links).toHaveCount(article.h2Count);
+    await expect(links).toHaveText((await headings.allInnerTexts()).map((text) => text.trim()));
+
+    const last = links.last();
+    const id = (await last.getAttribute('href')).slice(1);
+
+    await last.click();
+    await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
+  });
+}
+
+for (const article of readArticles()) {
+  test(`article ${article.file}: each numbered call points to an entry of "Sources", and each entry is called`, async ({ page }) => {
+    await page.goto(article.permalink);
+
+    const calls = await page.locator('.article-content sup a[href^="#source-"]').evaluateAll((links) => links.map((link) => link.hash.slice(1)));
+    const entries = await page.locator('.article-content li[id^="source-"]').evaluateAll((items) => items.map((item) => item.id));
+
+    expect(new Set(calls)).toEqual(new Set(entries));
+    // Numbered in the order of the list
+    entries.forEach((id, index) => {
+      expect(id).toBe(`source-${index + 1}`);
+    });
+  });
+}
+
+const articlesWithSources = readArticles()
+  .filter((article) => readFileSync(path.join(ROOT, 'docs/articles', article.file), 'utf8').includes('class="article-sources"'));
+
+for (const article of articlesWithSources) {
+  test(`article ${article.file}: the sources are closed, and a numbered call opens them at its source`, async ({ page }) => {
+    await page.goto(article.permalink);
+
+    const sources = page.locator('details.article-sources');
+    const call = page.locator('.article-content sup a[href^="#source-"]').last();
+    const id = (await call.getAttribute('href')).slice(1);
+
+    await expect(sources).not.toHaveAttribute('open');
+    await expect(page.locator(`[id="${id}"]`)).toBeHidden();
+
+    await call.click();
+    await expect(sources).toHaveAttribute('open');
+    await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
+
+    // Closed again, the same call opens it again (no hashchange this time)
+    await sources.locator('summary').click();
+    await expect(sources).not.toHaveAttribute('open');
+    await call.scrollIntoViewIfNeeded();
+    await call.click();
+    await expect(sources).toHaveAttribute('open');
+    await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
+  });
+}
+
 test('the home page shows every heading of its Markdown texts', async ({ page }) => {
   await page.goto('/');
 
