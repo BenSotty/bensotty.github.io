@@ -1,7 +1,7 @@
 <footer class="bd-footer py-4 py-md-5 bg-primary-700">
   <div class="container-md py-sm-4 py-md-5 px-sm-4 text-white">
-    <div class="row align-items-center">
-      <div class="col mb-3">
+    <div class="row align-items-center align-items-sm-start">
+      <div class="col col-sm-6 col-lg-4 mb-3">
         {% include logo.html %}
         <ul class="list-unstyled small">
           <li class="mb-2">
@@ -24,12 +24,6 @@
             {% endif %}
           </li>
           <li class="mb-2">
-            <a class="link-white d-flex flow-row align-items-center gap-2" href="{{ site.data.faq.url }}">
-              <i class="bi bi-question-circle-fill text-white fs-4"></i>
-              <span>{{ site.data.faq.nav_title }}</span>
-            </a>
-          </li>
-          <li class="mb-2">
             <div class="d-flex flow-row align-items-center gap-3 text-white">
               <a class="link-white" href="{{ site.data.me.google }}" target="_blank">
                 <i class="bi bi-google fs-4" aria-hidden="true"></i>
@@ -49,7 +43,16 @@
           </li>
         </ul>
       </div>
-      <div class="col mb-3 text-end">
+      <!-- From sm, the articles take the place of the booking button; from lg, there is room for both -->
+      <div class="footer-articles d-none d-sm-block col-sm-6 col-lg-4 mb-3">
+        <p class="text-uppercase fw-semibold small opacity-75 mb-3">Articles</p>
+        <ul class="list-unstyled small mb-0">
+          {% for article in site.data.articles %}
+            <li class="mb-2"><a class="link-white" href="{{ article.url }}">{{ article.nav_title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="footer-booking col col-lg-4 mb-3 text-end d-sm-none d-lg-block">
         {% include booking-button.html class="btn-white btn-responsive" %}
       </div>
     </div>

@@ -6,6 +6,8 @@ const { parse } = require('yaml');
 const ROOT = path.resolve(__dirname, '..');
 const BUILD_DIR = path.join(ROOT, '_site-test');
 
+// Bootstrap sm breakpoint: from here, the footer lists the articles
+const SM = 576;
 // Bootstrap md breakpoint: from here, the full navbar replaces the burger menu
 const MD = 768;
 // Bootstrap lg breakpoint: from here, the hero text is on the left
@@ -40,4 +42,4 @@ function isMobileLayout(page) {
   return page.viewportSize().width < MD;
 }
 
-module.exports = { BUILD_DIR, LG, MD, ROOT, readData, readArticles, readHomeSections, isMobileLayout };
+module.exports = { BUILD_DIR, LG, MD, ROOT, SM, readData, readArticles, readHomeSections, isMobileLayout };

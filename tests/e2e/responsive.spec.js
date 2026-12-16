@@ -1,6 +1,6 @@
 // Layout by screen size (Bootstrap breakpoints md = 768px and lg = 992px).
 const { test, expect } = require('@playwright/test');
-const { LG, MD, readArticles, readHomeSections } = require('../helpers');
+const { LG, MD, SM, readArticles, readData, readHomeSections } = require('../helpers');
 
 test('the header shows the right menu for the screen size', async ({ page }) => {
   await page.goto('/');
@@ -23,6 +23,22 @@ test('the header shows the right menu for the screen size', async ({ page }) => 
     // The articles block is only for the mobile menu
     await expect(page.locator('.nav-articles')).toBeHidden();
   }
+});
+
+test('the footer lists the articles from sm, and keeps the booking button where there is room', async ({ page }) => {
+  await page.goto('/');
+
+  const width = page.viewportSize().width;
+  const articles = page.locator('footer .footer-articles a');
+
+  // Below sm, only the burger menu lists the articles; from sm, the footer does too
+  if (width < SM) {
+    await expect(articles.first()).toBeHidden();
+  } else {
+    await expect(articles).toHaveText(readData('articles').map((article) => article.nav_title));
+  }
+  // Between sm and lg, the articles take the place of the booking button
+  await expect(page.locator('footer .footer-booking')).toBeVisible({ visible: width < SM || width >= LG });
 });
 
 test('the "Articles" menu and the short labels follow the screen size', async ({ page }) => {
