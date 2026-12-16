@@ -154,7 +154,7 @@ Suis les étapes « 3. Écrire l'article » et « 4. Créer le fichier » de `.c
 - **Longueur** : 1 000 à 1 500 mots pour le corps de l'article, sans rallonger (voir `new-article`).
 - Cadre légal : pas de promesse de guérison, pas de diagnostic, pas de traitement de maladies. L'ostéopathie se présente en complément du suivi médical. Quand le sujet s'y prête, rappelle quand consulter un médecin, en t'appuyant sur les signes d'alerte que donnent les sources.
 - Le rôle de l'ostéopathie s'appuie d'abord sur les revues d'ostéopathie, puis sur les autres sources (voir « Priorité dans la partie « rôle de l'ostéopathie » »). Il est décrit tel que les sources le décrivent, sans l'exagérer. Si une revue ou une recommandation conclut que les preuves sont faibles ou absentes, ne le cache pas : dis-le simplement et honnêtement.
-- Pas de nom d'auteur ni de titre d'étude dans le texte : le lecteur suit les appels de note.
+- Pas de nom d'auteur ni de titre d'étude dans le texte : le lecteur suit les appels de note. Les pages des sites officiels ont en plus un lien dans le texte (voir « Liens vers les sites officiels »).
 
 ### Appels de note
 
@@ -163,6 +163,15 @@ Suis les étapes « 3. Écrire l'article » et « 4. Créer le fichier » de `.c
   - ne pas citer plusieurs sources pour une affirmation.
 - Les numéros suivent **l'ordre de première apparition** dans le texte : la première source citée est la 1, la suivante la 2, etc. Une source déjà citée garde son numéro.
 - Pas d'appel pour les phrases qui viennent d'un cours (elles restent dans la fiche des sources), ni pour les phrases de liaison, l'introduction ou la conclusion qui reprennent ce qui est déjà appelé plus haut.
+
+### Liens vers les sites officiels
+
+- Quand une affirmation importante reprend directement une page d'un site officiel (Inserm, HAS, Santé publique France, Assurance Maladie, Société française de rhumatologie), mets un lien vers cette page sur les mots de la phrase qui la reprennent, sans changer le texte. L'appel de note reste à la fin de la phrase :
+  - `L’arthrose est [la maladie des articulations la plus répandue](https://www.inserm.fr/…)<sup>[1](#source-1)</sup>.`
+- Ne cite pas le nom de l'organisme dans le texte (pas de « selon l'Inserm », « l'Assurance Maladie rappelle »…).
+- Le lien est le même que celui de la source dans la section « Sources ».
+- Un lien par page, sur la première affirmation importante qui en vient.
+- Jamais de lien de ce type vers les revues Cochrane, les études, les livres ou les revues d'ostéopathie : l'article reste de la vulgarisation, et le lecteur curieux suit l'appel de note.
 
 ### Section « Sources » de l'article
 

@@ -55,7 +55,7 @@ Contenu :
 
 ### Sourcer l'article
 
-Chaque article se termine par une section `## Sources`, et ses affirmations importantes ont des appels de note numérotés. Suis les règles de `.claude/skills/article-from-sources/skill.md` : « Les sources autorisées », « Règle des revues d'ostéopathie », « Règle des cours », « Appels de note » et « Section « Sources » de l'article ».
+Chaque article se termine par une section `## Sources`, et ses affirmations importantes ont des appels de note numérotés. Suis les règles de `.claude/skills/article-from-sources/skill.md` : « Les sources autorisées », « Règle des revues d'ostéopathie », « Règle des cours », « Appels de note », « Liens vers les sites officiels » et « Section « Sources » de l'article ».
 - Si Benjamin cite des sources dans sa dictée, pars de celles-là.
 - Cherche aussi les affirmations principales de l'article (définitions, chiffres, mécanismes, conseils) dans les sources autorisées : étapes 2a à 2e d'article-from-sources (ses documents, les recommandations françaises, Cochrane, et les revues d'ostéopathie pour la partie sur l'ostéopathie), puis les étapes 3 à 5 (choix et lecture des sources, fiche des sources dans `private/articles-sources/<slug>/sources.md`).
 - **Consensus** ne sert que s'il manque des références : fais le bilan des manques (étape 2e), dis à Benjamin si une recherche Consensus est utile, propose-lui des questions de recherche en français et en anglais, et attends son accord avant de la lancer.

@@ -13,7 +13,7 @@ banner_alt: "Dessin : un patient assis, la tête basse sous un petit nuage de pl
 
 ## Qu’est-ce que l’arthrose ?
 
-L’arthrose est la maladie des articulations la plus répandue<sup>[1](#source-1)</sup>. Elle est rare avant 45 ans, mais elle concerne environ deux personnes sur trois après 65 ans<sup>[1](#source-1)</sup>.
+L’arthrose est [la maladie des articulations la plus répandue](https://www.inserm.fr/dossier/arthrose/)<sup>[1](#source-1)</sup>. Elle est rare avant 45 ans, mais elle concerne environ deux personnes sur trois après 65 ans<sup>[1](#source-1)</sup>.
 
 Dans une articulation, le bout des os est recouvert de cartilage. Avec l’arthrose, ce cartilage s’abîme et s’amincit peu à peu<sup>[2](#source-2)</sup>. Mais il n’est pas le seul en cause. L’os situé juste sous le cartilage se modifie, et la membrane qui tapisse l’intérieur de l’articulation (la membrane synoviale) peut s’enflammer par moments<sup>[3](#source-3)</sup>. L’arthrose touche donc l’articulation dans son ensemble<sup>[3](#source-3)</sup>.
 
@@ -31,11 +31,11 @@ Le surpoids pèse surtout sur les genoux. Chez une personne obèse, chaque palie
 
 La douleur d’arthrose est dite « mécanique » : elle apparaît ou augmente quand vous utilisez l’articulation, et elle se calme au repos<sup>[2](#source-2)</sup>. Le matin, l’articulation peut être raide, le temps de « se dérouiller », en général moins d’un quart d’heure<sup>[2](#source-2)</sup>.
 
-L’arthrose évolue par cycles, avec des phases douloureuses qui peuvent durer plusieurs semaines<sup>[4](#source-4)</sup>. On parle de poussée (ou poussée inflammatoire). La douleur augmente alors nettement en quelques jours, elle peut réveiller la nuit, la raideur du matin dure plus d’un quart d’heure, et l’articulation peut gonfler, rougir ou devenir chaude<sup>[3](#source-3)</sup>.
+L’arthrose [évolue par cycles](https://www.ameli.fr/assure/sante/themes/arthrose-genou/definition-facteurs-favorisants), avec des phases douloureuses qui peuvent durer plusieurs semaines<sup>[4](#source-4)</sup>. On parle de poussée (ou poussée inflammatoire). La douleur augmente alors nettement en quelques jours, elle peut réveiller la nuit, la raideur du matin dure plus d’un quart d’heure, et l’articulation peut gonfler, rougir ou devenir chaude<sup>[3](#source-3)</sup>.
 
 ## Arthrose à la radio ne veut pas dire douleur
 
-C’est sans doute le point le plus rassurant. Parmi les personnes dont la radio montre une arthrose modérée du genou, seules 4 sur 10 environ ont des symptômes<sup>[3](#source-3)</sup>. Les médecins parlent de « dissociation radio-clinique » : une arthrose visible à la radio n’est pas forcément responsable de douleurs, et dans ce cas, aucun traitement n’est nécessaire<sup>[2](#source-2)</sup>.
+C’est sans doute le point le plus rassurant. Parmi les personnes dont la radio montre une arthrose modérée du genou, seules 4 sur 10 environ ont des symptômes<sup>[3](#source-3)</sup>. Les médecins parlent de « dissociation radio-clinique » : [une arthrose visible à la radio n’est pas forcément responsable de douleurs](https://www.ameli.fr/assure/sante/themes/arthrose-genou/symptomes-diagnostic), et dans ce cas, aucun traitement n’est nécessaire<sup>[2](#source-2)</sup>.
 
 Pourquoi ? Parce que la douleur ne dépend pas seulement de l’état du cartilage. Elle peut venir d’une inflammation de la membrane synoviale ou de modifications de l’os, mais aussi de la façon dont les nerfs transmettent et traitent les messages de douleur<sup>[5](#source-5)</sup>. La douleur est une perception : la peur, l’anxiété et les mauvaises expériences passées peuvent l’amplifier<sup>[6](#source-6)</sup>.
 
@@ -45,11 +45,11 @@ Votre douleur dépend donc aussi de facteurs sur lesquels on peut agir, et c’e
 
 ## Bouger : le meilleur allié de vos articulations
 
-On pourrait croire qu’il faut ménager une articulation arthrosique. C’est le contraire. Toutes les recommandations, en France comme à l’étranger, font de l’activité physique adaptée le traitement de première intention de l’arthrose<sup>[3](#source-3)</sup>. Ses bénéfices sont plus grands et ses risques plus faibles que ceux des médicaments<sup>[3](#source-3)</sup>.
+On pourrait croire qu’il faut ménager une articulation arthrosique. C’est le contraire. Toutes les recommandations, en France comme à l’étranger, font de [l’activité physique adaptée le traitement de première intention de l’arthrose](https://www.has-sante.fr/upload/docs/application/pdf/2022-08/fiche_aps_arthroses_vf.pdf)<sup>[3](#source-3)</sup>. Ses bénéfices sont plus grands et ses risques plus faibles que ceux des médicaments<sup>[3](#source-3)</sup>.
 
 Bouger n’aggrave pas l’arthrose<sup>[3](#source-3)</sup>, et les études n’ont pas rapporté d’effet indésirable grave<sup>[3](#source-3)</sup>. Les études les plus récentes montrent que l’exercice améliore probablement la douleur et la mobilité du genou à court terme, même si l’ampleur de cet effet reste discutée<sup>[9](#source-9)</sup>. Pour la hanche, le bénéfice est plus léger<sup>[10](#source-10)</sup>. L’activité physique agit aussi sur le surpoids et sur la santé en général<sup>[3](#source-3)</sup>.
 
-Concrètement, un bon programme associe des exercices pour renforcer les muscles, garder de la souplesse, travailler l’équilibre et l’endurance<sup>[3](#source-3)</sup>. Quelques exercices simples, faciles à retenir, suffisent souvent<sup>[3](#source-3)</sup>. La marche est un bon point de départ, par exemple une heure trois fois par semaine, en dehors des poussées<sup>[1](#source-1)</sup>. La natation et le vélo ne sont pas déconseillés, au contraire<sup>[3](#source-3)</sup>. Le chaud ou le froid avant et après l’effort, une canne ou des bâtons de marche peuvent vous aider<sup>[3](#source-3)</sup>. Si vous êtes en surpoids, perdre du poids soulage aussi vos articulations<sup>[11](#source-11)</sup>.
+Concrètement, un bon programme associe des exercices pour renforcer les muscles, garder de la souplesse, travailler l’équilibre et l’endurance<sup>[3](#source-3)</sup>. Quelques exercices simples, faciles à retenir, suffisent souvent<sup>[3](#source-3)</sup>. La marche est un bon point de départ, par exemple une heure trois fois par semaine, en dehors des poussées<sup>[1](#source-1)</sup>. La natation et le vélo ne sont pas déconseillés, au contraire<sup>[3](#source-3)</sup>. Le chaud ou le froid avant et après l’effort, une canne ou des bâtons de marche peuvent vous aider<sup>[3](#source-3)</sup>. Si vous êtes en surpoids, [perdre du poids soulage aussi vos articulations](https://www.ameli.fr/assure/sante/themes/arthrose-genou/vivre-arthrose-genou)<sup>[11](#source-11)</sup>.
 
 Pendant une poussée, mettez l’articulation au repos relatif. Dès qu’elle est terminée, même s’il reste un peu de douleur, reprenez l’activité : le mouvement nourrit le cartilage et l’aide à se réparer<sup>[3](#source-3)</sup>.
 
