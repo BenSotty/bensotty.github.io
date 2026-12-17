@@ -1,7 +1,7 @@
 import { Offcanvas } from 'bootstrap';
 
 // Table of contents ("Dans cet article") of the articles with more than 2 h2, with a link to each h2.
-// article.html decides which articles get one: article-header.html then adds "Dans cet article" to the header.
+// editorial.html decides which articles get one: editorial-header.html then adds "Dans cet article" to the header.
 // - The box sits in the text, before the first h2.
 // - A copy of the links goes at the top of the panel on the right (.article-toc-offcanvas), opened from
 //   anywhere on the page by "Dans cet article" from lg, by the burger icon below lg.
@@ -13,7 +13,7 @@ const ACTIVE_OFFSET = 24;
 
 export function initArticleToc() {
   const panel = document.querySelector('.article-toc-offcanvas');
-  const content = document.querySelector('.article-content');
+  const content = document.querySelector('.editorial-content');
 
   if (!panel || !content) {
     return;
@@ -103,7 +103,7 @@ function fillOffcanvas(panel, headings) {
 // At the very bottom of the page, the last section is the one being read.
 function highlightCurrentSection(headings) {
   const links = [...document.querySelectorAll('.article-toc-list a, .article-toc-menu-list a')];
-  const header = document.querySelector('.article-header');
+  const header = document.querySelector('.editorial-header');
   let scheduled = false;
 
   const update = () => {

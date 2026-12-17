@@ -1,5 +1,4 @@
 ---
-layout: article
 permalink: /articles/arthrose-vivre-sans-douleur
 title: "Arthrose : vivre sans avoir mal"
 description: "Qu’est-ce que l’arthrose, pourquoi elle ne fait pas toujours mal, comment bouger pour garder des articulations en forme, et ce que l’ostéopathie peut vous apporter."

@@ -12,14 +12,14 @@ function isLarge(page) {
 // Site links for the screen size: in the header from lg, in the panel below lg (opened first)
 async function siteLinks(page) {
   if (isLarge(page)) {
-    await expect(page.locator('.article-header-menu-btn')).toBeHidden();
-    return page.locator('.article-header-nav a');
+    await expect(page.locator('.editorial-header-menu-btn')).toBeHidden();
+    return page.locator('.editorial-header-nav a');
   }
 
-  await expect(page.locator('.article-header-nav')).toBeHidden();
-  await page.locator('.article-header-menu-btn').click();
+  await expect(page.locator('.editorial-header-nav')).toBeHidden();
+  await page.locator('.editorial-header-menu-btn').click();
   await expect(page.locator('.article-toc-offcanvas')).toHaveClass(/show/);
-  await expect(page.locator('.article-header-menu-btn')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.editorial-header-menu-btn')).toHaveAttribute('aria-expanded', 'true');
   return page.locator('.article-menu-links a');
 }
 
@@ -41,10 +41,10 @@ for (const url of pages) {
 test('the articles page has no burger menu, and its header only links to the home page', async ({ page }) => {
   await page.goto('/articles/');
 
-  await expect(page.locator('.article-header-menu-btn')).toHaveCount(0);
+  await expect(page.locator('.editorial-header-menu-btn')).toHaveCount(0);
   await expect(page.locator('.article-toc-offcanvas')).toHaveCount(0);
-  await expect(page.locator('.article-header-nav a')).toHaveText(['Accueil']);
-  await expect(page.locator('.article-header-nav')).toBeVisible({ visible: isLarge(page) });
+  await expect(page.locator('.editorial-header-nav a')).toHaveText(['Accueil']);
+  await expect(page.locator('.editorial-header-nav')).toBeVisible({ visible: isLarge(page) });
 });
 
 for (const [label, target] of [['Tous les articles', /\/articles\/$/], ['Accueil', /\/$/]]) {

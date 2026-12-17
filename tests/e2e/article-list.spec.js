@@ -34,8 +34,8 @@ test('the title of the articles page stays out of the header on scroll', async (
   // Scrolled by script: the mouse wheel does not exist in mobile WebKit
   await page.evaluate(() => window.scrollTo(0, 1500));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
-  await expect(page.locator('.article-header')).not.toHaveClass(/show-title/);
-  await expect(page.locator('.article-header-title')).toHaveText('');
+  await expect(page.locator('.editorial-header')).not.toHaveClass(/show-title/);
+  await expect(page.locator('.editorial-header-title')).toHaveText('');
 });
 
 test('a click anywhere on a card opens its article', async ({ page }) => {
@@ -51,7 +51,7 @@ test('a click anywhere on a card opens its article', async ({ page }) => {
 
 test('the "Articles" label of the article header leads to the articles page', async ({ page }) => {
   await page.goto(listed[0].permalink);
-  await page.locator('.article-header-section').click();
+  await page.locator('.editorial-header-section').click();
   await expect(page).toHaveURL(/\/articles\/$/);
   await expect(page.locator('h1')).toHaveText('Articles');
 });

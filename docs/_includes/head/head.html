@@ -6,7 +6,7 @@
 {% endif %}
 {% assign description = page.description | default: "Benjamin Sotty, ostéopathe à domicile autour de Rennes et en cabinet à Rennes, Saint-Grégoire et Romillé. Consultations pour douleurs lombaires, cervicales, articulaires, troubles digestifs, suites d'entorses et accompagnement de personnes âgées, femmes enceintes, nourrissons, enfants et sportifs." %}
 {% assign summary = page.summary | default: page.description | default: 'Benjamin Sotty, ostéopathe à domicile autour de Rennes et en cabinet à Rennes, Saint-Grégoire et Romillé.' %}
-{% if page.layout == 'article' %}
+{% if page.layout == 'editorial' and page.editorial_type == 'article' %}
   {% assign ogType = 'article' %}
 {% else %}
   {% assign ogType = 'website' %}

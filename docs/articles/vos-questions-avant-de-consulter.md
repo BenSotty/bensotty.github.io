@@ -1,5 +1,4 @@
 ---
-layout: article
 permalink: /articles/vos-questions-avant-de-consulter
 title: "Vos questions avant de consulter"
 description: "Manipulations, tenue, quand consulter un ostéopathe, questions posées en consultation : les réponses de Benjamin Sotty, ostéopathe dans la région rennaise, aux questions fréquentes des patients."

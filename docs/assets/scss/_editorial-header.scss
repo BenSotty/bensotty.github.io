@@ -1,16 +1,16 @@
-// Header of the articles (docs/_includes/article-header.html)
-.article-header {
+// Header of the editorial pages: articles, articles page and advice pages (docs/_includes/editorial-header.html)
+.editorial-header {
   background-color: $primary-700;
   color: $white;
 
-  .article-header-content {
+  .editorial-header-content {
     display: flex;
     align-items: center;
     gap: 1rem;
     height: 100%;
   }
 
-  .article-header-brand {
+  .editorial-header-brand {
     flex-shrink: 0;
     color: $white;
     text-decoration: none;
@@ -19,12 +19,12 @@
     font-size: $navbar-brand-font-size;
   }
 
-  .article-header-logo-short {
+  .editorial-header-logo-short {
     display: none;
   }
 
   // min-width: 0 lets the title shrink and be truncated
-  .article-header-context {
+  .editorial-header-context {
     flex: 1 1 0;
     min-width: 0;
     padding-left: 1rem;
@@ -32,8 +32,8 @@
     line-height: 1.5;
   }
 
-  // Link to the page that lists every article
-  .article-header-section {
+  // Link to the page that lists every article; plain text on an advice page ("Conseils")
+  .editorial-header-section {
     display: block;
     color: $white;
     text-decoration: none;
@@ -42,12 +42,12 @@
     letter-spacing: 0.1rem;
     text-transform: uppercase;
 
-    &:hover {
+    &:is(a):hover {
       text-decoration: underline;
     }
   }
 
-  .article-header-title {
+  .editorial-header-title {
     max-height: 0;
     overflow: hidden;
     opacity: 0;
@@ -57,14 +57,14 @@
     transition: max-height 250ms ease, opacity 250ms ease;
   }
 
-  &.show-title .article-header-title {
+  &.show-title .editorial-header-title {
     max-height: 1.5em;
     opacity: 1;
   }
 
   // From lg, links of the header, separated by a line like the menu of the home page:
   // home page, every article, and the button that opens the table of contents (article-toc.js)
-  .article-header-nav {
+  .editorial-header-nav {
     flex-shrink: 0;
     align-items: center;
     gap: 0.25rem;
@@ -78,8 +78,8 @@
     }
   }
 
-  .article-header-nav-link,
-  .article-header-toc-btn {
+  .editorial-header-nav-link,
+  .editorial-header-toc-btn {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -106,7 +106,7 @@
     }
   }
 
-  .article-header-toc-btn {
+  .editorial-header-toc-btn {
     .bi-chevron-down {
       font-size: 0.75rem;
       transition: transform 200ms ease;
@@ -118,7 +118,7 @@
   }
 
   // Below lg, the burger icon of the home page, with a light round on hover
-  .article-header-menu-btn {
+  .editorial-header-menu-btn {
     display: flex;
     flex-shrink: 0;
     align-items: center;
@@ -145,23 +145,23 @@
   }
 
   // Useless without JS
-  .js-not-loaded & .article-header-toc-btn,
-  .js-not-loaded & .article-header-menu-btn {
+  .js-not-loaded & .editorial-header-toc-btn,
+  .js-not-loaded & .editorial-header-menu-btn {
     display: none;
   }
 
   // On phones, the logo is shortened when the title shows, to leave it enough room
   @include media-breakpoint-down(sm) {
-    .article-header-title {
+    .editorial-header-title {
       font-size: $font-size-sm;
     }
 
     &.show-title {
-      .article-header-logo-full {
+      .editorial-header-logo-full {
         display: none;
       }
 
-      .article-header-logo-short {
+      .editorial-header-logo-short {
         display: block;
       }
     }
@@ -169,11 +169,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .article-header .article-header-title,
-  .article-header .article-header-nav-link,
-  .article-header .article-header-toc-btn,
-  .article-header .article-header-menu-btn,
-  .article-header .article-header-toc-btn .bi-chevron-down {
+  .editorial-header .editorial-header-title,
+  .editorial-header .editorial-header-nav-link,
+  .editorial-header .editorial-header-toc-btn,
+  .editorial-header .editorial-header-menu-btn,
+  .editorial-header .editorial-header-toc-btn .bi-chevron-down {
     transition: none;
   }
 }

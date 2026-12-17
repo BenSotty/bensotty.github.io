@@ -1,5 +1,4 @@
 ---
-layout: article
 permalink: /articles/coherence-cardiaque-respirer-pour-aller-mieux
 title: "Cohérence cardiaque et bien-être"
 description: "Ce qu’est la cohérence cardiaque, ce qu’elle peut apporter pour le calme, la douleur et les troubles digestifs, ce que disent vraiment les études, et comment la pratiquer."

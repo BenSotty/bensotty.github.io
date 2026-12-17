@@ -17,9 +17,9 @@ function readData(name) {
   return parse(readFileSync(path.join(ROOT, 'docs/_data', `${name}.yml`), 'utf8'));
 }
 
-// Articles of docs/articles/: front matter and number of "## " headings
-function readArticles() {
-  const dir = path.join(ROOT, 'docs/articles');
+// Markdown pages of a folder of docs/: front matter and number of "## " headings
+function readMarkdownPages(folder) {
+  const dir = path.join(ROOT, 'docs', folder);
 
   return readdirSync(dir)
     .filter((file) => file.endsWith('.md'))
@@ -29,6 +29,16 @@ function readArticles() {
 
       return { file, ...parse(frontMatter), h2Count: (body.match(/^##(?!#)/gm) || []).length };
     });
+}
+
+// Articles of docs/articles/
+function readArticles() {
+  return readMarkdownPages('articles');
+}
+
+// Advice pages of docs/conseils/, to share with a patient
+function readAdvice() {
+  return readMarkdownPages('conseils');
 }
 
 // Sections of the home page, from the front matter of docs/index.html
@@ -42,4 +52,4 @@ function isMobileLayout(page) {
   return page.viewportSize().width < MD;
 }
 
-module.exports = { BUILD_DIR, LG, MD, ROOT, SM, readData, readArticles, readHomeSections, isMobileLayout };
+module.exports = { BUILD_DIR, LG, MD, ROOT, SM, readData, readAdvice, readArticles, readHomeSections, isMobileLayout };

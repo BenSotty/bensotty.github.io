@@ -1,6 +1,6 @@
 // Layout by screen size (Bootstrap breakpoints md = 768px and lg = 992px).
 const { test, expect } = require('@playwright/test');
-const { LG, MD, SM, readArticles, readData, readHomeSections } = require('../helpers');
+const { LG, MD, SM, readAdvice, readArticles, readData, readHomeSections } = require('../helpers');
 
 test('the header shows the right menu for the screen size', async ({ page }) => {
   await page.goto('/');
@@ -88,7 +88,7 @@ test('the hero text is on the left on large screens, centered below', async ({ p
   }
 });
 
-for (const url of ['/', ...readArticles().map((article) => article.permalink)]) {
+for (const url of ['/', ...[...readArticles(), ...readAdvice()].map((item) => item.permalink)]) {
   test(`${url}: nothing overflows the screen sideways`, async ({ page }) => {
     await page.goto(url);
 

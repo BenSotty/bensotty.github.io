@@ -1,8 +1,8 @@
-// Layout of the Markdown articles (docs/_layouts/article.html)
+// Layout of the editorial pages, articles and advice pages (docs/_layouts/editorial.html)
 
 @use "sass:map";
 
-.article {
+.editorial {
   line-height: 1.7;
 
   // Same title as the home page sections: green, with a short line below
@@ -122,7 +122,7 @@
 }
 
 // Call to action at the end of an article
-.article-cta {
+.editorial-cta {
   @include rfs(3rem, margin-top);
 
   padding: 1.5rem;
@@ -130,7 +130,7 @@
   background-color: $primary-50;
   border: 1px solid $primary-100;
 
-  .article-cta-title {
+  .editorial-cta-title {
     margin-bottom: 0.25rem;
     font-weight: $font-weight-bold;
 
@@ -139,14 +139,14 @@
     color: $primary-800;
   }
 
-  .article-cta-contact {
+  .editorial-cta-contact {
     text-decoration: none;
     font-weight: 500;
   }
 }
 
 @media print {
-  .article-cta {
+  .editorial-cta {
     display: none;
   }
 }

@@ -13,7 +13,7 @@ Si ce message ne contient pas de dictée, demande-lui simplement : « De quoi vo
 ## 1. Regarder ce qui existe déjà
 
 Avant d'écrire :
-- Lis `docs/_layouts/article.html` et les articles déjà présents dans `docs/articles/` pour reprendre exactement les mêmes clés de front matter et la même mise en forme.
+- Lis `docs/_layouts/editorial.html` et les articles déjà présents dans `docs/articles/` pour reprendre exactement les mêmes clés de front matter et la même mise en forme.
 - Si un article sur le même sujet existe déjà, inachevé ou non, demande à Benjamin s'il veut le compléter ou en créer un nouveau. Ne l'écrase jamais sans son accord.
 
 ## 2. Comprendre la dictée
@@ -47,7 +47,7 @@ Contenu :
 ## 4. Créer le fichier
 
 - Chemin : `docs/articles/<slug>.md`. Le slug est tiré du titre : minuscules, sans accents, mots séparés par des tirets (par exemple `osteopathie-mal-de-dos.md`).
-- Front matter : reprends les clés des articles existants. Au minimum `layout: article`, `title` et une `description` d'environ 150 caractères qui résume l'article pour Google.
+- Front matter : reprends les clés des articles existants. Au minimum `title` et une `description` d'environ 150 caractères qui résume l'article pour Google.
 - **Pas de parties repliables** : toutes les sections sont ouvertes, avec de simples titres `##` et des paragraphes, sans `articleType: expandable-text-list`. Seule exception : un article construit comme une FAQ (une question par section `##`, comme « Vos questions avant de consulter »), où chaque question devient un bloc dépliable. Un sommaire « Dans cet article » s'ajoute tout seul dès que l'article a plus de 2 sections `##`.
 - **Ajoute l'article au menu de la page d'accueil** : ajoute une entrée à la fin de `docs/_data/articles.yml`, avec `url` (le `permalink` de l'article), `nav_title` (un titre court, 3 ou 4 mots, par exemple « Arthrose et douleur ») et `link_terms` (2 à 5 mots précis, en minuscules, qui désignent le sujet de l'article, par exemple `[arthrose, arthrosique, coxarthrose, gonarthrose]` ; pas de mots trop larges comme « douleur »). Le test `tests/e2e/navigation.spec.js` échoue si un article de `docs/articles/` n'y figure pas.
 

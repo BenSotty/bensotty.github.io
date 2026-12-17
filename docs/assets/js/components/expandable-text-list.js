@@ -1,6 +1,6 @@
 // Turns each h2 of an .expandable-text-list, and the elements that follow it, into a collapsible block:
 // the first element stays visible, the others are revealed by "Lire plus".
-// Inside a FAQ article (.article-content), a "Tout déplier" button is added to the table of contents.
+// Inside a FAQ article (.editorial-content), a "Tout déplier" button is added to the table of contents.
 
 let expandableCount = 0;
 
@@ -43,7 +43,7 @@ function isOpen(expandable) {
 }
 
 function updateToggleAllButtons() {
-  const expandables = [...document.querySelectorAll('.article-content .expandable-text')];
+  const expandables = [...document.querySelectorAll('.editorial-content .expandable-text')];
   const allOpen = expandables.every(isOpen);
 
   document.querySelectorAll('.article-toc-toggle-all').forEach((button) => {
@@ -209,7 +209,7 @@ export function initPageExpandableTextLists() {
       expandables.push(buildExpandable(list, heading, elements, element));
     });
 
-    if (list.classList.contains('article-content') && expandables.length > 1) {
+    if (list.classList.contains('editorial-content') && expandables.length > 1) {
       connectTableOfContents(expandables);
     }
   });

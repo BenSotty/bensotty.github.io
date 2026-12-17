@@ -13,10 +13,10 @@ for (const article of readArticles()) {
 
     await expect(page).toHaveTitle(new RegExp(`^${article.title}`));
     await expect(page.locator('h1')).toHaveText(article.title);
-    await expect(page.locator('.article-content h2')).toHaveCount(article.h2Count);
+    await expect(page.locator('.editorial-content h2')).toHaveCount(article.h2Count);
     expect(await page.locator('meta[name="description"]').getAttribute('content')).toBe(article.description);
 
-    const text = await page.locator('.article-content').innerText();
+    const text = await page.locator('.editorial-content').innerText();
 
     expect(text).not.toMatch(LEFTOVER_MARKDOWN);
   });
@@ -27,7 +27,7 @@ for (const article of readArticles().filter((article) => !article.articleType)) 
     await page.goto(article.permalink);
 
     await expect(page.locator('.expandable-text, .expandable-toggle')).toHaveCount(0);
-    for (const heading of await page.locator('.article-content h2').all()) {
+    for (const heading of await page.locator('.editorial-content h2').all()) {
       await expect(heading).toBeVisible();
       await expect(heading.locator('xpath=following-sibling::*[1]')).toBeVisible();
     }
@@ -39,7 +39,7 @@ for (const article of readArticles().filter((article) => article.h2Count > 2)) {
     await page.goto(article.permalink);
 
     const links = page.locator('.article-toc-list a');
-    const headings = page.locator('.article-content h2');
+    const headings = page.locator('.editorial-content h2');
 
     await expect(links).toHaveCount(article.h2Count);
     await expect(links).toHaveText((await headings.allInnerTexts()).map((text) => text.trim()));
@@ -56,8 +56,8 @@ for (const article of readArticles()) {
   test(`article ${article.file}: each numbered call points to an entry of "Sources", and each entry is called`, async ({ page }) => {
     await page.goto(article.permalink);
 
-    const calls = await page.locator('.article-content sup a[href^="#source-"]').evaluateAll((links) => links.map((link) => link.hash.slice(1)));
-    const entries = await page.locator('.article-content li[id^="source-"]').evaluateAll((items) => items.map((item) => item.id));
+    const calls = await page.locator('.editorial-content sup a[href^="#source-"]').evaluateAll((links) => links.map((link) => link.hash.slice(1)));
+    const entries = await page.locator('.editorial-content li[id^="source-"]').evaluateAll((items) => items.map((item) => item.id));
 
     expect(new Set(calls)).toEqual(new Set(entries));
     // Numbered in the order of the list
@@ -75,7 +75,7 @@ for (const article of articlesWithSources) {
     await page.goto(article.permalink);
 
     const sources = page.locator('details.article-sources');
-    const call = page.locator('.article-content sup a[href^="#source-"]').last();
+    const call = page.locator('.editorial-content sup a[href^="#source-"]').last();
     const id = (await call.getAttribute('href')).slice(1);
 
     await expect(sources).not.toHaveAttribute('open');
@@ -153,7 +153,7 @@ test('the reviews section shows the totals of reviews.yml', async ({ page }) => 
 const linkedArticles = readData('articles');
 const linkedPages = [
   { url: '/', content: 'main', excluded: '.reviews' },
-  ...linkedArticles.map((article) => ({ url: article.url, content: '.article-content', excluded: '.article-sources' })),
+  ...linkedArticles.map((article) => ({ url: article.url, content: '.editorial-content', excluded: '.article-sources' })),
 ];
 
 for (const linkedPage of linkedPages) {

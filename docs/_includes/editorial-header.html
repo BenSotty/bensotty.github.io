@@ -1,42 +1,47 @@
-<header class="article-header fixed-top">
-  <div class="container-fluid article-header-content">
-    <a class="article-header-brand" href="/" aria-label="Benjamin Sotty, ostéopathe : retour à l’accueil">
-      <div class="article-header-logo-full">{% include logo.html %}</div>
-      <div class="article-header-logo-short">{% include logo.html short=true %}</div>
+<header class="editorial-header fixed-top">
+  <div class="container-fluid editorial-header-content">
+    <a class="editorial-header-brand" href="/" aria-label="Benjamin Sotty, ostéopathe : retour à l’accueil">
+      <div class="editorial-header-logo-full">{% include logo.html %}</div>
+      <div class="editorial-header-logo-short">{% include logo.html short=true %}</div>
     </a>
-    <div class="article-header-context">
-      <a class="article-header-section" href="/articles/">Articles</a>
-      <div class="article-header-title" aria-hidden="true"></div>
+    <div class="editorial-header-context">
+      {% if is_advice %}
+        <span class="editorial-header-section">Conseils</span>
+      {% else %}
+        <a class="editorial-header-section" href="/articles/">Articles</a>
+      {% endif %}
+      <div class="editorial-header-title" aria-hidden="true"></div>
     </div>
     {% comment %}
       From lg, links in the header, separated like the menu of the home page: the button that opens the
       table of contents of the article ("Dans cet article", article-toc.js), every article, home page.
-      On the articles page (is_article_list, set by article-list.html), only the link to the home page.
+      On the articles page (is_article_list, set by article-list.html) and on an advice page (is_advice,
+      set by editorial.html), only the link to the home page, and no burger menu below lg: the logo leads home.
     {% endcomment %}
-    <nav class="article-header-nav d-none d-lg-flex" aria-label="Navigation du site">
+    <nav class="editorial-header-nav d-none d-lg-flex" aria-label="Navigation du site">
       {% if has_toc %}
-        <button class="article-header-toc-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#article-toc-offcanvas" aria-controls="article-toc-offcanvas" aria-expanded="false">
+        <button class="editorial-header-toc-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#article-toc-offcanvas" aria-controls="article-toc-offcanvas" aria-expanded="false">
           Dans cet article <i class="bi bi-chevron-down" aria-hidden="true"></i>
         </button>
         <div class="vr"></div>
       {% endif %}
-      {% unless is_article_list %}
-        <a class="article-header-nav-link" href="/articles/">Tous les articles</a>
+      {% unless is_article_list or is_advice %}
+        <a class="editorial-header-nav-link" href="/articles/">Tous les articles</a>
         <div class="vr"></div>
       {% endunless %}
-      <a class="article-header-nav-link" href="/">Accueil</a>
+      <a class="editorial-header-nav-link" href="/">Accueil</a>
     </nav>
-    {% unless is_article_list %}
+    {% unless is_article_list or is_advice %}
       {% comment %}
         Below lg, the burger icon of the home page opens the panel: the table of contents, if any, then the site links
       {% endcomment %}
-      <button class="article-header-menu-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#article-toc-offcanvas" aria-controls="article-toc-offcanvas" aria-expanded="false" aria-label="Menu">
+      <button class="editorial-header-menu-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#article-toc-offcanvas" aria-controls="article-toc-offcanvas" aria-expanded="false" aria-label="Menu">
         {% include svg-icons/burger-menu.svg %}
       </button>
     {% endunless %}
   </div>
 </header>
-{% unless is_article_list %}
+{% unless is_article_list or is_advice %}
 {% comment %}
   Panel on the right. article-toc.js puts the links of the table of contents at the top of its body.
   The site links are only for small screens: from lg, they are in the header.

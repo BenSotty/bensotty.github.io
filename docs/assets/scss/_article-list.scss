@@ -1,7 +1,7 @@
 // Page that lists the articles (docs/articles/index.html, _layouts/article-list.html)
 
 .article-list {
-  // Same title as the articles (article.scss)
+  // Same title as the articles (editorial.scss)
   h1 {
     @include section-title;
 
@@ -38,7 +38,7 @@
     outline-offset: 2px;
   }
 
-  // Same paper as the banner of the articles (_article-banner.scss)
+  // Same paper as the banner of the articles (_editorial-banner.scss)
   .article-card-paper {
     padding: 0.75rem;
     background:

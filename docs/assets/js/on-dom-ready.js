@@ -1,4 +1,4 @@
-import { initArticleHeader, initArticleMenu } from './components/article-header';
+import { initEditorialHeader, initArticleMenu } from './components/editorial-header';
 import { initArticleSources } from './components/article-sources';
 import { initArticleToc } from './components/article-toc';
 import { initPageBookingBtns } from './components/booking-btns';
@@ -15,7 +15,7 @@ export default class OnDomReady {
     if (document.getElementById(NAV_BAR_MENU_ID)) {
       new NavBarMenu(NAV_BAR_MENU_ID);
     }
-    initArticleHeader();
+    initEditorialHeader();
     initArticleMenu();
     initPageTooltips();
     initPageCollapseableLists();

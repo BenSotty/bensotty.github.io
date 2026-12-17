@@ -16,7 +16,7 @@ function isLarge(page) {
 
 // The button of the header that opens the panel for the screen size
 function panelButton(page) {
-  return page.locator(isLarge(page) ? '.article-header-toc-btn' : '.article-header-menu-btn');
+  return page.locator(isLarge(page) ? '.editorial-header-toc-btn' : '.editorial-header-menu-btn');
 }
 
 // The address ends with the anchor of the heading (decoded: headings with accents have encoded ids)
@@ -28,7 +28,7 @@ async function expectHash(page, id) {
 // unless the page is at its very bottom
 async function expectHeadingUnderHeader(page, id) {
   await expect.poll(async () => page.evaluate((headingId) => {
-    const headerBottom = document.querySelector('.article-header').getBoundingClientRect().bottom;
+    const headerBottom = document.querySelector('.editorial-header').getBoundingClientRect().bottom;
     const top = document.getElementById(headingId).getBoundingClientRect().top;
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
 
@@ -40,10 +40,10 @@ for (const article of withToc) {
   test(`article ${article.file}: a box in the text, and the header button follows the screen size`, async ({ page }) => {
     await page.goto(article.permalink);
 
-    const tocButton = page.locator('.article-header-toc-btn');
-    const menuButton = page.locator('.article-header-menu-btn');
+    const tocButton = page.locator('.editorial-header-toc-btn');
+    const menuButton = page.locator('.editorial-header-menu-btn');
 
-    await expect(page.locator('.article-content .article-toc')).toBeVisible();
+    await expect(page.locator('.editorial-content .article-toc')).toBeVisible();
     if (isLarge(page)) {
       await expect(tocButton).toBeVisible();
       await expect(tocButton).toHaveText('Dans cet article');
@@ -62,7 +62,7 @@ for (const article of withoutToc) {
     await page.goto(article.permalink);
 
     await expect(page.locator('.article-toc')).toHaveCount(0);
-    await expect(page.locator('.article-header-toc-btn')).toHaveCount(0);
+    await expect(page.locator('.editorial-header-toc-btn')).toHaveCount(0);
     await expect(page.locator('.article-toc-menu-list')).toHaveCount(0);
   });
 }
@@ -72,7 +72,7 @@ test('the header button opens the table of contents from anywhere, and closes it
 
   const button = panelButton(page);
   const panel = page.locator('.article-toc-offcanvas');
-  const headings = page.locator('.article-content h2');
+  const headings = page.locator('.editorial-content h2');
 
   // Far down the page: the button is in the fixed header
   await headings.last().scrollIntoViewIfNeeded();
@@ -116,7 +116,7 @@ for (const article of [plainArticle, faq]) {
   test(`article ${article.file}: a link of the box goes to its section`, async ({ page }) => {
     await page.goto(article.permalink);
 
-    const link = page.locator('.article-content .article-toc-list a').nth(1);
+    const link = page.locator('.editorial-content .article-toc-list a').nth(1);
     const id = (await link.getAttribute('href')).slice(1);
 
     await link.click();
@@ -135,7 +135,7 @@ test('from lg, the article keeps its centred column, with no table of contents o
   await page.goto(plainArticle.permalink);
   test.skip(!isLarge(page), 'Checked from lg');
 
-  const box = await page.locator('.article').boundingBox();
+  const box = await page.locator('.editorial').boundingBox();
   // Width without the scroll bar
   const width = await page.evaluate(() => document.documentElement.clientWidth);
 

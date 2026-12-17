@@ -19,7 +19,7 @@
   }
 {% endcapture %}
 <script type="application/ld+json">
-{% if page.layout == 'article' %}
+{% if page.layout == 'editorial' and page.editorial_type == 'article' %}
 {
   "@context": "https://schema.org",
   "@type": "Article",

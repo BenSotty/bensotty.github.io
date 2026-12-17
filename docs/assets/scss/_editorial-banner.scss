@@ -1,8 +1,8 @@
-// Banner at the top of the articles (docs/_includes/article-banner.html):
+// Banner at the top of the editorial pages, articles and advice pages (docs/_includes/editorial-banner.html):
 // an SVG drawing over a paper texture.
 // Below lg, full width, right under the header. From lg, as wide as the text column.
 
-.article-banner-paper {
+.editorial-banner-paper {
   padding: 1rem 0;
 
   // Light veil over the texture, so that the drawing stands out
@@ -11,7 +11,7 @@
     url("../images/articles/banner-paper.webp") center / cover;
 }
 
-.article-banner-img {
+.editorial-banner-img {
   display: block;
   width: auto;
   max-width: calc(100% - 1.5rem);
@@ -25,7 +25,7 @@
 
 // Full width: the banner grid loses its margins and gutters
 @include media-breakpoint-down(lg) {
-  .article-banner {
+  .editorial-banner {
     max-width: none;
     padding-inline: 0;
 
@@ -41,11 +41,11 @@
 
 // In the text column, with the same space above as the article without a banner
 @include media-breakpoint-up(lg) {
-  .article-banner {
+  .editorial-banner {
     padding-top: 3rem;
   }
 
-  .article-banner-paper {
+  .editorial-banner-paper {
     border-radius: var(--bs-border-radius-lg);
   }
 }

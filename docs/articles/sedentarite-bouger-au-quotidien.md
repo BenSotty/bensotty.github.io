@@ -1,5 +1,4 @@
 ---
-layout: article
 permalink: /articles/sedentarite-bouger-au-quotidien
 title: "Sédentarité : bouger au quotidien"
 description: "Sédentarité et manque d’activité ne sont pas la même chose. Ce qui se passe dans le corps quand on ne bouge pas, et les bons réflexes pour bouger au quotidien."

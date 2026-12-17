@@ -1,13 +1,13 @@
-// Shows the article title in the header once the h1 has scrolled behind it
-export function initArticleHeader() {
-  const header = document.querySelector('.article-header');
-  const heading = document.querySelector('.article h1');
+// Shows the title of an article or an advice page in the header once the h1 has scrolled behind it
+export function initEditorialHeader() {
+  const header = document.querySelector('.editorial-header');
+  const heading = document.querySelector('.editorial h1');
 
   if (!header || !heading) {
     return;
   }
 
-  header.querySelector('.article-header-title').textContent = heading.textContent;
+  header.querySelector('.editorial-header-title').textContent = heading.textContent;
 
   const headerHeight = header.offsetHeight;
   const observer = new IntersectionObserver(([entry]) => {

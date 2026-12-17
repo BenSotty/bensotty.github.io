@@ -2,3 +2,17 @@ source: ./docs
 keep_files: ['dist']
 url: https://benjamin-sotty.fr
 lang: fr
+
+# Editorial pages: articles and advice pages share the layout editorial.html, and editorial_type
+# says which one a page is. A page of these folders that sets its own layout keeps it.
+defaults:
+  - scope:
+      path: articles
+    values:
+      layout: editorial
+      editorial_type: article
+  - scope:
+      path: conseils
+    values:
+      layout: editorial
+      editorial_type: advice

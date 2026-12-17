@@ -1,5 +1,4 @@
 ---
-layout: article
 permalink: /articles/douleur-comprendre-pour-agir
 title: "Douleur : comprendre pour mieux agir"
 description: "Comment naît la douleur, ses trois grands types, pourquoi elle peut se faire sentir loin de son origine, et ce que vous pouvez faire au quotidien pour l’apaiser."
