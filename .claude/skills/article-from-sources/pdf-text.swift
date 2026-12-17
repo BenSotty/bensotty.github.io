@@ -6,6 +6,9 @@
 //   arthrosique, but not diarthrose.
 // Pages:  pdf-text pages <file.pdf> <first> <last>
 //   Prints the text of these pages (numbered from 1), to read a passage found by search.
+// Dump:   pdf-text dump <file.pdf>
+//   Prints every line as "p. N<TAB>folded line<TAB>line", for the text cache of search.sh.
+//   The first line is "#unreadable" or "#scanned" when the PDF cannot be searched.
 import Foundation
 import PDFKit
 
@@ -13,8 +16,21 @@ let fr = Locale(identifier: "fr_FR")
 func fold(_ text: String) -> String { text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: fr) }
 
 let args = CommandLine.arguments
+if args.count == 3 && args[1] == "dump" {
+  guard let doc = PDFDocument(url: URL(fileURLWithPath: args[2])) else { print("#unreadable"); exit(0) }
+  if doc.page(at: 0)?.string == nil { print("#scanned") }
+  for i in 0..<doc.pageCount {
+    guard let text = doc.page(at: i)?.string else { continue }
+    for line in text.components(separatedBy: .newlines) {
+      let clean = line.replacingOccurrences(of: "\t", with: " ")
+      print("p. \(i + 1)\t\(fold(clean))\t\(clean.trimmingCharacters(in: .whitespaces).prefix(180))")
+    }
+  }
+  exit(0)
+}
+
 guard args.count >= 4 else {
-  print("usage: pdf-text search <regex> <file.pdf>... | pdf-text pages <file.pdf> <first> <last>")
+  print("usage: pdf-text search <regex> <file.pdf>... | pdf-text pages <file.pdf> <first> <last> | pdf-text dump <file.pdf>")
   exit(1)
 }
 

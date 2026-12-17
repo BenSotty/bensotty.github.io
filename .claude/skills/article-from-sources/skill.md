@@ -10,58 +10,67 @@ Benjamin donne un **thème** (par exemple « arthrose ») et un **objectif** (pa
 Le message qui a lancé ce skill : $ARGUMENTS
 S'il manque le thème ou l'objectif, demande-les en une seule question courte, puis attends.
 
+Le skill travaille seul, de la recherche à l'article. Il ne s'arrête que pour ces deux décisions : si un article proche existe déjà (étape 1), et pour le choix de la scène de la bannière (étape 7). Il doit tourner hors du mode plan : si le mode plan est actif, demande à Benjamin d'en sortir avant de commencer.
+
+Ce skill reprend des étapes de `.claude/skills/new-article/skill.md` (appelé `new-article` ci-dessous), et `new-article` reprend ses règles de sources.
+
 ## Les sources autorisées
 
 Par ordre de priorité :
 
 1. **Les documents de Benjamin**, dans `~/Documents/travail/ostéopathie` :
    - `03-Ressources/livres` (souvent des PDF, en français ou en anglais) et `03-Ressources/articles` (articles scientifiques et de revues) : utilisables **dans tout l'article** ;
-   - `01-Formation-initiale` : ses cours de l'école. Voir la règle des cours ci-dessous.
+   - `01-Formation-initiale` : ses cours de l'école (voir la règle des cours).
 2. **Les recommandations françaises** : HAS (has-sante.fr), INSERM (inserm.fr), Santé publique France (santepubliquefrance.fr), Ameli (ameli.fr), Société française de rhumatologie (sfr.larhumatologie.fr).
 3. **La Cochrane Library** (cochranelibrary.com) : les revues systématiques.
-4. **Les revues scientifiques d'ostéopathie**, pour la partie sur le rôle de l'ostéopathie **seulement** (voir la règle ci-dessous) :
+4. **Les revues scientifiques d'ostéopathie** (voir leur règle) :
    - *International Journal of Osteopathic Medicine* (IJOM, Elsevier) : sciencedirect.com ;
    - *Journal of Osteopathic Medicine* (JOM, ex-JAOA, De Gruyter, en accès libre) : degruyterbrill.com/jom ;
    - *Mains Libres* (revue suisse francophone de physiothérapie, d'ostéopathie et de thérapies manuelles) : mainslibres.ch et ses PDF sur files.medhyg.ch.
 5. **Consensus** (serveur MCP `consensus`), en dernier recours seulement, pour trouver des études scientifiques (voir l'étape 2f).
 
-**N'utilise aucun autre site.** Seule exception : la page d'une étude trouvée via Cochrane, les revues d'ostéopathie ou Consensus (DOI, site de la revue scientifique, PubMed), que tu peux ouvrir pour lire son résumé (abstract). Si PubMed bloque la page, lis le résumé par son interface officielle : `curl -s "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=<PMID>&rettype=abstract&retmode=text"` (on trouve le PMID avec `esearch.fcgi?db=pubmed&term=<titre ou DOI>`). Pas de Wikipédia, de blogs, de sites de santé grand public, ni d'autres sites institutionnels.
+**N'utilise aucun autre site.** Seule exception : la page d'une étude trouvée via Cochrane, les revues d'ostéopathie ou Consensus (DOI, site de la revue scientifique, PubMed), que tu peux ouvrir pour lire son résumé (abstract). Pas de Wikipédia, de blogs, de sites de santé grand public, ni d'autres sites institutionnels.
+
+**Lire le résumé d'une étude** (revue Cochrane, article de l'IJOM ou du JOM, étude trouvée par Consensus) : passe directement par l'interface officielle de PubMed, sans tenter d'abord le site de l'éditeur, qui bloque souvent la lecture.
+- Trouve le PMID : `curl -s "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=<DOI ou titre>"`.
+- Lis les résumés, plusieurs à la fois : `curl -s "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=<PMID1>,<PMID2>,…&rettype=abstract&retmode=text"`.
+- N'ouvre la page de l'éditeur ou du DOI que si PubMed n'a pas l'article (*Mains Libres*, par exemple), ou pour vérifier qu'une revue Cochrane est la version la plus récente.
 
 ### Règle des revues d'ostéopathie
 
 - Les articles de l'IJOM, du JOM et de *Mains Libres* servent **uniquement dans la partie sur le rôle de l'ostéopathie**. Ne les utilise jamais pour les autres parties (définition, causes, symptômes, traitements, conseils…).
-- Ce sont des sources publiées : ils reçoivent un appel numéroté, figurent dans la section « Sources » de l'article (auteurs, titre, revue, année, lien DOI ou page de l'article) et dans la fiche des sources, avec la phrase exacte et sa traduction si elle est en anglais.
+- Ce sont des sources publiées, traitées comme les autres : appel de note, section « Sources », fiche des sources.
 - **Le JOM est américain** : aux États-Unis, les ostéopathes sont médecins (DO). Ne reprends rien qui ne s'applique pas à l'ostéopathie telle qu'elle est pratiquée en France (diagnostic médical, prescription, injections, actes médicaux…). Quand l'IJOM ou *Mains Libres* traitent le même point, préfère-les au JOM.
-
-### Priorité dans la partie « rôle de l'ostéopathie »
-
-1. Les articles des revues d'ostéopathie (revues systématiques, puis essais cliniques, puis autres études), ainsi que les revues Cochrane et les recommandations qui parlent de thérapie manuelle ou d'ostéopathie.
-2. Les livres et articles des documents de Benjamin.
-3. Ses cours, en complément seulement, avec la règle des cours ci-dessous.
 
 ### Règle des cours
 
 - Un **cours** est un support de l'école : notes, diaporamas, polycopiés, corrigés de partiels, rangés dans `01-Formation-initiale`. Un article ou un livre publié qui est rangé dans ce dossier (par exemple l'article de Fryer dans l'*International Journal of Osteopathic Medicine*, ou une revue Cochrane téléchargée pour le mémoire) n'est pas un cours : il compte comme article ou livre.
-- Les cours servent **uniquement dans la partie sur le rôle de l'ostéopathie**. Ne les utilise jamais pour les autres parties (définition, causes, symptômes, traitements, conseils…), même s'ils en parlent.
+- Les cours servent **uniquement dans la partie sur le rôle de l'ostéopathie**, en complément des autres sources. Ne les utilise jamais pour les autres parties, même s'ils en parlent.
 - Les cours **n'apparaissent jamais dans la section « Sources » de l'article**, et les phrases qui en viennent n'ont pas d'appel de note. Ils figurent toujours dans la fiche des sources, pour que Benjamin puisse vérifier.
+
+### Ordre de solidité
+
+- **En général** : revue Cochrane et recommandation de la HAS, puis méta-analyses et revues systématiques récentes, puis essais cliniques, puis autres études isolées (dont les articles des revues d'ostéopathie), puis livres, puis cours. À niveau égal, la plus récente passe avant.
+- **Dans la partie « rôle de l'ostéopathie »** : d'abord les articles des revues d'ostéopathie, avec les revues Cochrane et les recommandations qui parlent de thérapie manuelle ou d'ostéopathie ; puis les livres et articles des documents de Benjamin ; puis ses cours, en complément seulement.
 
 ## Règle d'or : rien qui ne vienne des sources
 
 - Chaque fait, chiffre, mécanisme, conseil ou affirmation sur l'ostéopathie doit venir d'un passage que tu as **lu** dans une source autorisée : le document lui-même, la page du site officiel ou le résumé de l'étude. Tes connaissances générales ne servent qu'à comprendre, chercher et reformuler, jamais à ajouter du contenu.
 - Si l'objectif demande une information que les sources ne donnent pas, ne la comble pas : écris l'article sans elle et signale le manque dans le rapport (ou pose la question à Benjamin si c'est central).
-- Si deux sources se contredisent, garde la plus solide, dans cet ordre : revue Cochrane et recommandation de la HAS, puis méta-analyses et revues systématiques récentes, puis études isolées (dont les articles des revues d'ostéopathie), puis livres, puis cours. À niveau égal, garde la plus récente. Signale le désaccord dans la fiche des sources.
+- Si deux sources se contredisent, garde la plus solide (voir l'ordre de solidité) et signale le désaccord dans la fiche des sources.
 - Reformule toujours. Ne recopie jamais un paragraphe : ce sont des contenus protégés. Une courte définition peut être reprise presque mot pour mot si elle est citée dans la fiche des sources.
 - Les sources en anglais sont acceptées : tu les résumes et les reformules en français.
 
 ## 1. Regarder ce qui existe déjà
 
-- Lis `docs/_layouts/article.html` et les articles de `docs/articles/` pour reprendre les mêmes clés de front matter et la même mise en forme.
-- Si un article proche existe déjà, demande à Benjamin s'il veut le compléter ou en créer un nouveau. Ne l'écrase jamais sans son accord.
+- Suis l'étape « 1. Regarder ce qui existe déjà » de `new-article`.
 - Choisis le **slug** de recherche (court, sans accents, par exemple `arthrose`). Tous les fichiers de travail vont dans `private/articles-sources/<slug>/` (dossier non suivi par git).
 
 ## 2. Chercher les sources
 
-Suis l'ordre a → f. Pour chaque volet de l'objectif, note au fur et à mesure ce que tu trouves et où.
+Pour chaque volet de l'objectif, note au fur et à mesure ce que tu trouves et où.
+
+**Travaille en parallèle** : dans un seul message, lance `search.sh` (étape a) en arrière-plan avec `run_in_background`, et toutes les `WebSearch` des étapes b, c et d, une par volet et par catégorie. Lis ensuite les résultats par lots, en lançant en même temps toutes les lectures d'un lot (WebFetch, `curl` PubMed, `pdf-text pages`). Le bilan des manques (e) vient quand a, b, c et d sont terminées.
 
 ### a. Les documents de Benjamin
 
@@ -73,48 +82,44 @@ Lance depuis la racine du projet :
 
 - **regex** : expression régulière étendue appliquée au texte **sans accents et en minuscules**. Mets les racines des mots, les formes savantes et l'anglais. Exemple pour l'arthrose : `'\barthros|coxarthr|gonarthr|omarthr|rhizarthr|osteoarthr'`. Pour les termes courts ou ambigus, ancre le début du mot avec `\b`.
 - **termes Spotlight** : quelques mots entiers, en français et en anglais, qui servent à lister les fichiers (exemple : `arthrose coxarthrose gonarthrose osteoarthritis`).
-- Le script dure 1 à 2 minutes (il lit tous les PDF trouvés). Lance-le avec un délai d'attente de 5 minutes.
+- Le texte des documents est gardé en cache (`private/cache/textes/`) : une recherche dure une dizaine de secondes, et jusqu'à une minute quand elle trouve des documents qui ne sont pas encore en cache. Si le cache est vide (un nouvel ordinateur, par exemple), `search.sh --warm` le remplit pour tous les documents en quelques minutes.
 - Il écrit `files.txt` (fichiers trouvés, chemin complet) et `passages.txt` (chaque ligne qui correspond : `fichier | p. N | ligne` pour un PDF, `fichier | l. N | ligne` pour les autres), puis affiche les fichiers classés par nombre de passages.
 - `passages.txt` ne donne que le nom du fichier : cherche-le dans `files.txt` pour savoir s'il vient de `01-Formation-initiale`, et donc s'il peut être un cours.
-- Si l'objectif a plusieurs volets (par exemple « douleur », « activité physique », « ostéopathie »), lance une recherche ciblée par volet, avec un slug dérivé (`arthrose-douleur`, `arthrose-osteopathie`…), pour trouver les passages qui croisent le thème et le volet. Tu peux aussi filtrer `passages.txt` avec `grep -iE`.
+- Si l'objectif a plusieurs volets (par exemple « douleur », « activité physique », « ostéopathie »), filtre `passages.txt` par volet avec `grep -iE`. Ne relance `search.sh`, avec un slug dérivé (`arthrose-osteopathie`…), que pour chercher des mots que la première regex ne couvrait pas.
 - Si Spotlight ne trouve presque rien (dossier non indexé, par exemple), cherche par nom de fichier avec `find <dossier> -iname '*<mot>*'` et lis les fichiers directement.
 
 ### b. Les recommandations françaises
 
 - Cherche avec `WebSearch`, en limitant les domaines (`allowed_domains`) à `has-sante.fr`, `inserm.fr`, `santepubliquefrance.fr`, `ameli.fr` et `sfr.larhumatologie.fr`. Fais une recherche par volet de l'objectif, en français.
-- Lis les pages utiles avec WebFetch (ou l'agent `web-fetch` si WebFetch n'est pas disponible). Pour un PDF de recommandation, lis la synthèse ou les recommandations, pas seulement la page qui l'annonce.
+- Pour un PDF de recommandation, lis la synthèse ou les recommandations, pas seulement la page qui l'annonce.
 - Note la date de publication ou de mise à jour : une recommandation ancienne (plus de 10 ans) doit être signalée dans la fiche.
 
 ### c. La Cochrane Library
 
 - Cherche une revue systématique sur chaque volet de l'objectif : `WebSearch` limité à `cochranelibrary.com`, en anglais.
-- Si une revue Cochrane existe sur un point, elle passe **avant les études isolées** sur ce point.
-- Lis son résumé (« Abstract », « Authors' conclusions », « Plain language summary »). Si le site bloque la lecture, lis le résumé de la même revue sur PubMed ou par son DOI.
+- Lis son résumé (« Abstract », « Authors' conclusions », « Plain language summary »).
 - Vérifie qu'il s'agit de la version la plus récente de la revue (les revues Cochrane sont mises à jour, l'ancienne version est alors « superseded »).
 
-### d. Les revues d'ostéopathie (partie « rôle de l'ostéopathie » seulement)
+### d. Les revues d'ostéopathie
 
 - Cherche des articles qui croisent le thème et l'ostéopathie ou la thérapie manuelle : `WebSearch` limité à `sciencedirect.com` (avec « International Journal of Osteopathic Medicine » dans la requête), `degruyterbrill.com` et `mainslibres.ch`, en anglais pour l'IJOM et le JOM, en français pour *Mains Libres*. Tu peux aussi chercher le nom de la revue sur PubMed (`esearch.fcgi?db=pubmed&term=<thème> AND "Int J Osteopath Med"[ta]`, `"J Osteopath Med"[ta]`).
-- Privilégie les revues systématiques, puis les essais cliniques, puis les autres études.
-- Lis la page de l'article. Si sciencedirect.com bloque la lecture, lis le résumé sur PubMed (interface officielle ci-dessus) ou par son DOI.
-- Pour un article du JOM, écarte ce qui relève de la pratique médicale américaine (voir la règle des revues d'ostéopathie).
+- Lis la page de l'article.
 
 ### e. Bilan des manques
 
 Avant d'aller plus loin, fais le point **volet par volet** de l'objectif : ce qui est bien appuyé (et par quelles sources), ce qui manque, ce qui repose sur une source ancienne ou fragile (un seul cours, un livre daté…).
 
-- Si les références suffisent, dis-le à Benjamin en quelques lignes et passe à l'étape 3, sans recherche Consensus.
-- S'il manque des références, explique-lui ce qui manque et pourquoi une recherche Consensus serait utile. Propose-lui **2 ou 3 questions de recherche** précises :
+- Si les références suffisent, passe à l'étape 3, sans recherche Consensus.
+- S'il manque des références, rédige **2 ou 3 questions de recherche** précises et passe aussitôt à l'étape f, sans attendre :
   - chaque question vise un point précis (efficacité d'un traitement, lien entre deux choses, facteurs de risque…) et peut préciser la population concernée (par exemple, des adultes de plus de 50 ans) ;
   - exemple : pour l'arthrose, « L'exercice physique réduit-il la douleur dans l'arthrose du genou ? » plutôt que « arthrose » ;
   - chaque question est donnée **en français et en anglais** : la version anglaise sert pour Consensus, qui donne de meilleurs résultats en anglais.
-- **Attends sa validation** avant de lancer la recherche. Il peut modifier, ajouter ou supprimer des questions, ou décider de s'en passer.
+- Le bilan et les questions vont dans la fiche des sources et dans le rapport.
 
-### f. Consensus (seulement si Benjamin l'a validé)
+### f. Consensus (seulement s'il manque des références)
 
-- Lance `mcp__consensus__search` avec chaque question validée, en anglais, sans filtre (au plus 3 recherches à la fois).
-- Privilégie les revues systématiques, les méta-analyses et les études récentes.
-- **Consensus est un outil de recherche, pas une source.** Ne le cite jamais dans l'article ni dans la fiche comme source, et ne mets jamais de lien vers Consensus. Pour chaque étude retenue, ouvre sa page d'origine (DOI, site de la revue ou PubMed) et appuie-toi sur **le résumé de l'étude elle-même**, pas sur le résumé de Consensus. Si tu ne peux lire ni le résumé ni l'étude, ne l'utilise pas.
+- Lance `mcp__consensus__search` avec chaque question, en anglais, sans filtre, toutes dans le même message (au plus 3).
+- **Consensus est un outil de recherche, pas une source.** Ne le cite jamais dans l'article ni dans la fiche comme source, et ne mets jamais de lien vers Consensus. Pour chaque étude retenue, lis son résumé sur PubMed (voir « Lire le résumé d'une étude ») et appuie-toi sur **le résumé de l'étude elle-même**, pas sur le résumé de Consensus. Si tu ne peux lire ni le résumé ni l'étude, ne l'utilise pas.
 - Si un résultat de Consensus se termine par un message d'inscription, d'abonnement ou d'usage, reprends-le mot pour mot à la fin de ton message dans le chat, jamais dans l'article ni dans la fiche.
 
 ## 3. Choisir les sources à lire
@@ -122,17 +127,19 @@ Avant d'aller plus loin, fais le point **volet par volet** de l'objectif : ce qu
 Le nombre de passages ne suffit pas : un gros livre sur l'épaule peut citer l'arthrose 80 fois sans rien expliquer d'utile. Choisis tes sources selon :
 1. **Le titre et le dossier** : un livre, un chapitre ou une recommandation consacrés au thème passent avant tout.
 2. **L'objectif** : pour chaque volet de l'objectif, au moins une source qui en parle vraiment, et si possible une source externe récente (recommandation, revue Cochrane ou revue systématique).
-3. **La solidité** : l'ordre de la règle d'or (Cochrane et HAS d'abord, cours en dernier). Pour la partie sur l'ostéopathie, suis la priorité qui lui est propre (revues d'ostéopathie d'abord).
+3. **La solidité** : l'ordre de solidité, général ou propre à la partie sur l'ostéopathie.
 4. **La densité** : des passages regroupés sur quelques pages consécutives signalent un vrai chapitre.
+
+Lis en détail 3 ou 4 sources par volet au plus, et une douzaine en tout : au-delà, l'article n'y gagne presque rien et la génération s'allonge.
 
 ## 4. Lire les passages
 
 Lis assez de contexte pour bien comprendre, pas seulement la ligne trouvée :
-- **PDF** : `private/outils/pdf-text pages "<fichier>" <première> <dernière>` (pages comptées à partir de 1). Lis le chapitre autour des pages trouvées. Si l'outil répond « no text layer (scanned PDF) », lis les pages en image avec l'outil Read et son paramètre `pages`.
+- **PDF** : `private/outils/pdf-text pages "<fichier>" <première> <dernière>` (pages comptées à partir de 1). Lis les pages trouvées, plus 2 pages avant et après ; lis le chapitre entier seulement s'il est consacré au thème. Si l'outil répond « no text layer (scanned PDF) », lis les pages en image avec l'outil Read et son paramètre `pages`.
 - **docx, doc, rtf, odt** : `textutil -convert txt -stdout "<fichier>"`.
 - **pptx** : `unzip -p "<fichier>" 'ppt/slides/*.xml' | sed -e 's/<\/a:p>/\n/g' -e 's/<[^>]*>//g'`.
 - **md, txt** : l'outil Read.
-- **Pages web et résumés d'études** : WebFetch (ou l'agent `web-fetch`), en demandant le texte exact des passages utiles.
+- **Pages web et résumés d'études** : WebFetch (ou l'agent `web-fetch` si WebFetch n'est pas disponible), en demandant le texte exact des passages utiles.
 - Les chemins contiennent des espaces et des accents : mets-les toujours entre guillemets.
 
 Pendant la lecture, note pour chaque idée utile : l'idée reformulée, la source (fichier et page ou ligne, ou lien) et **la phrase exacte** de la source, dans sa langue d'origine.
@@ -140,29 +147,26 @@ Pendant la lecture, note pour chaque idée utile : l'idée reformulée, la sourc
 ## 5. Écrire la fiche des sources
 
 Crée `private/articles-sources/<slug>/sources.md`, en français, pour que Benjamin puisse vérifier l'article. Elle contient **toutes** les sources utilisées, cours compris :
-- **en tête** : le thème, l'objectif, la date, l'article créé, les recherches lancées (regex et termes de `search.sh`, requêtes web), le bilan des manques (étape 2e) et, s'il y en a eu, les questions de recherche validées, en français et en anglais ;
+- **en tête** : le thème, l'objectif, la date, l'article créé, les recherches lancées (regex et termes de `search.sh`, requêtes web), le bilan des manques (étape 2e) et, s'il y en a eu, les questions de recherche Consensus, en français et en anglais ;
 - **un tableau des sources** : numéro dans l'article (ou « cours, non publié », ou « non citée »), abréviation, type (cours, livre, article, recommandation, revue Cochrane, revue d'ostéopathie, étude), et lien (DOI, page officielle, PubMed) ou chemin du fichier ;
 - **une section par partie de l'article** : chaque affirmation importante, suivie de sa source (abréviation, page ou ligne), puis **la phrase exacte utilisée**, entre guillemets, dans la langue d'origine. Si elle est en anglais, ajoute sa traduction en français juste après ;
 - **enfin** : les sources lues et écartées (et pourquoi), les contradictions entre sources, et les manques (ce que l'objectif demandait et que les sources ne disent pas).
 
 ## 6. Écrire l'article
 
-Suis les étapes « 3. Écrire l'article » et « 4. Créer le fichier » de `.claude/skills/new-article/skill.md` (ton, structure, longueur, front matter, slug, ajout au menu de la page d'accueil dans `docs/_data/articles.yml` avec ses `link_terms`, liens entre les pages du site selon « Relier les pages du site », pas de build), avec ces différences :
+Suis les étapes « 3. Écrire l'article » et « 4. Créer le fichier » de `new-article`, avec ces différences :
 - Le contenu vient des sources (étape 4), pas d'une dictée. La règle d'or ci-dessus remplace « n'ajoute aucun fait que Benjamin n'a pas dit ».
 - L'article répond à l'**objectif** donné : chaque volet a sa section, dans l'ordre logique pour un patient (comprendre, puis se rassurer, puis agir).
 - Vulgarise : le niveau des sources est celui d'étudiants, de soignants et de chercheurs, l'article est pour des patients. Explique chaque terme technique en mots simples, garde les détails utiles au patient et laisse le reste. Un chiffre tiré d'une étude est donné simplement (« environ un tiers des personnes »), sans jargon statistique.
-- **Longueur** : 1 000 à 1 500 mots pour le corps de l'article, sans rallonger (voir `new-article`).
-- Cadre légal : pas de promesse de guérison, pas de diagnostic, pas de traitement de maladies. L'ostéopathie se présente en complément du suivi médical. Quand le sujet s'y prête, rappelle quand consulter un médecin, en t'appuyant sur les signes d'alerte que donnent les sources.
-- Le rôle de l'ostéopathie s'appuie d'abord sur les revues d'ostéopathie, puis sur les autres sources (voir « Priorité dans la partie « rôle de l'ostéopathie » »). Il est décrit tel que les sources le décrivent, sans l'exagérer. Si une revue ou une recommandation conclut que les preuves sont faibles ou absentes, ne le cache pas : dis-le simplement et honnêtement.
-- Pas de nom d'auteur ni de titre d'étude dans le texte : le lecteur suit les appels de note. Les pages des sites officiels ont en plus un lien dans le texte (voir « Liens vers les sites officiels »).
+- Cadre légal : l'ostéopathie se présente en complément du suivi médical, et les signes qui doivent faire consulter un médecin sont ceux que donnent les sources.
+- Le rôle de l'ostéopathie est décrit tel que les sources le décrivent, sans l'exagérer. Si une revue ou une recommandation conclut que les preuves sont faibles ou absentes, ne le cache pas : dis-le simplement et honnêtement.
+- Pas de nom d'auteur ni de titre d'étude dans le texte : le lecteur suit les appels de note.
 
 ### Appels de note
 
-- Chaque affirmation importante (fait, chiffre, mécanisme, conseil) qui vient d'une source publiée reçoit un appel en exposant, à la fin de la phrase, avant le point :
-  - une source : `… le cartilage s'use lentement<sup>[1](#source-1)</sup>.`
-  - ne pas citer plusieurs sources pour une affirmation.
+- Chaque affirmation importante (fait, chiffre, mécanisme, conseil) qui vient d'une source publiée reçoit **un seul** appel en exposant, à la fin de la phrase, avant le point : `… le cartilage s'use lentement<sup>[1](#source-1)</sup>.`
 - Les numéros suivent **l'ordre de première apparition** dans le texte : la première source citée est la 1, la suivante la 2, etc. Une source déjà citée garde son numéro.
-- Pas d'appel pour les phrases qui viennent d'un cours (elles restent dans la fiche des sources), ni pour les phrases de liaison, l'introduction ou la conclusion qui reprennent ce qui est déjà appelé plus haut.
+- Pas d'appel pour les phrases qui viennent d'un cours, ni pour les phrases de liaison, l'introduction ou la conclusion qui reprennent ce qui est déjà appelé plus haut.
 
 ### Liens vers les sites officiels
 
@@ -176,7 +180,7 @@ Suis les étapes « 3. Écrire l'article » et « 4. Créer le fichier » de `.c
 ### Section « Sources » de l'article
 
 Chaque article se termine par une section `## Sources`, placée après la conclusion :
-- **Toutes les sources appelées dans le texte**, et seulement elles. **Jamais de cours.**
+- **Toutes les sources appelées dans le texte**, et seulement elles : ni cours, ni Consensus, ni source que tu n'as pas lue.
 - La liste est repliée sous la phrase d'introduction, qui reste visible avec une pastille « Voir les sources ». La phrase d'introduction ne parle pas des cours. Reprends exactement ce modèle (le script `article-sources.js` ouvre la liste quand on clique sur un appel de note) :
 
   ```
@@ -198,11 +202,10 @@ Chaque article se termine par une section `## Sources`, placée après la conclu
   - page ou document officiel : `Organisme. « Titre ». Année de publication ou de mise à jour. [Nom du site](url).`
 - Chaque référence se termine par une courte phrase qui dit ce qu'elle appuie (« Pour la place de l'exercice physique. »).
 - Prends les auteurs, titres, éditeurs, années et DOI **dans la source elle-même** (page de titre, en-tête, mentions légales, page de l'étude) ; dans un PDF, cherche-les avec `pdf-text search 'doi|isbn|©' "<fichier>"`. N'en invente aucun : s'il manque une information, laisse-la de côté.
-- Ne cite jamais une source que tu n'as pas lue, et **jamais Consensus**.
 
 ## 7. Dessiner l'image d'en-tête
 
-Suis l'étape « 5. Dessiner l'image d'en-tête » de `.claude/skills/new-article/skill.md`.
+Suis l'étape « 5. Dessiner l'image d'en-tête » de `new-article`.
 
 ## 8. Rapport
 

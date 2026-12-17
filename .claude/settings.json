@@ -1,5 +1,33 @@
 {
   "permissions": {
-    "defaultMode": "plan"
+    "defaultMode": "plan",
+    "allow": [
+      "WebSearch",
+      "mcp__consensus__search",
+      "WebFetch(domain:has-sante.fr)",
+      "WebFetch(domain:inserm.fr)",
+      "WebFetch(domain:santepubliquefrance.fr)",
+      "WebFetch(domain:ameli.fr)",
+      "WebFetch(domain:sfr.larhumatologie.fr)",
+      "WebFetch(domain:cochranelibrary.com)",
+      "WebFetch(domain:pubmed.ncbi.nlm.nih.gov)",
+      "WebFetch(domain:eutils.ncbi.nlm.nih.gov)",
+      "WebFetch(domain:doi.org)",
+      "WebFetch(domain:sciencedirect.com)",
+      "WebFetch(domain:degruyterbrill.com)",
+      "WebFetch(domain:mainslibres.ch)",
+      "WebFetch(domain:files.medhyg.ch)",
+      "Bash(.claude/skills/article-from-sources/search.sh *)",
+      "Bash(private/outils/pdf-text *)",
+      "Bash(textutil *)",
+      "Bash(curl -s \"https://eutils.ncbi.nlm.nih.gov/*)",
+      "Read(~/Documents/travail/ostéopathie/**)",
+      "Edit(/private/articles-sources/**)",
+      "Edit(/private/bd/**)",
+      "Edit(/docs/articles/**)",
+      "Edit(/docs/_data/articles.yml)",
+      "Edit(/docs/_includes/home/**)",
+      "Edit(/docs/assets/images/articles/**)"
+    ]
   }
 }

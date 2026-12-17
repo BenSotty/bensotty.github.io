@@ -25,14 +25,13 @@ Avant d'écrire :
 
 ## 3. Écrire l'article
 
-Respecte la section « Tone of the site texts » de `CLAUDE.md` : professionnel, chaleureux, rassurant, clair ; phrases courtes ; vocabulaire courant ; termes techniques expliqués ; toujours vouvoyer le lecteur.
+Respecte la section « Tone of the site texts » de `CLAUDE.md`.
 
 Structure :
 - **Titre** : clair et concret, celui qu'un patient taperait dans un moteur de recherche (par exemple « Ostéopathie et mal de dos : quand consulter ? »).
 - **Introduction** : 2 à 4 phrases qui disent au lecteur ce qu'il va apprendre.
 - **Sections** en `##` (et `###` si vraiment nécessaire), avec des titres explicites. Paragraphes courts de 2 à 4 phrases. Listes à puces seulement pour de vraies énumérations.
 - **Conclusion** : un court résumé et, si c'est naturel, une invitation douce à prendre rendez-vous. Pas de ton commercial.
-- **Pas de parties repliables** : toutes les sections sont ouvertes et visibles, avec de simples titres `##` et des paragraphes.
 
 Longueur :
 - Vise **1 000 à 1 500 mots** pour le corps de l'article, sans compter la section « Sources ».
@@ -49,13 +48,12 @@ Contenu :
 
 - Chemin : `docs/articles/<slug>.md`. Le slug est tiré du titre : minuscules, sans accents, mots séparés par des tirets (par exemple `osteopathie-mal-de-dos.md`).
 - Front matter : reprends les clés des articles existants. Au minimum `layout: article`, `title` et une `description` d'environ 150 caractères qui résume l'article pour Google.
-- Pas d'`articleType: expandable-text-list` : les articles s'affichent sans parties repliables. Seule exception : un article construit comme une FAQ (une question par section `##`, comme « Vos questions avant de consulter »), où chaque question devient un bloc dépliable. Un sommaire « Dans cet article » s'ajoute tout seul dès que l'article a plus de 2 sections `##`.
-- **Ajoute l'article au menu de la page d'accueil** : ajoute une entrée à la fin de `docs/_data/articles.yml`, avec `url` (le `permalink` de l'article) `nav_title` (un titre court, 3 ou 4 mots, par exemple « Arthrose et douleur ») et `link_terms` (2 à 5 mots précis, en minuscules, qui désignent le sujet de l'article, par exemple `[arthrose, arthrosique, coxarthrose, gonarthrose]` ; pas de mots trop larges comme « douleur »). Le bloc « Articles » du menu reprend cette liste. Le test `tests/e2e/navigation.spec.js` échoue si un article de `docs/articles/` n'y figure pas.
-- Ne lance et ne propose aucune commande de build : un build en mode watch tourne déjà.
+- **Pas de parties repliables** : toutes les sections sont ouvertes, avec de simples titres `##` et des paragraphes, sans `articleType: expandable-text-list`. Seule exception : un article construit comme une FAQ (une question par section `##`, comme « Vos questions avant de consulter »), où chaque question devient un bloc dépliable. Un sommaire « Dans cet article » s'ajoute tout seul dès que l'article a plus de 2 sections `##`.
+- **Ajoute l'article au menu de la page d'accueil** : ajoute une entrée à la fin de `docs/_data/articles.yml`, avec `url` (le `permalink` de l'article), `nav_title` (un titre court, 3 ou 4 mots, par exemple « Arthrose et douleur ») et `link_terms` (2 à 5 mots précis, en minuscules, qui désignent le sujet de l'article, par exemple `[arthrose, arthrosique, coxarthrose, gonarthrose]` ; pas de mots trop larges comme « douleur »). Le test `tests/e2e/navigation.spec.js` échoue si un article de `docs/articles/` n'y figure pas.
 
 ### Relier les pages du site
 
-Les articles et la page d'accueil sont liés entre eux : quand un texte mentionne le sujet d'un article du site (un de ses `link_terms` dans `docs/_data/articles.yml`), cette mention mène à l'article.
+Quand un texte mentionne le sujet d'un article du site (un de ses `link_terms` dans `docs/_data/articles.yml`), cette mention mène à l'article.
 - **Où** : dans le texte des articles (`docs/articles/*.md`) et de la page d'accueil (`docs/_includes/home/`). Jamais dans les titres (`#`, `##`), dans la section « Sources » ni dans les avis Google.
 - **Quand** : à la première mention dans la page, si la page n'a pas déjà un lien vers cet article. Une page ne se lie jamais à elle-même.
 - **Comment** : sans changer le texte, sur le mot lui-même : `[arthrose](/articles/arthrose-vivre-sans-douleur)`. Pour la FAQ, vise la question concernée, avec son ancre de `docs/_data/faq.yml` : `[manipulations](/articles/vos-questions-avant-de-consulter#manipulations)`.
@@ -65,16 +63,15 @@ Les articles et la page d'accueil sont liés entre eux : quand un texte mentionn
 
 ### Sourcer l'article
 
-Chaque article se termine par une section `## Sources`, et ses affirmations importantes ont des appels de note numérotés. Suis les règles de `.claude/skills/article-from-sources/skill.md` : « Les sources autorisées », « Règle des revues d'ostéopathie », « Règle des cours », « Appels de note », « Liens vers les sites officiels » et « Section « Sources » de l'article ».
-- Si Benjamin cite des sources dans sa dictée, pars de celles-là.
-- Cherche aussi les affirmations principales de l'article (définitions, chiffres, mécanismes, conseils) dans les sources autorisées : étapes 2a à 2e d'article-from-sources (ses documents, les recommandations françaises, Cochrane, et les revues d'ostéopathie pour la partie sur l'ostéopathie), puis les étapes 3 à 5 (choix et lecture des sources, fiche des sources dans `private/articles-sources/<slug>/sources.md`).
-- **Consensus** ne sert que s'il manque des références : fais le bilan des manques (étape 2e), dis à Benjamin si une recherche Consensus est utile, propose-lui des questions de recherche en français et en anglais, et attends son accord avant de la lancer.
-- Les revues d'ostéopathie (IJOM, JOM, *Mains Libres*) et ses cours ne servent que pour la partie sur le rôle de l'ostéopathie. Les cours n'apparaissent jamais dans la section « Sources ».
-- Ne change pas le propos de Benjamin pour coller aux sources. Si une affirmation n'est appuyée par aucune source, ou si une source la contredit, garde-la et signale-la dans le rapport.
+Chaque article se termine par une section `## Sources`, et ses affirmations importantes ont des appels de note numérotés. Suis `.claude/skills/article-from-sources/skill.md` :
+- ses règles « Les sources autorisées » (avec la règle des revues d'ostéopathie et la règle des cours), « Appels de note », « Liens vers les sites officiels » et « Section « Sources » de l'article » ;
+- ses étapes 2 à 5 pour chercher les affirmations principales de l'article (définitions, chiffres, mécanismes, conseils), choisir et lire les sources et écrire la fiche des sources. Si Benjamin cite des sources dans sa dictée, pars de celles-là. Consensus ne sert que si le bilan des manques (étape 2e) le justifie.
+
+Ne change pas le propos de Benjamin pour coller aux sources. Si une affirmation n'est appuyée par aucune source, ou si une source la contredit, garde-la et signale-la dans le rapport.
 
 ## 5. Dessiner l'image d'en-tête
 
-Chaque article commence par une bannière : une petite BD dessinée au trait, posée sur un fond papier (voir « Article banner » dans `CLAUDE.md`). Toutes les images suivent le même style.
+Chaque article commence par une bannière : une petite BD dessinée au trait, posée sur un fond papier. Toutes les images suivent le même style, décrit dans « Article banner » de `CLAUDE.md`.
 
 **Choisir la scène avec Benjamin**
 - Propose 2 ou 3 idées de scène, courtes, avec une touche d'humour bienveillant, liées au sujet de l'article.
@@ -83,21 +80,17 @@ Chaque article commence par une bannière : une petite BD dessinée au trait, po
 - Attends son choix avant de dessiner.
 
 **Dessiner avec le générateur** (`private/bd/generateur/`, en Node)
-- Dans `draw.js`, ajoute une fonction de scène sur le modèle de `questions()`. Réutilise les fonctions existantes :
+- Dans `draw.js`, ajoute une fonction de scène en partant de `arthrose()` ou `questions()`, les modèles au trait. Chaque scène commence par `maskCount = 0;`. Réutilise les fonctions existantes :
   - `osteo()` : l'avatar de Benjamin. L'option `mood` règle son expression : `slight`, `smile`, `neutral` ou `surprised`.
   - `bubble()` : la bulle dessinée à la main.
-  - `hidden()` et `osteoSilhouette()` : pour couper les traits cachés.
+  - `hidden()` et `osteoSilhouette()` : pour couper les traits cachés (jamais de forme blanche par-dessus).
   - `toward()` : pour arrêter un bras au bord d'une main.
-  - `tunicWash()` : le vert aquarelle de la blouse.
+  - `tunicWash()` : le vert aquarelle de la blouse, seul aplat du dessin.
 - Génère le dessin avec `BD_WASH=1 BD_SUFFIX=-aquarelle node draw.js`, puis l'aperçu avec `node render.js <scène>-aquarelle`. Montre le PNG à Benjamin et ajuste selon ses retours.
-- Règles de style :
-  - le dessin est au trait noir, sans fond et sans aucun remplissage blanc ;
-  - le seul aplat est le vert aquarelle de la blouse de Benjamin (`#8CCBC1`), qui peut déborder un peu ;
-  - un trait caché derrière un objet est coupé avec `hidden()`, jamais recouvert d'une forme blanche ;
+- Règles de style, en plus de celles de `CLAUDE.md` :
   - Benjamin a le crâne chauve, une barbe courte, une blouse à col en V et pas de boucles d'oreilles ; les patients sont des bonshommes bâtons expressifs ;
   - le texte de la bulle est en Patrick Hand SC (taille 76 environ), pour rester lisible sur mobile ;
   - tout le dessin doit tenir dans le cadre `110 40 1260 740`.
-- Les scènes `arthrose()` et `questions()` sont des modèles au trait : pars de l'une d'elles. Chaque scène commence par `maskCount = 0;`.
 - Si le dossier du générateur a disparu, pars de `docs/assets/images/articles/questions.svg` comme modèle. Il contient les filtres, la police et l'avatar.
 
 **Ajouter l'image à l'article**
@@ -122,4 +115,3 @@ Termine par un court résumé en français :
 - ce qui pourrait manquer pour que l'article soit complet.
 
 Benjamin peut ensuite demander des retouches à voix haute (« raccourcis la deuxième partie », « ajoute un paragraphe sur… ») : applique-les directement dans le même fichier.
-
