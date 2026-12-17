@@ -1,11 +1,11 @@
 import { Offcanvas } from 'bootstrap';
 
 // Table of contents ("Dans cet article") of the articles with more than 2 h2, with a link to each h2.
-// article.html decides which articles get one: it adds the left column (.article-toc-sidebar)
-// and the panel opened by the "⋮" button of the header (.article-toc-offcanvas).
-// - Below lg, the box sits in the text, before the first h2, and the "⋮" button of the header
-//   opens a copy of the links, in a panel on the right, from anywhere on the page.
-// - From lg, the table of contents moves to the left column, where it stays in view.
+// article.html decides which articles get one: article-header.html then adds the button of the header
+// and the panel it opens on the right (.article-toc-offcanvas).
+// - The box sits in the text, before the first h2.
+// - The button of the header (burger icon below lg, "Dans cet article" and a chevron from lg)
+//   opens a copy of the links in the panel, from anywhere on the page.
 // The link of the section being read is shown in bold in both.
 // In a FAQ article (expandable-text-list.js), the links also open their block.
 
@@ -13,10 +13,10 @@ import { Offcanvas } from 'bootstrap';
 const ACTIVE_OFFSET = 24;
 
 export function initArticleToc() {
-  const sidebar = document.querySelector('.article-toc-sidebar');
+  const panel = document.querySelector('.article-toc-offcanvas');
   const content = document.querySelector('.article-content');
 
-  if (!sidebar || !content) {
+  if (!panel || !content) {
     return;
   }
 
@@ -40,8 +40,8 @@ export function initArticleToc() {
   header.append(createTitle());
   nav.append(header, createList(headings, 'article-toc-list'));
 
-  placeOnBreakpoint(nav, headings[0], sidebar);
-  fillOffcanvas(headings);
+  headings[0].before(nav);
+  fillOffcanvas(panel, headings);
   highlightCurrentSection(headings);
 }
 
@@ -75,37 +75,12 @@ function createList(headings, className) {
   return items;
 }
 
-// Before the first h2 below lg, in the left column from lg.
-// A marker keeps the place in the text: the FAQ blocks later wrap the h2 (expandable-text-list.js).
-function placeOnBreakpoint(nav, firstHeading, sidebar) {
-  const marker = document.createComment('article-toc');
-
-  firstHeading.before(marker);
-
-  const breakpoint = getComputedStyle(document.documentElement).getPropertyValue('--bs-breakpoint-lg').trim() || '992px';
-  const isLarge = window.matchMedia(`(min-width: ${breakpoint})`);
-  const place = () => {
-    if (isLarge.matches) {
-      sidebar.append(nav);
-    } else {
-      marker.before(nav);
-    }
-  };
-
-  place();
-  isLarge.addEventListener('change', place);
-}
-
-// Copy of the links in the panel of the header (Bootstrap Offcanvas, opened by the "⋮" button).
-// A link closes the panel first, then does what the same link of the table of contents does
+// Copy of the links in the panel of the header (Bootstrap Offcanvas, opened by the button of the header).
+// A link closes the panel first, then does what the same link of the box does
 // (scroll, or open the block of a FAQ): the page cannot scroll while the panel is open.
-function fillOffcanvas(headings) {
-  const panel = document.querySelector('.article-toc-offcanvas');
-
-  if (!panel) {
-    return;
-  }
-
+// The button says whether the panel is open (aria-expanded): its chevron turns over.
+function fillOffcanvas(panel, headings) {
+  const button = document.querySelector('.article-header-toc-btn');
   const offcanvas = Offcanvas.getOrCreateInstance(panel);
   const list = createList(headings, 'article-toc-menu-list');
 
@@ -124,6 +99,11 @@ function fillOffcanvas(headings) {
   });
 
   panel.querySelector('.offcanvas-body').append(list);
+
+  if (button) {
+    panel.addEventListener('show.bs.offcanvas', () => button.setAttribute('aria-expanded', 'true'));
+    panel.addEventListener('hide.bs.offcanvas', () => button.setAttribute('aria-expanded', 'false'));
+  }
 }
 
 // Bold link for the last heading that has gone under the header.

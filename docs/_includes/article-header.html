@@ -9,9 +9,13 @@
       <div class="article-header-title" aria-hidden="true"></div>
     </div>
     {% if has_toc %}
-      {% comment %}Below lg: "⋮" button that opens the table of contents of the article from the right, filled by article-toc.js{% endcomment %}
-      <button class="article-header-toc-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#article-toc-offcanvas" aria-controls="article-toc-offcanvas" aria-label="Sommaire de l’article">
-        <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+      {% comment %}
+        Button that opens the table of contents of the article from the right, filled by article-toc.js:
+        the burger icon of the home page below lg, "Dans cet article" and a chevron from lg
+      {% endcomment %}
+      <button class="article-header-toc-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#article-toc-offcanvas" aria-controls="article-toc-offcanvas" aria-expanded="false" aria-label="Dans cet article">
+        <span class="article-header-toc-icon d-lg-none">{% include svg-icons/burger-menu.svg %}</span>
+        <span class="article-header-toc-label d-none d-lg-inline-flex">Dans cet article <i class="bi bi-chevron-down" aria-hidden="true"></i></span>
       </button>
     {% endif %}
   </div>

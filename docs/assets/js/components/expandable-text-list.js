@@ -42,7 +42,6 @@ function isOpen(expandable) {
   return expandable.classList.contains('is-open');
 }
 
-// The table of contents may sit in the left column, outside the article: its blocks are looked up in the page
 function updateToggleAllButtons() {
   const expandables = [...document.querySelectorAll('.article-content .expandable-text')];
   const allOpen = expandables.every(isOpen);
@@ -108,8 +107,7 @@ function buildExpandable(list, heading, elements, nextElement) {
 }
 
 // Adds "Tout déplier" to the table of contents of the article (article-toc.js),
-// and makes its links open the block they point to (the panel of the header goes through them).
-// From lg the table of contents sits in the left column, outside the article content.
+// and makes its links open the block they point to (the panel of the header goes through them)
 function connectTableOfContents(expandables) {
   const nav = document.querySelector('.article-toc');
 

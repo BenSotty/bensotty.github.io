@@ -3,50 +3,39 @@
   {% include head/head.html %}
   <body class="js-not-loaded">
     {% comment %}
-      Articles with more than 2 h2 get a table of contents (article-toc.js): in a column on the left from lg,
-      in a menu of the header below lg. has_toc is also read by article-header.html and article-banner.html.
+      Articles with more than 2 h2 get a table of contents (article-toc.js): a box in the text,
+      and a button of the header that opens its links in a panel. has_toc is read by article-header.html.
     {% endcomment %}
     {% assign h2_count = content | split: '<h2' | size | minus: 1 %}
     {% if h2_count > 2 %}{% assign has_toc = true %}{% else %}{% assign has_toc = false %}{% endif %}
     {% include article-header.html %}
     <main tabindex="0">
-      {% comment %}
-        From lg, with a table of contents: a grid with the table of contents along the left edge of the page,
-        and the banner and the article to its right (_article-toc.scss)
-      {% endcomment %}
-      <div class="article-page{% if has_toc %} has-toc{% endif %}">
-        {% if has_toc %}
-          <div class="article-toc-column d-none d-lg-block">
-            <div class="article-toc-sidebar"></div>
-          </div>
-        {% endif %}
-        {% if page.banner %}
-          {% include article-banner.html image=page.banner alt=page.banner_alt %}
-        {% endif %}
-        <div class="article-body container min-vh-100 py-4 py-md-5{% if page.banner %} pt-lg-4{% endif %}">
-          <div class="row justify-content-center">
-            <article class="col-12{% unless has_toc %} col-lg-9 col-xl-8{% endunless %} article">
-              <div class="article-content {{ page.articleType }}">
-                {{ content }}
+      {% if page.banner %}
+        {% include article-banner.html image=page.banner alt=page.banner_alt %}
+      {% endif %}
+      <div class="container min-vh-100 py-4 py-md-5{% if page.banner %} pt-lg-4{% endif %}">
+        <div class="row justify-content-center">
+          <article class="col-12 col-lg-9 col-xl-8 article">
+            <div class="article-content {{ page.articleType }}">
+              {{ content }}
+            </div>
+            <aside class="article-cta">
+              <p class="article-cta-title">Une question sur votre situation ?</p>
+              {% if site.data.me.absence.active %}
+                <p>{{ site.data.me.absence.message }}</p>
+              {% else %}
+                <p>Prenez rendez-vous, ou contactez-moi : je vous réponds volontiers.</p>
+              {% endif %}
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                {% include booking-button.html class="btn-primary" %}
+                {% unless site.data.me.absence.active %}
+                  <a class="article-cta-contact" href="tel:{{ site.data.me.phone_international }}">
+                    <i class="bi bi-phone-fill" aria-hidden="true"></i> {{ site.data.me.phone_display | replace: ' ', '&nbsp;' }}
+                  </a>
+                {% endunless %}
               </div>
-              <aside class="article-cta">
-                <p class="article-cta-title">Une question sur votre situation ?</p>
-                {% if site.data.me.absence.active %}
-                  <p>{{ site.data.me.absence.message }}</p>
-                {% else %}
-                  <p>Prenez rendez-vous, ou contactez-moi : je vous réponds volontiers.</p>
-                {% endif %}
-                <div class="d-flex flex-wrap align-items-center gap-3">
-                  {% include booking-button.html class="btn-primary" %}
-                  {% unless site.data.me.absence.active %}
-                    <a class="article-cta-contact" href="tel:{{ site.data.me.phone_international }}">
-                      <i class="bi bi-phone-fill" aria-hidden="true"></i> {{ site.data.me.phone_display | replace: ' ', '&nbsp;' }}
-                    </a>
-                  {% endunless %}
-                </div>
-              </aside>
-            </article>
-          </div>
+            </aside>
+          </article>
         </div>
       </div>
     </main>

@@ -54,18 +54,21 @@
     opacity: 1;
   }
 
-  // Below lg, "⋮" button that opens the table of contents of the article (article-toc.js)
+  // Button that opens the table of contents of the article (article-toc.js):
+  // the burger icon of the home page below lg, "Dans cet article" and a chevron from lg
   .article-header-toc-btn {
+    display: flex;
     flex-shrink: 0;
-    width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
     height: 2.75rem;
     margin-right: -0.5rem;
     padding: 0;
     border: 0;
-    border-radius: 50%;
+    border-radius: 50rem;
     background: none;
     color: $white;
-    font-size: 1.5rem;
     line-height: 1;
     transition: background-color 200ms ease;
 
@@ -77,6 +80,31 @@
     &:focus-visible {
       outline: 2px solid $white;
       outline-offset: 2px;
+    }
+
+    .article-header-toc-icon {
+      display: flex;
+    }
+
+    .article-header-toc-label {
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .bi-chevron-down {
+      font-size: 0.75rem;
+      transition: transform 200ms ease;
+    }
+
+    &[aria-expanded="true"] .bi-chevron-down {
+      transform: rotate(180deg);
+    }
+
+    @include media-breakpoint-up(lg) {
+      margin-right: 0;
+      padding-inline: 1rem;
     }
   }
 
@@ -105,7 +133,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .article-header .article-header-title,
-  .article-header .article-header-toc-btn {
+  .article-header .article-header-toc-btn,
+  .article-header .article-header-toc-btn .bi-chevron-down {
     transition: none;
   }
 }

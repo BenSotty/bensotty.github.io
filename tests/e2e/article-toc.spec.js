@@ -1,6 +1,6 @@
 // Table of contents of the articles ("Dans cet article", article-toc.js).
-// Below lg: a box in the text, and the "⋮" button of the header opens the same links in a panel on the right.
-// From lg: the box sits in a column on the left, which stays in view; from 1440px it comes close to the article.
+// A box in the text, and a button of the header that opens the same links in a panel on the right:
+// the burger icon below lg, "Dans cet article" and a chevron from lg.
 const { test, expect } = require('@playwright/test');
 const { LG, readArticles } = require('../helpers');
 
@@ -32,58 +32,61 @@ async function expectHeadingUnderHeader(page, id) {
 }
 
 for (const article of withToc) {
-  test(`article ${article.file}: the table of contents follows the screen size`, async ({ page }) => {
+  test(`article ${article.file}: a box in the text, and the header button follows the screen size`, async ({ page }) => {
     await page.goto(article.permalink);
 
     const button = page.locator('.article-header-toc-btn');
-    const inText = page.locator('.article-content .article-toc');
-    const inSidebar = page.locator('.article-toc-sidebar .article-toc');
 
+    await expect(page.locator('.article-content .article-toc')).toBeVisible();
+    await expect(button).toBeVisible();
+    await expect(button).toHaveAccessibleName('Dans cet article');
     if (isLarge(page)) {
-      await expect(button).toBeHidden();
-      await expect(inSidebar).toBeVisible();
-      await expect(inText).toHaveCount(0);
+      await expect(button.locator('.article-header-toc-icon')).toBeHidden();
+      await expect(button.locator('.article-header-toc-label')).toBeVisible();
+      await expect(button.locator('.article-header-toc-label')).toHaveText('Dans cet article');
+      await expect(button.locator('.bi-chevron-down')).toBeVisible();
     } else {
-      await expect(button).toBeVisible();
-      await expect(inText).toBeVisible();
-      await expect(inSidebar).toHaveCount(0);
+      await expect(button.locator('.article-header-toc-icon svg')).toBeVisible();
+      await expect(button.locator('.article-header-toc-label')).toBeHidden();
     }
   });
 }
 
 for (const article of withoutToc) {
-  test(`article ${article.file}: no table of contents, no "⋮" button, no left column`, async ({ page }) => {
+  test(`article ${article.file}: no table of contents, no header button`, async ({ page }) => {
     await page.goto(article.permalink);
 
     await expect(page.locator('.article-toc')).toHaveCount(0);
     await expect(page.locator('.article-header-toc-btn')).toHaveCount(0);
-    await expect(page.locator('.article-toc-sidebar')).toHaveCount(0);
+    await expect(page.locator('.article-toc-offcanvas')).toHaveCount(0);
   });
 }
 
-test('below lg, the "⋮" button opens the table of contents from anywhere, and closes it', async ({ page }) => {
+test('the header button opens the table of contents from anywhere, and closes it', async ({ page }) => {
   await page.goto(plainArticle.permalink);
-  test.skip(isLarge(page), 'Header button only below lg');
 
+  const button = page.locator('.article-header-toc-btn');
   const panel = page.locator('.article-toc-offcanvas');
   const headings = page.locator('.article-content h2');
 
   // Far down the page: the button is in the fixed header
   await headings.last().scrollIntoViewIfNeeded();
-  await page.locator('.article-header-toc-btn').click();
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await button.click();
   await expect(panel).toHaveClass(/show/);
   await expect(panel).toBeVisible();
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
   await expect(panel.locator('.article-toc-menu-list a')).toHaveText((await headings.allInnerTexts()).map((text) => text.trim()));
 
   await panel.locator('.btn-close').click();
   await expect(panel).not.toHaveClass(/show/);
   await expect(panel).toBeHidden();
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
 });
 
 for (const article of [plainArticle, faq]) {
-  test(`article ${article.file}: a link of the "⋮" panel closes it, then goes to its section`, async ({ page }) => {
+  test(`article ${article.file}: a link of the header panel closes it, then goes to its section`, async ({ page }) => {
     await page.goto(article.permalink);
-    test.skip(isLarge(page), 'Header button only below lg');
 
     const panel = page.locator('.article-toc-offcanvas');
 
@@ -105,11 +108,10 @@ for (const article of [plainArticle, faq]) {
 }
 
 for (const article of [plainArticle, faq]) {
-  test(`article ${article.file}: from lg, a link of the left column goes to its section`, async ({ page }) => {
+  test(`article ${article.file}: a link of the box goes to its section`, async ({ page }) => {
     await page.goto(article.permalink);
-    test.skip(!isLarge(page), 'Left column only from lg');
 
-    const link = page.locator('.article-toc-sidebar .article-toc-list a').nth(1);
+    const link = page.locator('.article-content .article-toc-list a').nth(1);
     const id = (await link.getAttribute('href')).slice(1);
 
     await link.click();
@@ -120,49 +122,18 @@ for (const article of [plainArticle, faq]) {
     }
     await expect(link).toHaveClass(/active/);
     await expect(link).toHaveAttribute('aria-current', 'location');
-    await expect(page.locator('.article-toc-sidebar a.active')).toHaveCount(1);
+    await expect(page.locator('.article-toc-list a.active')).toHaveCount(1);
   });
 }
 
-test('from lg, the left column stays in view under the header while reading', async ({ page }) => {
+test('from lg, the article keeps its centred column, with no table of contents on the left', async ({ page }) => {
   await page.goto(plainArticle.permalink);
-  test.skip(!isLarge(page), 'Left column only from lg');
+  test.skip(!isLarge(page), 'Checked from lg');
 
-  const sidebar = page.locator('.article-toc-sidebar');
-  const headings = page.locator('.article-content h2');
+  const box = await page.locator('.article').boundingBox();
+  // Width without the scroll bar
+  const width = await page.evaluate(() => document.documentElement.clientWidth);
 
-  await headings.nth(Math.floor((await headings.count()) / 2)).scrollIntoViewIfNeeded();
-  await expect(sidebar).toBeInViewport();
-
-  const headerBottom = await page.locator('.article-header').evaluate((header) => header.getBoundingClientRect().bottom);
-  const sidebarTop = await sidebar.evaluate((element) => element.getBoundingClientRect().top);
-
-  expect(Math.abs(sidebarTop - headerBottom)).toBeLessThanOrEqual(2);
-  // The link of the section being read is in bold
-  await expect(page.locator('.article-toc-sidebar a.active')).toHaveCount(1);
-});
-
-test('the left column is along the left edge, and comes close to the article from 1440px', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop-chromium', 'Checked once, on desktop Chromium');
-
-  const gapAt = async (width) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto(plainArticle.permalink);
-
-    return page.evaluate(() => {
-      const sidebar = document.querySelector('.article-toc-sidebar').getBoundingClientRect();
-      const article = document.querySelector('.article').getBoundingClientRect();
-
-      return { left: sidebar.left, gap: article.left - sidebar.right };
-    });
-  };
-
-  // Below 1440px: along the left edge, like the logo
-  expect((await gapAt(1280)).left).toBeLessThanOrEqual(16);
-
-  // From 1440px: the column and the article are centred together, close to each other
-  const wide = await gapAt(1920);
-
-  expect(wide.left).toBeGreaterThan(100);
-  expect(wide.gap).toBeLessThanOrEqual(80);
+  expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(2);
+  await expect(page.locator('.article-toc-sidebar')).toHaveCount(0);
 });
