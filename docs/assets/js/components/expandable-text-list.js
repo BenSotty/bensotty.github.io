@@ -42,11 +42,12 @@ function isOpen(expandable) {
   return expandable.classList.contains('is-open');
 }
 
+// The table of contents may sit in the left column, outside the article: its blocks are looked up in the page
 function updateToggleAllButtons() {
-  document.querySelectorAll('.article-toc-toggle-all').forEach((button) => {
-    const expandables = [...button.closest('.article-content').querySelectorAll('.expandable-text')];
-    const allOpen = expandables.every(isOpen);
+  const expandables = [...document.querySelectorAll('.article-content .expandable-text')];
+  const allOpen = expandables.every(isOpen);
 
+  document.querySelectorAll('.article-toc-toggle-all').forEach((button) => {
     button.textContent = allOpen ? 'Tout replier' : 'Tout déplier';
     button.setAttribute('aria-pressed', String(allOpen));
   });
@@ -107,9 +108,10 @@ function buildExpandable(list, heading, elements, nextElement) {
 }
 
 // Adds "Tout déplier" to the table of contents of the article (article-toc.js),
-// and makes its links open the block they point to
-function connectTableOfContents(list, expandables) {
-  const nav = list.querySelector('.article-toc');
+// and makes its links open the block they point to (the panel of the header goes through them).
+// From lg the table of contents sits in the left column, outside the article content.
+function connectTableOfContents(expandables) {
+  const nav = document.querySelector('.article-toc');
 
   if (!nav) {
     return;
@@ -127,7 +129,7 @@ function connectTableOfContents(list, expandables) {
   });
   nav.querySelector('.article-toc-header').append(toggleAll);
 
-  nav.querySelectorAll('.article-toc-list a').forEach((link) => {
+  document.querySelectorAll('.article-toc-list a').forEach((link) => {
     link.addEventListener('click', (event) => {
       const id = decodeURIComponent(link.hash.slice(1));
 
@@ -210,7 +212,7 @@ export function initPageExpandableTextLists() {
     });
 
     if (list.classList.contains('article-content') && expandables.length > 1) {
-      connectTableOfContents(list, expandables);
+      connectTableOfContents(expandables);
     }
   });
 

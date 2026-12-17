@@ -1,0 +1,218 @@
+// Table of contents of the articles ("Dans cet article"), built by article-toc.js
+// ("Tout déplier" added by expandable-text-list.js).
+// - Below lg: a green box in the text, before the first h2, and the same links in a panel
+//   on the right, opened by the "⋮" button of the header.
+// - From lg: a column along the left edge of the page, on white, that stays in view.
+
+// Width of the left column, from lg
+$article-toc-width: 16rem;
+
+// The box in the text
+.article-toc {
+  margin-top: 1.5rem;
+
+  @include rfs(2rem, margin-bottom);
+
+  padding: 1rem 1.25rem;
+  border-radius: var(--bs-border-radius-lg);
+  background-color: $primary-50;
+
+  .article-toc-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .article-toc-title {
+    margin: 0;
+    font-weight: $font-weight-bold;
+    color: $primary-800;
+  }
+
+  .article-toc-toggle-all {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: $link-color;
+    font-size: $font-size-sm;
+    text-decoration: underline;
+
+    &:hover {
+      color: $link-hover-color;
+    }
+  }
+
+  .article-toc-list {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  // Section being read (article-toc.js)
+  .article-toc-list a.active {
+    font-weight: $font-weight-bold;
+  }
+}
+
+// Links of the left column and of the panel: plain, one per line, the section being read
+// in green, in bold, on a light green background. On hover, the link turns green
+// and a green bar shows on its left.
+@mixin article-toc-nav-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    margin-top: 0.125rem;
+  }
+
+  a {
+    position: relative;
+    display: block;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--bs-border-radius);
+    color: $body-color;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.25rem;
+      bottom: 0.25rem;
+      left: 0;
+      width: 3px;
+      border-radius: 3px;
+      background-color: $primary-500;
+      opacity: 0;
+      transition: opacity 150ms ease;
+    }
+
+    &:hover {
+      color: $primary-700;
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    &.active {
+      background-color: $primary-50;
+      color: $primary-800;
+      font-weight: $font-weight-bold;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-700;
+      outline-offset: 1px;
+    }
+  }
+}
+
+// Title of the left column and of the panel: small, above a thin line
+@mixin article-toc-nav-title {
+  margin: 0;
+  color: $dark;
+  font-weight: $font-weight-bold;
+}
+
+// From lg: the table of contents along the left edge, the banner and the article to its right
+@include media-breakpoint-up(lg) {
+  .article-page.has-toc {
+    display: grid;
+    grid-template-columns: $article-toc-width minmax(0, 1fr);
+    column-gap: 2rem;
+    padding-inline: var(--bs-gutter-x, 0.75rem);
+
+    .article-toc-column {
+      grid-row: 1 / span 2;
+      grid-column: 1;
+    }
+
+    .article-banner,
+    .article-body {
+      grid-column: 2;
+      max-width: 50rem;
+    }
+  }
+}
+
+// From 1440px, the table of contents leaves the edge and comes close to the article:
+// both are centred together in the page
+@media (width >= 1440px) {
+  .article-page.has-toc {
+    grid-template-columns: $article-toc-width 50rem;
+    justify-content: center;
+    column-gap: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-toc-sidebar a,
+  .article-toc-sidebar a::before,
+  .article-toc-offcanvas a,
+  .article-toc-offcanvas a::before {
+    transition: none;
+  }
+}
+
+.article-toc-sidebar {
+  position: sticky;
+  top: $header-height;
+  max-height: calc(100vh - #{$header-height});
+  padding: 3rem 0 2rem;
+  overflow-y: auto;
+  font-size: $font-size-sm;
+  line-height: 1.45;
+
+  .article-toc {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .article-toc-header {
+    margin-bottom: 0.75rem;
+    padding: 0 0.75rem 0.75rem;
+    border-bottom: 1px solid $gray-300;
+  }
+
+  .article-toc-title {
+    @include article-toc-nav-title;
+  }
+
+  .article-toc-list {
+    @include article-toc-nav-links;
+  }
+}
+
+// Below lg: panel on the right, opened by the "⋮" button of the header (same as the menu of the home page)
+.article-toc-offcanvas {
+  .offcanvas-header {
+    margin-inline: var(--bs-offcanvas-padding-x);
+    padding-inline: 0;
+    border-bottom: 1px solid $gray-300;
+  }
+
+  .article-toc-title {
+    @include article-toc-nav-title;
+  }
+
+  .offcanvas-body {
+    padding-inline: calc(var(--bs-offcanvas-padding-x) - 0.75rem);
+  }
+
+  .article-toc-menu-list {
+    @include article-toc-nav-links;
+  }
+}
+
+@media print {
+  .article-toc-column,
+  .article-toc-toggle-all {
+    display: none;
+  }
+}

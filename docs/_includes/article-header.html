@@ -8,5 +8,20 @@
       <div class="article-header-section">Articles</div>
       <div class="article-header-title" aria-hidden="true"></div>
     </div>
+    {% if has_toc %}
+      {% comment %}Below lg: "⋮" button that opens the table of contents of the article from the right, filled by article-toc.js{% endcomment %}
+      <button class="article-header-toc-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#article-toc-offcanvas" aria-controls="article-toc-offcanvas" aria-label="Sommaire de l’article">
+        <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+      </button>
+    {% endif %}
   </div>
 </header>
+{% if has_toc %}
+  <div class="offcanvas offcanvas-end article-toc-offcanvas" tabindex="-1" id="article-toc-offcanvas" aria-labelledby="article-toc-offcanvas-title">
+    <div class="offcanvas-header">
+      <p class="offcanvas-title article-toc-title" id="article-toc-offcanvas-title">Dans cet article</p>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
+    </div>
+    <div class="offcanvas-body"></div>
+  </div>
+{% endif %}

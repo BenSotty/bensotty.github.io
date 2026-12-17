@@ -54,6 +54,37 @@
     opacity: 1;
   }
 
+  // Below lg, "⋮" button that opens the table of contents of the article (article-toc.js)
+  .article-header-toc-btn {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: $white;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: background-color 200ms ease;
+
+    &:hover,
+    &[aria-expanded="true"] {
+      background-color: rgba($white, 0.15);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $white;
+      outline-offset: 2px;
+    }
+  }
+
+  // Useless without JS
+  .js-not-loaded & .article-header-toc-btn {
+    display: none;
+  }
+
   // On phones, the logo is shortened when the title shows, to leave it enough room
   @include media-breakpoint-down(sm) {
     .article-header-title {
@@ -73,7 +104,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .article-header .article-header-title {
+  .article-header .article-header-title,
+  .article-header .article-header-toc-btn {
     transition: none;
   }
 }

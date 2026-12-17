@@ -36,50 +36,6 @@
   }
 }
 
-// Table of contents, built by article-toc.js ("Tout déplier" added by expandable-text-list.js)
-.article-toc {
-  margin-top: 1.5rem;
-
-  @include rfs(2rem, margin-bottom);
-
-  padding: 1rem 1.25rem;
-  border-radius: var(--bs-border-radius-lg);
-  background-color: $primary-50;
-
-  .article-toc-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .article-toc-title {
-    margin: 0;
-    font-weight: $font-weight-bold;
-    color: $primary-800;
-  }
-
-  .article-toc-toggle-all {
-    border: 0;
-    background: none;
-    padding: 0;
-    color: $link-color;
-    font-size: $font-size-sm;
-    text-decoration: underline;
-
-    &:hover {
-      color: $link-hover-color;
-    }
-  }
-
-  .article-toc-list {
-    margin: 0;
-    padding-left: 1.25rem;
-  }
-}
-
 // "Sources" section: the list opens from "Voir les sources" (<details class="article-sources">)
 .article-sources {
   summary {
@@ -190,7 +146,6 @@
 }
 
 @media print {
-  .article-toc-toggle-all,
   .article-cta {
     display: none;
   }
