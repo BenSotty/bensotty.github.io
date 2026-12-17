@@ -29,7 +29,7 @@ test('the footer lists the articles from sm, and keeps the booking button where 
   await page.goto('/');
 
   const width = page.viewportSize().width;
-  const articles = page.locator('footer .footer-articles a');
+  const articles = page.locator('footer .footer-articles li a');
 
   // Below sm, only the burger menu lists the articles; from sm, the footer does too
   if (width < SM) {

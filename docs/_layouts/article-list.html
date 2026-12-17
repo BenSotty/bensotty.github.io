@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+  {% include head/head.html %}
+  <body class="js-not-loaded">
+    {% comment %}
+      Page that lists the articles (docs/articles/index.html): the header of the articles, without
+      table of contents, and a wider column than an article, for the grid of cards.
+      No .article class: the title of the page must not move up into the header on scroll (article-header.js).
+    {% endcomment %}
+    {% assign has_toc = false %}
+    {% include article-header.html %}
+    <main tabindex="0">
+      <div class="container min-vh-100 py-4 py-md-5">
+        <div class="row justify-content-center">
+          <div class="col-12 col-xxl-10 article-list">
+            {{ content }}
+          </div>
+        </div>
+      </div>
+    </main>
+    {% include footer.html %}
+  </body>
+</html>

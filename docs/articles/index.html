@@ -1,0 +1,26 @@
+---
+layout: article-list
+permalink: /articles/
+title: Articles
+description: "Des articles pour mieux comprendre ce qui se passe dans votre corps, et des clés pour agir au quotidien : douleur, arthrose, sédentarité, stress…"
+---
+{% comment %}
+  Every article of articles.yml, in the order of the menu, as a card (_includes/article-card.html)
+{% endcomment %}
+<h1>Articles</h1>
+<p class="article-list-lead">Ces articles ont un objectif thérapeutique : vous aider à mieux comprendre ce qui se passe dans votre corps, et vous donner des clés pour agir au quotidien.</p>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+  {% for item in site.data.articles %}
+    {% assign article = site.pages | where: 'url', item.url | first %}
+    <div class="col">
+      {% include article-card.html page=article %}
+    </div>
+  {% endfor %}
+</div>
+
+<aside class="article-list-method">
+  <h2 class="article-list-method-title">Comment ces articles sont écrits</h2>
+  <p>Ils s’appuient sur des recommandations officielles et sur des publications scientifiques. Les sources sont rassemblées avec l’aide de l’intelligence artificielle, puis j’en vérifie le contenu.</p>
+  <p>À partir de là, je construis la structure de chaque article et les idées qu’il doit contenir. La rédaction est elle aussi assistée par l’intelligence artificielle.</p>
+</aside>

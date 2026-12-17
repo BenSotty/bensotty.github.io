@@ -32,11 +32,19 @@
     line-height: 1.5;
   }
 
+  // Link to the page that lists every article
   .article-header-section {
+    display: block;
+    color: $white;
+    text-decoration: none;
     font-size: $font-size-sm;
     font-weight: 500;
     letter-spacing: 0.1rem;
     text-transform: uppercase;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
   .article-header-title {

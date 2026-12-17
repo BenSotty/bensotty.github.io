@@ -1,0 +1,71 @@
+// Page that lists the articles (/articles/): one card per article of articles.yml, in the order of the menu.
+const { test, expect } = require('@playwright/test');
+const { isMobileLayout, readArticles, readData } = require('../helpers');
+
+const articles = readArticles();
+const listed = readData('articles').map((item) => articles.find((article) => article.permalink === item.url));
+
+test('the articles page shows a card for every article, in the order of the menu', async ({ page }) => {
+  await page.goto('/articles/');
+
+  const cards = page.locator('.article-card');
+
+  await expect(cards).toHaveCount(listed.length);
+
+  for (const [index, article] of listed.entries()) {
+    const card = cards.nth(index);
+
+    await expect(card.locator('.article-card-link')).toHaveText(article.title);
+    await expect(card.locator('.article-card-link')).toHaveAttribute('href', article.permalink);
+    if (article.banner) {
+      await expect(card.locator('.article-card-img')).toHaveAttribute('src', article.banner);
+    }
+
+    // The start of the first paragraph, as plain text: no Markdown or call to a source left
+    const intro = await card.locator('.article-card-intro').innerText();
+
+    expect(intro.length, `${article.file}: empty summary`).toBeGreaterThan(40);
+    expect(intro, `${article.file}: Markdown left in the summary`).not.toMatch(/[[\]*#]|\]\(|\{:/);
+  }
+});
+
+test('the title of the articles page stays out of the header on scroll', async ({ page }) => {
+  await page.goto('/articles/');
+  await page.mouse.wheel(0, 1500);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  await expect(page.locator('.article-header')).not.toHaveClass(/show-title/);
+  await expect(page.locator('.article-header-title')).toHaveText('');
+});
+
+test('a click anywhere on a card opens its article', async ({ page }) => {
+  await page.goto('/articles/');
+
+  const card = page.locator('.article-card').first();
+
+  // On the paper of the drawing, away from the title: the link covers the whole card
+  await card.click({ position: { x: 20, y: 20 } });
+  await expect(page).toHaveURL(new RegExp(`${listed[0].permalink}$`));
+  await expect(page.locator('h1')).toHaveText(listed[0].title);
+});
+
+test('the "Articles" label of the article header leads to the articles page', async ({ page }) => {
+  await page.goto(listed[0].permalink);
+  await page.locator('.article-header-section').click();
+  await expect(page).toHaveURL(/\/articles\/$/);
+  await expect(page.locator('h1')).toHaveText('Articles');
+});
+
+test('the menus of the home page lead to the articles page', async ({ page }) => {
+  await page.goto('/');
+
+  if (isMobileLayout(page)) {
+    await page.locator('.navbar-toggler').click();
+    await page.locator('.nav-articles .nav-articles-all').click();
+  } else {
+    await page.locator('.nav-articles-toggle').click();
+    await page.locator('.nav-articles-dropdown .nav-articles-all').click();
+  }
+
+  await expect(page).toHaveURL(/\/articles\/$/);
+  await expect(page.locator('.article-card').first()).toBeVisible();
+});

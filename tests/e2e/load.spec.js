@@ -2,7 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { readArticles } = require('../helpers');
 
-const pages = ['/', ...readArticles().map((article) => article.permalink)];
+const pages = ['/', '/articles/', ...readArticles().map((article) => article.permalink)];
 
 for (const url of pages) {
   test(`${url} loads without error`, async ({ page }) => {
