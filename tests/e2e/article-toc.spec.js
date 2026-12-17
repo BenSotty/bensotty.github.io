@@ -1,6 +1,6 @@
 // Table of contents of the articles ("Dans cet article", article-toc.js).
-// A box in the text, and a button of the header that opens the same links in a panel on the right:
-// the burger icon below lg, "Dans cet article" and a chevron from lg.
+// A box in the text, and the same links at the top of a panel on the right, opened by
+// "Dans cet article" and a chevron from lg, by the burger icon of the header below lg.
 const { test, expect } = require('@playwright/test');
 const { LG, readArticles } = require('../helpers');
 
@@ -12,6 +12,11 @@ const faq = withToc.find((article) => article.articleType === 'expandable-text-l
 
 function isLarge(page) {
   return page.viewportSize().width >= LG;
+}
+
+// The button of the header that opens the panel for the screen size
+function panelButton(page) {
+  return page.locator(isLarge(page) ? '.article-header-toc-btn' : '.article-header-menu-btn');
 }
 
 // The address ends with the anchor of the heading (decoded: headings with accents have encoded ids)
@@ -35,37 +40,37 @@ for (const article of withToc) {
   test(`article ${article.file}: a box in the text, and the header button follows the screen size`, async ({ page }) => {
     await page.goto(article.permalink);
 
-    const button = page.locator('.article-header-toc-btn');
+    const tocButton = page.locator('.article-header-toc-btn');
+    const menuButton = page.locator('.article-header-menu-btn');
 
     await expect(page.locator('.article-content .article-toc')).toBeVisible();
-    await expect(button).toBeVisible();
-    await expect(button).toHaveAccessibleName('Dans cet article');
     if (isLarge(page)) {
-      await expect(button.locator('.article-header-toc-icon')).toBeHidden();
-      await expect(button.locator('.article-header-toc-label')).toBeVisible();
-      await expect(button.locator('.article-header-toc-label')).toHaveText('Dans cet article');
-      await expect(button.locator('.bi-chevron-down')).toBeVisible();
+      await expect(tocButton).toBeVisible();
+      await expect(tocButton).toHaveText('Dans cet article');
+      await expect(tocButton.locator('.bi-chevron-down')).toBeVisible();
+      await expect(menuButton).toBeHidden();
     } else {
-      await expect(button.locator('.article-header-toc-icon svg')).toBeVisible();
-      await expect(button.locator('.article-header-toc-label')).toBeHidden();
+      await expect(menuButton.locator('svg')).toBeVisible();
+      await expect(menuButton).toHaveAccessibleName('Menu');
+      await expect(tocButton).toBeHidden();
     }
   });
 }
 
 for (const article of withoutToc) {
-  test(`article ${article.file}: no table of contents, no header button`, async ({ page }) => {
+  test(`article ${article.file}: no table of contents, in the text or in the panel`, async ({ page }) => {
     await page.goto(article.permalink);
 
     await expect(page.locator('.article-toc')).toHaveCount(0);
     await expect(page.locator('.article-header-toc-btn')).toHaveCount(0);
-    await expect(page.locator('.article-toc-offcanvas')).toHaveCount(0);
+    await expect(page.locator('.article-toc-menu-list')).toHaveCount(0);
   });
 }
 
 test('the header button opens the table of contents from anywhere, and closes it', async ({ page }) => {
   await page.goto(plainArticle.permalink);
 
-  const button = page.locator('.article-header-toc-btn');
+  const button = panelButton(page);
   const panel = page.locator('.article-toc-offcanvas');
   const headings = page.locator('.article-content h2');
 
@@ -90,7 +95,7 @@ for (const article of [plainArticle, faq]) {
 
     const panel = page.locator('.article-toc-offcanvas');
 
-    await page.locator('.article-header-toc-btn').click();
+    await panelButton(page).click();
     await expect(panel).toHaveClass(/show/);
 
     const link = panel.locator('.article-toc-menu-list a').nth(1);

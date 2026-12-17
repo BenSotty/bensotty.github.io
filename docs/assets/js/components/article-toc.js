@@ -1,11 +1,10 @@
 import { Offcanvas } from 'bootstrap';
 
 // Table of contents ("Dans cet article") of the articles with more than 2 h2, with a link to each h2.
-// article.html decides which articles get one: article-header.html then adds the button of the header
-// and the panel it opens on the right (.article-toc-offcanvas).
+// article.html decides which articles get one: article-header.html then adds "Dans cet article" to the header.
 // - The box sits in the text, before the first h2.
-// - The button of the header (burger icon below lg, "Dans cet article" and a chevron from lg)
-//   opens a copy of the links in the panel, from anywhere on the page.
+// - A copy of the links goes at the top of the panel on the right (.article-toc-offcanvas), opened from
+//   anywhere on the page by "Dans cet article" from lg, by the burger icon below lg.
 // The link of the section being read is shown in bold in both.
 // In a FAQ article (expandable-text-list.js), the links also open their block.
 
@@ -78,9 +77,7 @@ function createList(headings, className) {
 // Copy of the links in the panel of the header (Bootstrap Offcanvas, opened by the button of the header).
 // A link closes the panel first, then does what the same link of the box does
 // (scroll, or open the block of a FAQ): the page cannot scroll while the panel is open.
-// The button says whether the panel is open (aria-expanded): its chevron turns over.
 function fillOffcanvas(panel, headings) {
-  const button = document.querySelector('.article-header-toc-btn');
   const offcanvas = Offcanvas.getOrCreateInstance(panel);
   const list = createList(headings, 'article-toc-menu-list');
 
@@ -98,12 +95,8 @@ function fillOffcanvas(panel, headings) {
     offcanvas.hide();
   });
 
-  panel.querySelector('.offcanvas-body').append(list);
-
-  if (button) {
-    panel.addEventListener('show.bs.offcanvas', () => button.setAttribute('aria-expanded', 'true'));
-    panel.addEventListener('hide.bs.offcanvas', () => button.setAttribute('aria-expanded', 'false'));
-  }
+  // Above the site links of the panel
+  panel.querySelector('.offcanvas-body').prepend(list);
 }
 
 // Bold link for the last heading that has gone under the header.

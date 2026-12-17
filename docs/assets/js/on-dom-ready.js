@@ -1,4 +1,4 @@
-import { initArticleHeader } from './components/article-header';
+import { initArticleHeader, initArticleMenu } from './components/article-header';
 import { initArticleSources } from './components/article-sources';
 import { initArticleToc } from './components/article-toc';
 import { initPageBookingBtns } from './components/booking-btns';
@@ -16,6 +16,7 @@ export default class OnDomReady {
       new NavBarMenu(NAV_BAR_MENU_ID);
     }
     initArticleHeader();
+    initArticleMenu();
     initPageTooltips();
     initPageCollapseableLists();
     // Before the expandable blocks, which add "Tout déplier" to it

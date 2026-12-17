@@ -1,8 +1,8 @@
 // Table of contents of the articles ("Dans cet article"), built by article-toc.js
 // ("Tout déplier" added by expandable-text-list.js).
 // - A green box in the text, before the first h2.
-// - The same links in a panel on the right, opened by the button of the header
-//   (burger icon below lg, "Dans cet article" and a chevron from lg).
+// - The same links in a panel on the right, opened by the burger icon of the header below lg,
+//   by "Dans cet article" and a chevron from lg. Below lg, the panel also has the site links.
 
 // The box in the text
 .article-toc {
@@ -86,6 +86,37 @@
         color: $navbar-light-active-color;
         font-weight: $font-weight-bold;
       }
+    }
+  }
+}
+
+// Site links of the panel, below lg (from lg, they are in the header):
+// a block set apart, like the "Articles" block of the burger menu of the home page
+.article-menu-links {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  border: 1px solid $primary-100;
+  border-radius: 1rem;
+  background-color: $primary-50;
+
+  .article-menu-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.55rem 0.5rem;
+    border-radius: 0.5rem;
+    color: $primary-800;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      background-color: $white;
+    }
+
+    .bi {
+      font-size: 0.8rem;
+      color: $primary-400;
     }
   }
 }

@@ -18,3 +18,23 @@ export function initArticleHeader() {
 
   observer.observe(heading);
 }
+
+// The buttons of the header that open the panel on the right ("Dans cet article" from lg,
+// the burger icon below lg) say whether it is open (aria-expanded): the chevron turns over
+export function initArticleMenu() {
+  const panel = document.querySelector('.article-toc-offcanvas');
+
+  if (!panel) {
+    return;
+  }
+
+  const buttons = document.querySelectorAll('[aria-controls="article-toc-offcanvas"]');
+  const setExpanded = (expanded) => {
+    for (const button of buttons) {
+      button.setAttribute('aria-expanded', expanded);
+    }
+  };
+
+  panel.addEventListener('show.bs.offcanvas', () => setExpanded('true'));
+  panel.addEventListener('hide.bs.offcanvas', () => setExpanded('false'));
+}

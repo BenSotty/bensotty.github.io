@@ -23,7 +23,7 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid $primary-100;
+  border: 1px solid $border-color;
   border-radius: var(--bs-border-radius-lg);
   background-color: $white;
   transition: box-shadow 200ms ease, transform 200ms ease;
@@ -100,11 +100,10 @@
   }
 }
 
-// How the articles are written
+// How the articles are written: as wide as the grid of cards
 .article-list-method {
   @include rfs(3rem, margin-top);
 
-  max-width: 48rem;
   padding: 1.5rem;
   border-radius: var(--bs-border-radius-lg);
   background-color: $primary-50;
