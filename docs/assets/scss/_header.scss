@@ -10,8 +10,39 @@ header {
       position: absolute;
       inset: 0;
 
-      button.navbar-toggler:focus {
-        box-shadow: none;
+      // Burger button, below md: a light round on hover, like the button of the article header
+      // (display stays below md only: from md, navbar-expand-md hides the button)
+      button.navbar-toggler {
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-right: -0.5rem;
+        padding: 0;
+        border-radius: 50%;
+        transition: background-color 200ms ease;
+
+        &:hover,
+        &[aria-expanded="true"] {
+          background-color: rgba($white, 0.15);
+        }
+
+        &:focus {
+          box-shadow: none;
+        }
+
+        &:focus-visible {
+          outline: 2px solid $white;
+          outline-offset: 2px;
+        }
+
+        @include media-breakpoint-down(md) {
+          display: flex;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
       }
 
       .navbar-brand {
