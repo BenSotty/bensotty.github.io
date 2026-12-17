@@ -85,7 +85,8 @@ Chaque article commence par une bannière : une petite BD dessinée au trait, po
   - `bubble()` : la bulle dessinée à la main.
   - `hidden()` et `osteoSilhouette()` : pour couper les traits cachés (jamais de forme blanche par-dessus).
   - `toward()` : pour arrêter un bras au bord d'une main.
-  - `tunicWash()` : le vert aquarelle de la blouse, seul aplat du dessin.
+  - `tunicWash()` : le vert aquarelle de la blouse. `washOf()` pose le même lavis sur n'importe quel contour, par exemple les vêtements du patient (voir `douleurV2()`).
+  - `osteoProfile()` : Benjamin de profil, tourné vers la gauche (voir `douleurV2()`).
 - Génère le dessin avec `BD_WASH=1 BD_SUFFIX=-aquarelle node draw.js`, puis l'aperçu avec `node render.js <scène>-aquarelle`. Montre le PNG à Benjamin et ajuste selon ses retours.
 - Règles de style, en plus de celles de `CLAUDE.md` :
   - Benjamin a le crâne chauve, une barbe courte, une blouse à col en V et pas de boucles d'oreilles ; les patients sont des bonshommes bâtons expressifs ;

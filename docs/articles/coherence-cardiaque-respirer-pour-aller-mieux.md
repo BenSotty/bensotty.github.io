@@ -37,7 +37,7 @@ Une expérience menée chez 48 volontaires a testé l’effet de la respiration 
 
 Une autre série d’expériences n’a pas retrouvé cet effet : ralentir la respiration ne suffisait pas, à lui seul, à diminuer la douleur<sup>[8](#source-8)</sup>. Ses auteurs pensent que la détente et ce que l’on attend de l’exercice jouent aussi un rôle<sup>[8](#source-8)</sup>. Autrement dit, l’effet de la respiration sur la douleur passe peut-être en grande partie par la détente.
 
-Pour les douleurs chroniques, une grande synthèse des études sur la fibromyalgie (une maladie qui provoque des douleurs diffuses) a montré un avantage des méthodes de relaxation sur la douleur, par rapport aux soins habituels<sup>[9](#source-9)</sup>. Les preuves restent de faible qualité<sup>[9](#source-9)</sup>. La respiration lente n’efface donc pas la douleur, mais elle peut être un complément utile à vos soins.
+Pour les [douleurs chroniques](/articles/douleur-comprendre-pour-agir), une grande synthèse des études sur la fibromyalgie (une maladie qui provoque des douleurs diffuses) a montré un avantage des méthodes de relaxation sur la douleur, par rapport aux soins habituels<sup>[9](#source-9)</sup>. Les preuves restent de faible qualité<sup>[9](#source-9)</sup>. La respiration lente n’efface donc pas la douleur, mais elle peut être un complément utile à vos soins.
 
 ## Respirer avec le ventre : un allié pour la digestion
 
