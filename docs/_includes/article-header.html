@@ -9,22 +9,22 @@
       <div class="article-header-title" aria-hidden="true"></div>
     </div>
     {% comment %}
-      From lg, links in the header, separated like the menu of the home page: home page, every article,
-      and the button that opens the table of contents of the article ("Dans cet article", article-toc.js).
+      From lg, links in the header, separated like the menu of the home page: the button that opens the
+      table of contents of the article ("Dans cet article", article-toc.js), every article, home page.
       On the articles page (is_article_list, set by article-list.html), only the link to the home page.
     {% endcomment %}
     <nav class="article-header-nav d-none d-lg-flex" aria-label="Navigation du site">
-      <a class="article-header-nav-link" href="/">Accueil</a>
-      {% unless is_article_list %}
-        <div class="vr"></div>
-        <a class="article-header-nav-link" href="/articles/">Tous les articles</a>
-      {% endunless %}
       {% if has_toc %}
-        <div class="vr"></div>
         <button class="article-header-toc-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#article-toc-offcanvas" aria-controls="article-toc-offcanvas" aria-expanded="false">
           Dans cet article <i class="bi bi-chevron-down" aria-hidden="true"></i>
         </button>
+        <div class="vr"></div>
       {% endif %}
+      {% unless is_article_list %}
+        <a class="article-header-nav-link" href="/articles/">Tous les articles</a>
+        <div class="vr"></div>
+      {% endunless %}
+      <a class="article-header-nav-link" href="/">Accueil</a>
     </nav>
     {% unless is_article_list %}
       {% comment %}
