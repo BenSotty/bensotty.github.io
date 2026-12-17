@@ -31,7 +31,8 @@ test('the articles page shows a card for every article, in the order of the menu
 
 test('the title of the articles page stays out of the header on scroll', async ({ page }) => {
   await page.goto('/articles/');
-  await page.mouse.wheel(0, 1500);
+  // Scrolled by script: the mouse wheel does not exist in mobile WebKit
+  await page.evaluate(() => window.scrollTo(0, 1500));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
   await expect(page.locator('.article-header')).not.toHaveClass(/show-title/);
   await expect(page.locator('.article-header-title')).toHaveText('');
