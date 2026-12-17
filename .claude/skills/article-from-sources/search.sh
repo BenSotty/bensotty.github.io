@@ -30,13 +30,15 @@ EXTENSIONS='\.(pdf|md|txt|docx|doc|rtf|odt|pptx)$'
 
 # Accents removed, lower case, one output line per input line
 fold() { perl -CSD -MUnicode::Normalize -pe '$_ = lc NFD($_); s/\pM//g'; }
+# Paths in one Unicode form (Spotlight writes "é" as "e" + accent, find as "é"), so a document has a single cache entry
+nfc() { perl -CSD -MUnicode::Normalize -pe '$_ = NFC($_)'; }
 cache_of() { printf '%s/%s.tsv' "$CACHE" "$(md5 -q -s "$1")"; }
 
 # Called by xargs, in parallel: writes the cached text of one document
 if [ "${1:-}" = "--extract" ]; then
   file="$2"; target="$(cache_of "$file")"
   case "${file##*.}" in
-    pdf|PDF) "$PDF_TEXT" dump "$file" > "$target.tmp" 2>/dev/null || echo "#unreadable" > "$target.tmp" ;;
+    pdf|PDF) "$PDF_TEXT" dump "$file" > "$target.$$.tmp" 2>/dev/null || echo "#unreadable" > "$target.$$.tmp" ;;
     *)
       case "${file##*.}" in
         md|txt) text="$(cat "$file")" ;;
@@ -44,10 +46,10 @@ if [ "${1:-}" = "--extract" ]; then
         pptx) text="$(unzip -p "$file" 'ppt/slides/*.xml' 2>/dev/null | sed -e 's/<\/a:p>/\n/g' -e 's/<[^>]*>//g' || true)" ;;
         *) text="" ;;
       esac
-      paste -d'\t' <(printf '%s\n' "$text" | fold) <(printf '%s\n' "$text") | awk '{print "l. " NR "\t" $0}' > "$target.tmp"
+      paste -d'\t' <(printf '%s\n' "$text" | fold) <(printf '%s\n' "$text") | awk '{print "l. " NR "\t" $0}' > "$target.$$.tmp"
       ;;
   esac
-  mv "$target.tmp" "$target"
+  mv "$target.$$.tmp" "$target"
   exit 0
 fi
 
@@ -68,7 +70,7 @@ fill_cache() {
 
 if [ "${1:-}" = "--warm" ]; then
   list="$(mktemp)"
-  find "${SOURCES[@]}" -type f 2>/dev/null | grep -v "/admin/" | grep -iE "$EXTENSIONS" > "$list" || true
+  find "${SOURCES[@]}" -type f 2>/dev/null | grep -v "/admin/" | grep -iE "$EXTENSIONS" | nfc > "$list" || true
   echo "$(wc -l < "$list" | tr -d ' ') documents, reading those not cached yet…"
   fill_cache "$list"
   rm -f "$list"
@@ -85,7 +87,7 @@ for dir in "${SOURCES[@]}"; do
   for term in "$@"; do
     mdfind -onlyin "$dir" "$term" 2>/dev/null || true
   done
-done | grep -v "/admin/" | grep -iE "$EXTENSIONS" | sort -u > "$out/files.txt"
+done | grep -v "/admin/" | grep -iE "$EXTENSIONS" | nfc | sort -u > "$out/files.txt"
 
 # 2. Text of each file, read only if it is not cached yet
 fill_cache "$out/files.txt"
