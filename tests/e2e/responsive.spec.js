@@ -25,17 +25,15 @@ test('the header shows the right menu for the screen size', async ({ page }) => 
   }
 });
 
-test('the footer lists the articles from sm, and always shows the booking button', async ({ page }) => {
+test('the footer always lists the articles and shows the booking button', async ({ page }) => {
   await page.goto('/');
 
   const width = page.viewportSize().width;
   const articles = page.locator('footer .footer-articles li a');
 
-  // Below sm, only the burger menu lists the articles; from sm, the footer does too
-  if (width < SM) {
-    await expect(articles.first()).toBeHidden();
-  } else {
-    await expect(articles).toHaveText(readData('articles').map((article) => article.nav_title));
+  await expect(articles).toHaveText(readData('articles').map((article) => article.nav_title));
+  for (const article of await articles.all()) {
+    await expect(article).toBeVisible();
   }
   // The booking button sits at the bottom of the first column, under the social links
   const booking = page.locator('footer .footer-booking');
@@ -43,6 +41,14 @@ test('the footer lists the articles from sm, and always shows the booking button
   const socialBox = await page.locator('footer .bi-google').boundingBox();
   const bookingBox = await booking.boundingBox();
   expect(bookingBox.y).toBeGreaterThan(socialBox.y + socialBox.height);
+
+  // Below sm, the articles come under the booking button; from sm, they have their own column
+  const articlesBox = await page.locator('footer .footer-articles').boundingBox();
+  if (width < SM) {
+    expect(articlesBox.y).toBeGreaterThan(bookingBox.y + bookingBox.height);
+  } else {
+    expect(articlesBox.x).toBeGreaterThan(bookingBox.x + bookingBox.width);
+  }
 });
 
 test('the "Articles" menu and the short labels follow the screen size', async ({ page }) => {
