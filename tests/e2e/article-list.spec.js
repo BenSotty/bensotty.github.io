@@ -1,6 +1,6 @@
 // Page that lists the articles (/articles/): one card per article of articles.yml, in the order of the menu.
 const { test, expect } = require('@playwright/test');
-const { LG, isMobileLayout, readArticles, readData } = require('../helpers');
+const { LG, SM, isMobileLayout, readArticles, readData } = require('../helpers');
 
 const articles = readArticles();
 const listed = readData('articles').map((item) => articles.find((article) => article.permalink === item.url));
@@ -71,4 +71,25 @@ test('the menus of the home page lead to the articles page', async ({ page }) =>
 
   await expect(page).toHaveURL(/\/articles\/$/);
   await expect(page.locator('.editorial-card').first()).toBeVisible();
+});
+
+test('below sm, the three dots of the header of the articles page lead to the advice list and to the home page', async ({ page }) => {
+  await page.goto('/articles/');
+
+  const button = page.locator('.editorial-header-more-btn');
+  if (page.viewportSize().width >= SM) {
+    await expect(button).toBeHidden();
+    return;
+  }
+
+  await button.click();
+  await expect(page.locator('.editorial-header-more .dropdown-item')).toHaveText(['Conseils', 'Accueil']);
+  await page.locator('.editorial-header-more-advices').click();
+  await expect(page).toHaveURL(/\/conseils\/$/);
+
+  await page.goto('/articles/');
+  await button.click();
+  await page.locator('.editorial-header-more-home').click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('#offcanvasNavbar')).toBeAttached();
 });

@@ -117,8 +117,10 @@
     }
   }
 
-  // Below lg, the burger icon of the home page, with a light round on hover
-  .editorial-header-menu-btn {
+  // Below lg, the burger icon of the home page, or the three dots of the pages that list the articles or the
+  // advice pages, with a light round on hover
+  .editorial-header-menu-btn,
+  .editorial-header-more-btn {
     display: flex;
     flex-shrink: 0;
     align-items: center;
@@ -144,9 +146,28 @@
     }
   }
 
+  .editorial-header-more-btn .bi-three-dots-vertical {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  // Menu of the three dots: the other list and the home page, like the "À lire aussi" menu of the home page
+  .editorial-header-more .dropdown-menu {
+    @include nav-dropdown-menu;
+
+    .dropdown-item + .dropdown-item {
+      margin-top: .25rem;
+    }
+
+    .dropdown-item .editorial-header-more-icon {
+      @include nav-dropdown-icon;
+    }
+  }
+
   // Useless without JS
   .js-not-loaded & .editorial-header-toc-btn,
-  .js-not-loaded & .editorial-header-menu-btn {
+  .js-not-loaded & .editorial-header-menu-btn,
+  .js-not-loaded & .editorial-header-more-btn {
     display: none;
   }
 
@@ -173,6 +194,7 @@
   .editorial-header .editorial-header-nav-link,
   .editorial-header .editorial-header-toc-btn,
   .editorial-header .editorial-header-menu-btn,
+  .editorial-header .editorial-header-more-btn,
   .editorial-header .editorial-header-toc-btn .bi-chevron-down {
     transition: none;
   }

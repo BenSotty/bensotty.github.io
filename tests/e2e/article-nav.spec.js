@@ -1,7 +1,7 @@
 // Navigation from the article pages: links to every article and to the home page, in the header from lg,
 // in the panel opened by the burger icon below lg. The articles page only links to the home page.
 const { test, expect } = require('@playwright/test');
-const { LG, readArticles } = require('../helpers');
+const { LG, SM, readArticles } = require('../helpers');
 
 const pages = readArticles().map((article) => article.permalink);
 
@@ -38,13 +38,13 @@ for (const url of pages) {
   });
 }
 
-test('the articles page has no burger menu, and its header only links to the home page', async ({ page }) => {
+test('the articles page has no burger menu, and its header links to the advice list and to the home page from sm', async ({ page }) => {
   await page.goto('/articles/');
 
   await expect(page.locator('.editorial-header-menu-btn')).toHaveCount(0);
   await expect(page.locator('.article-toc-offcanvas')).toHaveCount(0);
-  await expect(page.locator('.editorial-header-nav a')).toHaveText(['Accueil']);
-  await expect(page.locator('.editorial-header-nav')).toBeVisible({ visible: isLarge(page) });
+  await expect(page.locator('.editorial-header-nav a')).toHaveText(['Conseils', 'Accueil']);
+  await expect(page.locator('.editorial-header-nav')).toBeVisible({ visible: page.viewportSize().width >= SM });
 });
 
 for (const [label, target] of [['Tous les articles', /\/articles\/$/], ['Accueil', /\/$/]]) {

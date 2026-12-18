@@ -15,23 +15,65 @@
     {% comment %}
       From lg, links in the header, separated like the menu of the home page: the button that opens the
       table of contents of the article ("Dans cet article", article-toc.js), every article, home page.
-      On the pages that list the articles or the advice pages (is_editorial_list, set by editorial-list.html) and on
-      an advice page (is_advice, set by editorial.html and by editorial-list.html), only the link to the home page,
-      and no burger menu below lg: the logo leads home.
+      On an advice page (is_advice, set by editorial.html), only the link to the home page, and no burger menu below lg:
+      the logo leads home.
+      On the pages that list the articles or the advice pages (is_editorial_list, set by editorial-list.html), from sm,
+      the link to the other list ("Conseils" or "Articles") and the home page; below sm, three dots open a small menu
+      with the same links.
     {% endcomment %}
-    <nav class="editorial-header-nav d-none d-lg-flex" aria-label="Navigation du site">
+    <nav class="editorial-header-nav d-none {% if is_editorial_list %}d-sm-flex{% else %}d-lg-flex{% endif %}" aria-label="Navigation du site">
       {% if has_toc %}
         <button class="editorial-header-toc-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#article-toc-offcanvas" aria-controls="article-toc-offcanvas" aria-expanded="false">
           Dans cet article <i class="bi bi-chevron-down" aria-hidden="true"></i>
         </button>
         <div class="vr"></div>
       {% endif %}
-      {% unless is_editorial_list or is_advice %}
+      {% if is_editorial_list %}
+        {% if is_advice %}
+          <a class="editorial-header-nav-link" href="/articles/">Articles</a>
+        {% else %}
+          <a class="editorial-header-nav-link" href="/conseils/">Conseils</a>
+        {% endif %}
+        <div class="vr"></div>
+      {% elsif is_advice == false %}
         <a class="editorial-header-nav-link" href="/articles/">Tous les articles</a>
         <div class="vr"></div>
-      {% endunless %}
+      {% endif %}
       <a class="editorial-header-nav-link" href="/">Accueil</a>
     </nav>
+    {% if is_editorial_list %}
+      <div class="dropdown editorial-header-more d-sm-none">
+        <button class="editorial-header-more-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu">
+          <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end">
+          {% if is_advice %}
+            <a class="dropdown-item editorial-header-more-articles" href="/articles/">
+              <span class="d-flex align-items-center gap-2">
+                <i class="bi bi-journal-text editorial-header-more-icon" aria-hidden="true"></i>
+                Articles
+              </span>
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </a>
+          {% else %}
+            <a class="dropdown-item editorial-header-more-advices" href="/conseils/">
+              <span class="d-flex align-items-center gap-2">
+                <i class="bi bi-lightbulb editorial-header-more-icon" aria-hidden="true"></i>
+                Conseils
+              </span>
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </a>
+          {% endif %}
+          <a class="dropdown-item editorial-header-more-home" href="/">
+            <span class="d-flex align-items-center gap-2">
+              <i class="bi bi-house editorial-header-more-icon" aria-hidden="true"></i>
+              Accueil
+            </span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    {% endif %}
     {% unless is_editorial_list or is_advice %}
       {% comment %}
         Below lg, the burger icon of the home page opens the panel: the table of contents, if any, then the site links

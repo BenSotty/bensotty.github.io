@@ -93,49 +93,11 @@ header {
 
       .nav-articles-dropdown .dropdown-menu,
       .nav-advices-dropdown .dropdown-menu {
-        min-width: 250px;
-        margin-top: .875rem;
-        padding: .75rem;
-        border: 0;
-        border-radius: 1rem;
-        background-color: #fff;
-        box-shadow: 0 .5rem 1.5rem rgba($dark, .18);
-
-        // Small arrow pointing at the button
-        &::before {
-          content: "";
-          position: absolute;
-          top: -6px;
-          right: 14px;
-          width: 12px;
-          height: 12px;
-          background-color: #fff;
-          transform: rotate(45deg);
-        }
+        @include nav-dropdown-menu;
 
         .nav-articles-title {
           padding: 0 .5rem;
           font-size: .85rem;
-        }
-
-        .dropdown-item {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          gap: .75rem;
-          padding: .55rem .5rem;
-          border-radius: .5rem;
-          color: $primary-800;
-
-          &:hover,
-          &:focus {
-            background-color: $primary-50;
-          }
-
-          .bi {
-            font-size: .8rem;
-            color: $primary-400;
-          }
         }
 
         // md to lg: the links to the articles page and to the advice list, an icon before the label,
@@ -147,8 +109,7 @@ header {
           }
 
           .dropdown-item .nav-editorial-icon {
-            font-size: 1rem;
-            color: $primary-700;
+            @include nav-dropdown-icon;
           }
         }
 

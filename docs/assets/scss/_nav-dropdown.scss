@@ -1,0 +1,51 @@
+// Look of the dropdown menus of the headers: white rounded box with a small arrow pointing at its button,
+// green links on a light green background on hover, a small light green icon on their right.
+// Used by the "Articles" and "Conseils" menus of the home page (_header.scss)
+// and by the menu of the pages that list the articles or the advice pages (_editorial-header.scss).
+@mixin nav-dropdown-menu {
+  min-width: 250px;
+  margin-top: .875rem;
+  padding: .75rem;
+  border: 0;
+  border-radius: 1rem;
+  background-color: #fff;
+  box-shadow: 0 .5rem 1.5rem rgba($dark, .18);
+
+  // Small arrow pointing at the button
+  &::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: 14px;
+    width: 12px;
+    height: 12px;
+    background-color: #fff;
+    transform: rotate(45deg);
+  }
+
+  .dropdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding: .55rem .5rem;
+    border-radius: .5rem;
+    color: $primary-800;
+
+    &:hover,
+    &:focus {
+      background-color: $primary-50;
+    }
+
+    .bi {
+      font-size: .8rem;
+      color: $primary-400;
+    }
+  }
+}
+
+// A link with an icon before its label, as in the burger menu of the home page
+@mixin nav-dropdown-icon {
+  font-size: 1rem;
+  color: $primary-700;
+}
