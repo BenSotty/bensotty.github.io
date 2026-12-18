@@ -41,22 +41,44 @@
                 <div class="vr d-flex h-100 mx-0 mx-lg-2 text-white"></div>
               </li>
               <li class="nav-item dropdown nav-articles-dropdown d-none d-md-block">
-                <button type="button" class="nav-articles-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Articles">
+                <button type="button" class="nav-articles-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                   <i class="bi bi-three-dots-vertical d-lg-none" aria-hidden="true"></i>
+                  <span class="visually-hidden d-lg-none">À lire aussi</span>
                   <span class="d-none d-lg-inline">Articles <i class="bi bi-chevron-down" aria-hidden="true"></i></span>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end">
-                  <p class="nav-articles-title d-flex align-items-center gap-2 mb-2">
-                    <i class="bi bi-journal-text" aria-hidden="true"></i>
-                    Articles
-                  </p>
-                  {% for article in site.data.articles %}
-                    <a class="dropdown-item nav-article-dropdown-link" href="{{ article.url }}">
-                      {{ article.nav_title }}
+                  <!-- md to lg: only a link to the articles page and one to the advice list, as in the burger menu -->
+                  <div class="nav-dropdown-editorial d-lg-none">
+                    <p class="nav-articles-title mb-2">À lire aussi</p>
+                    <a class="dropdown-item nav-editorial-articles" href="/articles/">
+                      <span class="d-flex align-items-center gap-2">
+                        <i class="bi bi-journal-text nav-editorial-icon" aria-hidden="true"></i>
+                        Articles
+                      </span>
                       <i class="bi bi-chevron-right" aria-hidden="true"></i>
                     </a>
-                  {% endfor %}
-                  <a class="dropdown-item nav-articles-all" href="/articles/">Tous les articles</a>
+                    <a class="dropdown-item nav-editorial-advices" href="/conseils/">
+                      <span class="d-flex align-items-center gap-2">
+                        <i class="bi bi-lightbulb nav-editorial-icon" aria-hidden="true"></i>
+                        Conseils
+                      </span>
+                      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                  <!-- From lg: the articles -->
+                  <div class="nav-dropdown-articles d-none d-lg-block">
+                    <p class="nav-articles-title d-flex align-items-center gap-2 mb-2">
+                      <i class="bi bi-journal-text" aria-hidden="true"></i>
+                      Articles
+                    </p>
+                    {% for article in site.data.articles %}
+                      <a class="dropdown-item nav-article-dropdown-link" href="{{ article.url }}">
+                        {{ article.nav_title }}
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                      </a>
+                    {% endfor %}
+                    <a class="dropdown-item nav-articles-all" href="/articles/">Tous les articles</a>
+                  </div>
                 </div>
               </li>
             </ul>

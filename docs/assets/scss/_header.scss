@@ -134,6 +134,20 @@ header {
           }
         }
 
+        // md to lg: the links to the articles page and to the advice list, an icon before the label,
+        // a chevron at the end, and a line between them
+        .nav-dropdown-editorial {
+          .dropdown-item + .dropdown-item {
+            margin-top: .25rem;
+            border-radius: 0 0 .5rem .5rem;
+          }
+
+          .dropdown-item .nav-editorial-icon {
+            font-size: 1rem;
+            color: $primary-700;
+          }
+        }
+
         // Link to the page that lists every article, set apart below the articles
         .nav-articles-all {
           margin-top: .25rem;

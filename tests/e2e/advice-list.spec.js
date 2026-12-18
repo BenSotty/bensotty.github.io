@@ -64,12 +64,17 @@ test('a click anywhere on an advice card opens its page', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText(advicePages[0].title);
 });
 
-test('the "Conseils" link of the burger menu of the home page leads to the advice list', async ({ page }) => {
+test('the "Conseils" link of the menus of the home page leads to the advice list', async ({ page }) => {
   await page.goto('/');
-  test.skip(!isMobileLayout(page), 'Burger menu only below md');
+  test.skip(page.viewportSize().width >= LG, 'From lg, the "Articles" menu lists the articles only');
 
-  await page.locator('.navbar-toggler').click();
-  await page.locator('.nav-editorial .nav-advices-all').click();
+  if (isMobileLayout(page)) {
+    await page.locator('.navbar-toggler').click();
+    await page.locator('.nav-editorial .nav-advices-all').click();
+  } else {
+    await page.locator('.nav-articles-toggle').click();
+    await page.locator('.nav-editorial-advices').click();
+  }
   await expect(page).toHaveURL(/\/conseils\/$/);
   await expect(page.locator('.editorial-card').first()).toBeVisible();
 });

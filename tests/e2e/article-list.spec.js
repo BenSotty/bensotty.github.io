@@ -1,6 +1,6 @@
 // Page that lists the articles (/articles/): one card per article of articles.yml, in the order of the menu.
 const { test, expect } = require('@playwright/test');
-const { isMobileLayout, readArticles, readData } = require('../helpers');
+const { LG, isMobileLayout, readArticles, readData } = require('../helpers');
 
 const articles = readArticles();
 const listed = readData('articles').map((item) => articles.find((article) => article.permalink === item.url));
@@ -64,7 +64,9 @@ test('the menus of the home page lead to the articles page', async ({ page }) =>
     await page.locator('.nav-editorial .nav-articles-all').click();
   } else {
     await page.locator('.nav-articles-toggle').click();
-    await page.locator('.nav-articles-dropdown .nav-articles-all').click();
+    // Below lg, the menu links to the articles page; from lg, it lists the articles, then "Tous les articles"
+    const link = page.viewportSize().width < LG ? '.nav-editorial-articles' : '.nav-dropdown-articles .nav-articles-all';
+    await page.locator(link).click();
   }
 
   await expect(page).toHaveURL(/\/articles\/$/);

@@ -92,6 +92,16 @@ test('the "Articles" menu and the short labels follow the screen size', async ({
   await expect(dots).toBeVisible({ visible: width < LG });
   await expect(text).toBeVisible({ visible: width >= LG });
 
+  // Below lg, the menu only links to the articles page and to the advice list; from lg, it lists the articles
+  await toggle.click();
+  await expect(page.locator('.nav-dropdown-editorial')).toBeVisible({ visible: width < LG });
+  await expect(page.locator('.nav-dropdown-articles')).toBeVisible({ visible: width >= LG });
+  if (width < LG) {
+    await expect(page.locator('.nav-dropdown-editorial .nav-articles-title')).toHaveText('À lire aussi');
+    await expect(page.locator('.nav-dropdown-editorial .dropdown-item')).toHaveText(['Articles', 'Conseils']);
+  }
+  await page.keyboard.press('Escape');
+
   // Sections with a short title show it below lg, so the menu fits on one line
   for (const section of readHomeSections().filter((item) => item.short_title)) {
     const label = width < LG ? section.short_title : section.title;
