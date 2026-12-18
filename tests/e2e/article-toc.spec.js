@@ -1,8 +1,8 @@
 // Table of contents of the articles ("Dans cet article", article-toc.js).
 // A box in the text, and the same links at the top of a panel on the right, opened by
-// "Dans cet article" and a chevron from lg, by the burger icon of the header below lg.
+// "Dans cet article" and a chevron from md, by the burger icon of the header below md.
 const { test, expect } = require('@playwright/test');
-const { LG, readArticles } = require('../helpers');
+const { LG, MD, readArticles } = require('../helpers');
 
 const withToc = readArticles().filter((article) => article.h2Count > 2);
 const withoutToc = readArticles().filter((article) => article.h2Count <= 2);
@@ -14,9 +14,13 @@ function isLarge(page) {
   return page.viewportSize().width >= LG;
 }
 
+function hasTocButton(page) {
+  return page.viewportSize().width >= MD;
+}
+
 // The button of the header that opens the panel for the screen size
 function panelButton(page) {
-  return page.locator(isLarge(page) ? '.editorial-header-toc-btn' : '.editorial-header-menu-btn');
+  return page.locator(hasTocButton(page) ? '.editorial-header-toc-btn' : '.editorial-header-menu-btn');
 }
 
 // The address ends with the anchor of the heading (decoded: headings with accents have encoded ids)
@@ -44,7 +48,7 @@ for (const article of withToc) {
     const menuButton = page.locator('.editorial-header-menu-btn');
 
     await expect(page.locator('.editorial-content .article-toc')).toBeVisible();
-    if (isLarge(page)) {
+    if (hasTocButton(page)) {
       await expect(tocButton).toBeVisible();
       await expect(tocButton).toHaveText('Dans cet article');
       await expect(tocButton.locator('.bi-chevron-down')).toBeVisible();

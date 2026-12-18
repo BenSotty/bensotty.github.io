@@ -13,15 +13,17 @@
       <div class="editorial-header-title" aria-hidden="true"></div>
     </div>
     {% comment %}
-      From lg, links in the header, separated like the menu of the home page: the button that opens the
-      table of contents of the article ("Dans cet article", article-toc.js), every article, home page.
+      In an article, links in the header, separated like the menu of the home page: from md, the button that opens the
+      table of contents of the article ("Dans cet article", article-toc.js), if any; from lg, the articles page, the
+      advice list and the home page; between md and lg, instead, three dots that open a small menu: articles page, advice list, home page.
+      Below md, the burger icon opens the panel.
       On an advice page (is_advice, set by editorial.html), only the link to the home page, and no burger menu below lg:
       the logo leads home.
       On the pages that list the articles or the advice pages (is_editorial_list, set by editorial-list.html), from sm,
       the link to the other list ("Conseils" or "Articles") and the home page; below sm, three dots open a small menu
       with the same links.
     {% endcomment %}
-    <nav class="editorial-header-nav d-none {% if is_editorial_list %}d-sm-flex{% else %}d-lg-flex{% endif %}" aria-label="Navigation du site">
+    <nav class="editorial-header-nav d-none {% if is_editorial_list %}d-sm-flex{% elsif is_advice %}d-lg-flex{% else %}d-md-flex{% endif %}" aria-label="Navigation du site">
       {% if has_toc %}
         <button class="editorial-header-toc-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#article-toc-offcanvas" aria-controls="article-toc-offcanvas" aria-expanded="false">
           Dans cet article <i class="bi bi-chevron-down" aria-hidden="true"></i>
@@ -36,49 +38,28 @@
         {% endif %}
         <div class="vr"></div>
       {% elsif is_advice == false %}
-        <a class="editorial-header-nav-link" href="/articles/">Tous les articles</a>
-        <div class="vr"></div>
+        <a class="editorial-header-nav-link d-none d-lg-flex" href="/articles/">Articles</a>
+        <div class="vr d-none d-lg-block"></div>
+        <a class="editorial-header-nav-link d-none d-lg-flex" href="/conseils/">Conseils</a>
+        <div class="vr d-none d-lg-block"></div>
       {% endif %}
-      <a class="editorial-header-nav-link" href="/">Accueil</a>
+      <a class="editorial-header-nav-link{% unless is_editorial_list or is_advice %} d-none d-lg-flex{% endunless %}" href="/">Accueil</a>
+      {% unless is_editorial_list or is_advice %}
+        {% include editorial-header-more.html class="d-lg-none" articles=true advices=true %}
+      {% endunless %}
     </nav>
     {% if is_editorial_list %}
-      <div class="dropdown editorial-header-more d-sm-none">
-        <button class="editorial-header-more-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu">
-          <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
-        </button>
-        <div class="dropdown-menu dropdown-menu-end">
-          {% if is_advice %}
-            <a class="dropdown-item editorial-header-more-articles" href="/articles/">
-              <span class="d-flex align-items-center gap-2">
-                <i class="bi bi-journal-text editorial-header-more-icon" aria-hidden="true"></i>
-                Articles
-              </span>
-              <i class="bi bi-chevron-right" aria-hidden="true"></i>
-            </a>
-          {% else %}
-            <a class="dropdown-item editorial-header-more-advices" href="/conseils/">
-              <span class="d-flex align-items-center gap-2">
-                <i class="bi bi-lightbulb editorial-header-more-icon" aria-hidden="true"></i>
-                Conseils
-              </span>
-              <i class="bi bi-chevron-right" aria-hidden="true"></i>
-            </a>
-          {% endif %}
-          <a class="dropdown-item editorial-header-more-home" href="/">
-            <span class="d-flex align-items-center gap-2">
-              <i class="bi bi-house editorial-header-more-icon" aria-hidden="true"></i>
-              Accueil
-            </span>
-            <i class="bi bi-chevron-right" aria-hidden="true"></i>
-          </a>
-        </div>
-      </div>
+      {% if is_advice %}
+        {% include editorial-header-more.html class="d-sm-none" articles=true %}
+      {% else %}
+        {% include editorial-header-more.html class="d-sm-none" advices=true %}
+      {% endif %}
     {% endif %}
     {% unless is_editorial_list or is_advice %}
       {% comment %}
-        Below lg, the burger icon of the home page opens the panel: the table of contents, if any, then the site links
+        Below md, the burger icon of the home page opens the panel: the table of contents, if any, then the site links
       {% endcomment %}
-      <button class="editorial-header-menu-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#article-toc-offcanvas" aria-controls="article-toc-offcanvas" aria-expanded="false" aria-label="Menu">
+      <button class="editorial-header-menu-btn d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#article-toc-offcanvas" aria-controls="article-toc-offcanvas" aria-expanded="false" aria-label="Menu">
         {% include svg-icons/burger-menu.svg %}
       </button>
     {% endunless %}
@@ -86,11 +67,11 @@
 </header>
 {% unless is_editorial_list or is_advice %}
 {% comment %}
-  Panel on the right, opened by "Dans cet article" from lg, by the burger icon below lg.
-  From lg: its title, "Dans cet article", then the links of the table of contents (article-toc.js).
-  Below lg, the style of the burger menu of the home page: no visible title, a heading per section, aligned on the left:
+  Panel on the right, opened by "Dans cet article" from md, by the burger icon below md.
+  From md: its title, "Dans cet article", then the links of the table of contents (article-toc.js).
+  Below md, the style of the burger menu of the home page: no visible title, a heading per section, aligned on the left:
   "Dans cet article" (if any) with the links of the table of contents, then, set apart by a line, "Sur le site",
-  with the articles page, the advice list and the home page (from lg, the site links are in the header).
+  with the articles page, the advice list and the home page (from md, the site links are in the header).
 {% endcomment %}
 <div class="offcanvas offcanvas-end article-toc-offcanvas" tabindex="-1" id="article-toc-offcanvas" aria-labelledby="article-toc-offcanvas-title">
   <div class="offcanvas-header">
@@ -100,10 +81,10 @@
   <div class="offcanvas-body">
     {% if has_toc %}
       <div class="article-menu-toc">
-        <p class="article-menu-heading d-lg-none">Dans cet article</p>
+        <p class="article-menu-heading d-md-none">Dans cet article</p>
       </div>
     {% endif %}
-    <nav class="article-menu-links d-lg-none{% if has_toc %} article-menu-section{% endif %}" aria-label="Menu du site">
+    <nav class="article-menu-links d-md-none{% if has_toc %} article-menu-section{% endif %}" aria-label="Menu du site">
       <p class="article-menu-heading">Sur le site</p>
       <ul class="article-menu-list">
         <li>

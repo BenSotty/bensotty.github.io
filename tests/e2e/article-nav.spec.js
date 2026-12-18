@@ -1,7 +1,8 @@
-// Navigation from the article pages: in the header from lg, links to every article and to the home page;
-// below lg, in the panel opened by the burger icon, links to the articles page, the advice list and the home page.
+// Navigation from the article pages: links to the articles page, the advice list and the home page,
+// in the header from lg; between md and lg, in a small menu opened by three dots; below md, in the panel
+// opened by the burger icon.
 const { test, expect } = require('@playwright/test');
-const { LG, SM, readArticles } = require('../helpers');
+const { LG, MD, SM, readArticles } = require('../helpers');
 
 const pages = readArticles().map((article) => article.permalink);
 
@@ -9,39 +10,51 @@ function isLarge(page) {
   return page.viewportSize().width >= LG;
 }
 
-// Site links for the screen size: in the header from lg, in the panel below lg (opened first)
+function isMedium(page) {
+  const width = page.viewportSize().width;
+
+  return width >= MD && width < LG;
+}
+
+// Site links for the screen size: in the header from lg, in the menu of the three dots between md and lg,
+// in the panel below md (opened first)
 async function siteLinks(page) {
+  const menuButton = page.locator('.editorial-header-menu-btn');
+
   if (isLarge(page)) {
-    await expect(page.locator('.editorial-header-menu-btn')).toBeHidden();
-    return page.locator('.editorial-header-nav a');
+    await expect(menuButton).toBeHidden();
+    await expect(page.locator('.editorial-header-more')).toBeHidden();
+    return page.locator('.editorial-header-nav > a');
+  }
+  if (isMedium(page)) {
+    await expect(menuButton).toBeHidden();
+    await page.locator('.editorial-header-more-btn').click();
+    return page.locator('.editorial-header-more .dropdown-item');
   }
 
   await expect(page.locator('.editorial-header-nav')).toBeHidden();
-  await page.locator('.editorial-header-menu-btn').click();
+  await menuButton.click();
   await expect(page.locator('.article-toc-offcanvas')).toHaveClass(/show/);
-  await expect(page.locator('.editorial-header-menu-btn')).toHaveAttribute('aria-expanded', 'true');
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
   return page.locator('.article-menu-links a');
 }
 
 for (const url of pages) {
-  test(`${url}: links to every article and to the home page, and below lg to the advice list`, async ({ page }) => {
+  test(`${url}: links to the articles page, the advice list and the home page`, async ({ page }) => {
     await page.goto(url);
 
     const links = await siteLinks(page);
 
-    if (isLarge(page)) {
-      await expect(links).toHaveText(['Tous les articles', 'Accueil']);
-    } else {
-      await expect(links).toHaveText(['Articles', 'Conseils', 'Accueil']);
+    await expect(links).toHaveText(['Articles', 'Conseils', 'Accueil']);
+    for (const [index, href] of ['/articles/', '/conseils/', '/'].entries()) {
+      await expect(links.nth(index)).toHaveAttribute('href', href);
     }
-    await expect(links.and(page.locator('[href="/articles/"]'))).toBeVisible();
-    await expect(links.and(page.locator('[href="/"]'))).toBeVisible();
   });
 }
 
-test('below lg, the panel of an article has the style of the burger menu of the home page', async ({ page }) => {
+test('below md, the panel of an article has the style of the burger menu of the home page', async ({ page }) => {
   await page.goto(pages[0]);
-  test.skip(isLarge(page), 'Below lg');
+  test.skip(page.viewportSize().width >= MD, 'Below md');
 
   await page.locator('.editorial-header-menu-btn').click();
   const panel = page.locator('.article-toc-offcanvas');
@@ -71,7 +84,6 @@ for (const [href, target] of [['/articles/', /\/articles\/$/], ['/conseils/', /\
     await page.goto(pages[0]);
 
     const links = await siteLinks(page);
-    test.skip(href === '/conseils/' && isLarge(page), 'From lg, the header of an article does not link to the advice list');
     await links.and(page.locator(`[href="${href}"]`)).click();
     await expect(page).toHaveURL(target);
   });

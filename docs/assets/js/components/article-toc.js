@@ -4,7 +4,7 @@ import { Offcanvas } from 'bootstrap';
 // editorial.html decides which articles get one: editorial-header.html then adds "Dans cet article" to the header.
 // - The box sits in the text, before the first h2.
 // - A copy of the links goes at the top of the panel on the right (.article-toc-offcanvas), opened from
-//   anywhere on the page by "Dans cet article" from lg, by the burger icon below lg.
+//   anywhere on the page by "Dans cet article" from md, by the burger icon below md.
 // The link of the section being read is shown in bold in both.
 // In a FAQ article (expandable-text-list.js), the links also open their block.
 

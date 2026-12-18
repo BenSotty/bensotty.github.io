@@ -1,8 +1,8 @@
 // Table of contents of the articles ("Dans cet article"), built by article-toc.js
 // ("Tout déplier" added by expandable-text-list.js).
 // - A green box in the text, before the first h2.
-// - The same links in a panel on the right, opened by the burger icon of the header below lg,
-//   by "Dans cet article" and a chevron from lg. Below lg, the panel also has the site links,
+// - The same links in a panel on the right, opened by the burger icon of the header below md,
+//   by "Dans cet article" and a chevron from md. Below md, the panel also has the site links,
 //   in the style of the burger menu of the home page.
 
 // The box in the text
@@ -57,14 +57,14 @@
 // Panel on the right, opened by the button of the header: same style as the burger menu of the home page.
 // Grey links with a line between them; the link under the pointer and the section being read in bold.
 .article-toc-offcanvas {
-  // From lg, same size as the titles of the panels
+  // From md, same size as the titles of the panels
   .article-toc-title {
     margin: 0;
     font-size: $h5-font-size;
     font-weight: $font-weight-bold;
   }
 
-  // Below lg, a heading per section instead of the title, as in the burger menu of the home page
+  // Below md, a heading per section instead of the title, as in the burger menu of the home page
   .article-menu-heading {
     @include nav-panel-heading;
   }
@@ -74,7 +74,7 @@
     @include nav-panel-section;
   }
 
-  @include media-breakpoint-down(lg) {
+  @include media-breakpoint-down(md) {
     .offcanvas-title {
       @include visually-hidden;
     }
