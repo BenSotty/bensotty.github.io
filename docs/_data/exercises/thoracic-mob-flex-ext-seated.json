@@ -1,0 +1,28 @@
+{
+  "title": "Mouvement de mobilité thoracique en flexion-extension en position assise",
+  "description": "Mannequin assis sur un tabouret, vu de profil. Il tend les bras vers l’avant et baisse la tête en arrondissant le haut du dos, puis il emmène les bras vers l’arrière et lève la tête en ouvrant la poitrine, en boucle.",
+  "view": "profile-right",
+  "posture": "seated",
+  "duration": 10,
+  "caption": { "angle": "arms", "forward": "Expirez", "backward": "Inspirez" },
+  "poses": {
+    "flexion": {
+      "spine": { "lumbar": 4, "thoracic": 28, "cervical": 30 },
+      "arms": 80,
+      "elbows": 3
+    },
+    "extension": {
+      "spine": { "lumbar": -3, "thoracic": -14, "cervical": -30 },
+      "arms": -40,
+      "elbows": 3
+    }
+  },
+  "steps": [
+    { "at": 0, "pose": "flexion" },
+    { "at": 8, "pose": "flexion" },
+    { "at": 42, "pose": "extension" },
+    { "at": 58, "pose": "extension" },
+    { "at": 92, "pose": "flexion" },
+    { "at": 100, "pose": "flexion" }
+  ]
+}

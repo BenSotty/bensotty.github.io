@@ -6,6 +6,7 @@ import { initPageCollapseableLists } from './components/collapsable-list';
 import {initPageExpandableTextLists } from './components/expandable-text-list';
 import { NavBarMenu, NAV_BAR_MENU_ID } from  './components/nav-bar-menu';
 import { initPageTooltips } from './components/tooltips';
+import { initPatientModels } from './components/patient-model';
 
 export default class OnDomReady {
   async run () {
@@ -22,6 +23,7 @@ export default class OnDomReady {
     // Before the expandable blocks, which add "Tout déplier" to it
     initArticleToc();
     initArticleSources();
+    initPatientModels();
     // Collapse the blocks right away: the page must not change height after it shows,
     // or the header links would scroll to a wrong position
     initPageExpandableTextLists();

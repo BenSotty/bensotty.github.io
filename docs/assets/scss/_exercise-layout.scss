@@ -1,0 +1,44 @@
+// Advice page with an exercise (docs/_layouts/editorial.html): the patient model above its first section,
+// then on its left from md, where it stays in view while the text scrolls. The other sections follow below.
+.exercise-layout-model .patient-model {
+  margin: 0 auto 2rem;
+}
+
+@include media-breakpoint-up(md) {
+  // Space between the model and the sections below it
+  .exercise-layout {
+    margin-bottom: 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .exercise-layout-model {
+    position: sticky;
+    top: calc(#{$header-height} + 1rem);
+
+    .patient-model {
+      margin: 0;
+    }
+  }
+
+  // The text starts level with the model
+  .exercise-layout-text > :first-child {
+    margin-top: 0;
+  }
+}
+
+// Section in an orange box: {: .caution } on the line after its heading, in the Markdown
+.caution-box {
+  margin: 2rem 0 1rem;
+  padding: 1.25rem 1.5rem 0.25rem;
+  border-left: 4px solid $orange;
+  border-radius: var(--bs-border-radius);
+  background-color: tint-color($orange, 88%);
+
+  h2 {
+    margin-top: 0;
+    color: shade-color($orange, 50%);
+  }
+}

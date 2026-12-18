@@ -1,0 +1,23 @@
+{% comment %}
+  Patient model in 3D, drawn by patient-model.js with three.js, to show the movements of an advice.
+  editorial.html includes it right under the title of a page that sets exercise in its front matter.
+  The reader cannot move it.
+  Parameter: exercise, the key of an exercise, whose settings are in docs/_data/exercises/<key>.json
+  (scene, movement, word under the model, title under the card, and the description read by screen readers). Without it, the model stands still, seen from the front.
+{% endcomment %}
+{% assign exercise = nil %}
+{% if include.exercise %}
+  {% assign exercise = site.data.exercises[include.exercise] %}
+  {% unless exercise %}{{ "Unknown exercise: " | append: include.exercise | raise_error }}{% endunless %}
+{% endif %}
+<figure class="patient-model"{% if include.exercise %} data-exercise="{{ include.exercise }}"{% endif %}>
+  <div class="patient-model-card">
+    <div class="patient-model-stage">
+      <canvas class="patient-model-canvas" role="img" aria-label="{{ exercise.description | default: 'Mannequin debout, vu de face, les bras le long du corps.' }}"></canvas>
+    </div>
+    {% comment %}What the patient does at this moment ("Expirez", "Inspirez"), set by patient-model-scene.js from the caption of the exercise. Hidden from screen readers: the text of the page says it.{% endcomment %}
+    {% if exercise.caption %}<p class="patient-model-caption" aria-hidden="true"></p>{% endif %}
+  </div>
+  {% if exercise %}<script type="application/json" class="patient-model-exercise">{{ exercise | jsonify }}</script>{% endif %}
+  {% if exercise.title %}<figcaption class="patient-model-title">{{ exercise.title }}</figcaption>{% endif %}
+</figure>

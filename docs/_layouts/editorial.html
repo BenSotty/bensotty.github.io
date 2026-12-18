@@ -27,10 +27,44 @@
         <div class="row justify-content-center">
           <article class="col-12 col-lg-9 col-xl-8 editorial">
             <div class="editorial-content {{ page.articleType }}">
-              {{ content }}
+              {% if page.exercise %}
+                {% comment %}
+                  A page that sets exercise in its front matter shows the patient model doing it, under its title.
+                  Its first section (h2) goes on the right of the model from md, below it under md; the other
+                  sections follow, as wide as the text. A section whose h2 has the class caution
+                  ({: .caution } on the line after the heading) is shown in an orange box.
+                {% endcomment %}
+                {% assign title = content | split: '</h1>' | first %}
+                {% if content contains '</h1>' %}
+                  {{ title }}</h1>
+                  {% assign text = content | remove_first: title | remove_first: '</h1>' %}
+                {% else %}
+                  {% assign text = content %}
+                {% endif %}
+                {% assign sections = text | split: '<h2' %}
+                <div class="exercise-layout">
+                  <div class="exercise-layout-model">
+                    {% include patient-model.html exercise=page.exercise %}
+                  </div>
+                  <div class="exercise-layout-text">
+                    {{ sections[0] }}
+                    {% if sections.size > 1 %}<h2{{ sections[1] }}{% endif %}
+                  </div>
+                </div>
+                {% for section in sections offset: 2 %}
+                  {% assign heading = section | split: '>' | first %}
+                  {% if heading contains 'class="caution"' %}
+                    <section class="caution-box"><h2{{ section }}</section>
+                  {% else %}
+                    <h2{{ section }}
+                  {% endif %}
+                {% endfor %}
+              {% else %}
+                {{ content }}
+              {% endif %}
             </div>
             <aside class="editorial-cta">
-              <p class="editorial-cta-title">Une question sur votre situation ?</p>
+              <p class="editorial-cta-title">Une question sur votre situation&nbsp;?</p>
               {% if site.data.me.absence.active %}
                 <p>{{ site.data.me.absence.message }}</p>
               {% else %}

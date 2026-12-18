@@ -2,7 +2,8 @@
   "dependencies": {
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.8",
-    "bootstrap-icons": "^1.13.1"
+    "bootstrap-icons": "^1.13.1",
+    "three": "^0.187.0"
   },
   "scripts": {
     "build": "webpack build --mode=production",

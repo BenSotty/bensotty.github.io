@@ -41,6 +41,11 @@ function readAdvice() {
   return readMarkdownPages('conseils');
 }
 
+// Settings of an exercise of the patient model (docs/_data/exercises/<key>.json)
+function readExercise(key) {
+  return JSON.parse(readFileSync(path.join(ROOT, 'docs/_data/exercises', `${key}.json`), 'utf8'));
+}
+
 // Sections of the home page, from the front matter of docs/index.html
 function readHomeSections() {
   const source = readFileSync(path.join(ROOT, 'docs/index.html'), 'utf8');
@@ -52,4 +57,4 @@ function isMobileLayout(page) {
   return page.viewportSize().width < MD;
 }
 
-module.exports = { BUILD_DIR, LG, MD, ROOT, SM, readData, readAdvice, readArticles, readHomeSections, isMobileLayout };
+module.exports = { BUILD_DIR, LG, MD, ROOT, SM, readData, readAdvice, readArticles, readExercise, readHomeSections, isMobileLayout };
