@@ -1,6 +1,6 @@
 // Layout by screen size (Bootstrap breakpoints md = 768px and lg = 992px).
 const { test, expect } = require('@playwright/test');
-const { LG, MD, SM, readAdvice, readArticles, readData, readHomeSections } = require('../helpers');
+const { LG, MD, SM, XL, readAdvice, readArticles, readData, readHomeSections } = require('../helpers');
 
 test('the header shows the right menu for the screen size', async ({ page }) => {
   await page.goto('/');
@@ -102,9 +102,9 @@ test('the "Articles" menu and the short labels follow the screen size', async ({
   }
   await page.keyboard.press('Escape');
 
-  // Sections with a short title show it below lg, so the menu fits on one line
+  // Sections with a short title show it below xl, so the menu fits on one line
   for (const section of readHomeSections().filter((item) => item.short_title)) {
-    const label = width < LG ? section.short_title : section.title;
+    const label = width < XL ? section.short_title : section.title;
 
     await expect(page.locator(`#header-navbar-${section.id}`)).toHaveText(label, { useInnerText: true });
   }

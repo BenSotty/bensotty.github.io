@@ -24,7 +24,7 @@
                 <li class="nav-item">
                   <a id="header-navbar-{{ section.id }}" class="nav-link {% if sectionName == 'booking' %} nav-booking-link {% endif %}" href="#{{ section.id }}">
                     {%- if section.short_title -%}
-                      <span class="d-lg-none">{{ section.short_title }}</span><span class="d-none d-lg-inline">{{ section.title }}</span>
+                      <span class="d-xl-none">{{ section.short_title }}</span><span class="d-none d-xl-inline">{{ section.title }}</span>
                     {%- else -%}
                       {{ section.title }}
                     {%- endif -%}
@@ -79,6 +79,29 @@
                     {% endfor %}
                     <a class="dropdown-item nav-articles-all" href="/articles/">Tous les articles</a>
                   </div>
+                </div>
+              </li>
+              <!-- From lg: the "Conseils" menu, on the right of the "Articles" menu -->
+              <li class="nav-item py-md-1 col-md-auto d-none d-lg-block">
+                <div class="vr d-flex h-100 mx-0 mx-lg-2 text-white"></div>
+              </li>
+              <li class="nav-item dropdown nav-advices-dropdown d-none d-lg-block">
+                <button type="button" class="nav-advices-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span>Conseils <i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end">
+                  <p class="nav-articles-title d-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-lightbulb" aria-hidden="true"></i>
+                    Conseils
+                  </p>
+                  {% for item in site.data.advices %}
+                    {% assign advice = site.pages | where: 'url', item.url | first %}
+                    <a class="dropdown-item nav-advice-dropdown-link" href="{{ advice.url }}">
+                      {{ advice.title }}
+                      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </a>
+                  {% endfor %}
+                  <a class="dropdown-item nav-advices-all" href="/conseils/">Tous les conseils</a>
                 </div>
               </li>
             </ul>

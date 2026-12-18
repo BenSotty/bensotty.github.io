@@ -1,7 +1,7 @@
 // Header menu of the home page: each link scrolls to its section and becomes active.
 // Below md, the links are in the burger menu, which closes before the page scrolls.
 const { test, expect } = require('@playwright/test');
-const { LG, readArticles, readData, readHomeSections, isMobileLayout } = require('../helpers');
+const { LG, readAdvice, readArticles, readData, readHomeSections, isMobileLayout } = require('../helpers');
 
 const sections = readHomeSections();
 
@@ -93,3 +93,32 @@ for (const article of menuArticles) {
     await expect(page.locator('h1')).toBeVisible();
   });
 }
+
+test('from lg, the "Conseils" menu, on the right of the "Articles" menu, lists the advice pages', async ({ page }) => {
+  await page.goto('/');
+
+  const toggle = page.locator('.nav-advices-toggle');
+  if (page.viewportSize().width < LG) {
+    // Below lg, the three dots lead to the advice list
+    await expect(toggle).toBeHidden();
+    return;
+  }
+
+  const articlesBox = await page.locator('.nav-articles-toggle').boundingBox();
+  expect((await toggle.boundingBox()).x).toBeGreaterThan(articlesBox.x + articlesBox.width);
+
+  const advicePages = readData('advices').map((item) => readAdvice().find((advice) => advice.permalink === item.url));
+  await toggle.click();
+  await expect(page.locator('.nav-advice-dropdown-link')).toHaveText(advicePages.map((advice) => advice.title));
+  await page.locator('.nav-advice-dropdown-link').first().click();
+  await expect(page).toHaveURL(new RegExp(`${advicePages[0].permalink}$`));
+});
+
+test('from lg, "Tous les conseils" of the "Conseils" menu leads to the advice list', async ({ page }) => {
+  await page.goto('/');
+  test.skip(page.viewportSize().width < LG, '"Conseils" menu from lg');
+
+  await page.locator('.nav-advices-toggle').click();
+  await page.locator('.nav-advices-dropdown .nav-advices-all').click();
+  await expect(page).toHaveURL(/\/conseils\/$/);
+});

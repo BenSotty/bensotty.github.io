@@ -13,6 +13,9 @@ const MD = 768;
 // Bootstrap lg breakpoint: from here, the hero text is on the left
 const LG = 992;
 
+// Bootstrap xl breakpoint: from here, the sections of the home page menu show their full title
+const XL = 1200;
+
 function readData(name) {
   return parse(readFileSync(path.join(ROOT, 'docs/_data', `${name}.yml`), 'utf8'));
 }
@@ -57,4 +60,4 @@ function isMobileLayout(page) {
   return page.viewportSize().width < MD;
 }
 
-module.exports = { BUILD_DIR, LG, MD, ROOT, SM, readData, readAdvice, readArticles, readExercise, readHomeSections, isMobileLayout };
+module.exports = { BUILD_DIR, LG, MD, ROOT, SM, XL, readData, readAdvice, readArticles, readExercise, readHomeSections, isMobileLayout };
