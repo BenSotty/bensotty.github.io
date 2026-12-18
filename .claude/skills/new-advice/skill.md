@@ -99,7 +99,7 @@ exercise: <clé>
 - **Précautions** : reprends celles de Benjamin. S'il n'en donne pas, reprends celles de la fiche modèle, qui valent pour tout exercice, et signale-le dans le rapport.
 - N'ajoute aucun fait, chiffre ou promesse que Benjamin n'a pas donné. Reste dans le cadre légal de l'ostéopathie : pas de promesse de guérison, pas de diagnostic.
 - Typographie : une espace insécable (U+00A0) avant « : », « ; », « ? » et « ! » dans le texte, pour qu'ils ne passent pas seuls à la ligne.
-- Ne lie pas la fiche aux articles et ne l'ajoute pas à `articles.yml` : les fiches conseils ne sont pas dans le menu, Benjamin envoie leur lien aux patients. Ajoute en revanche son adresse à `docs/_data/advices.yml`, la liste des fiches de la page `/conseils/` (une ligne `- url: /conseils/<slug>`, à la place voulue dans l'ordre des cartes) : un test vérifie que chaque fiche y figure.
+- Ne lie pas la fiche aux articles et ne l'ajoute pas à `articles.yml` : les fiches conseils ne sont pas dans le menu, Benjamin envoie leur lien aux patients. Ajoute en revanche son adresse à `docs/_data/advices.yml`, la liste des fiches de la page `/conseils/` et du footer (une ligne `- url: /conseils/<slug>`, à la place voulue dans l'ordre des cartes) : un test vérifie que chaque fiche y figure.
 
 ## 6. Vérifier
 

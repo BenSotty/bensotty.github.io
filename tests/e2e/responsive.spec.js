@@ -25,7 +25,7 @@ test('the header shows the right menu for the screen size', async ({ page }) => 
   }
 });
 
-test('the footer always lists the articles and shows the booking button', async ({ page }) => {
+test('the footer always lists the articles and the advice pages, and shows the booking button', async ({ page }) => {
   await page.goto('/');
 
   const width = page.viewportSize().width;
@@ -34,6 +34,12 @@ test('the footer always lists the articles and shows the booking button', async 
   await expect(articles).toHaveText(readData('articles').map((article) => article.nav_title));
   for (const article of await articles.all()) {
     await expect(article).toBeVisible();
+  }
+  const advice = page.locator('footer .footer-advices li a');
+  const adviceTitles = Object.fromEntries(readAdvice().map((page) => [page.permalink, page.title]));
+  await expect(advice).toHaveText(readData('advices').map((item) => adviceTitles[item.url]));
+  for (const link of await advice.all()) {
+    await expect(link).toBeVisible();
   }
   // The booking button sits at the bottom of the first column, under the social links
   const booking = page.locator('footer .footer-booking');
@@ -47,7 +53,15 @@ test('the footer always lists the articles and shows the booking button', async 
   if (width < SM) {
     expect(articlesBox.y).toBeGreaterThan(bookingBox.y + bookingBox.height);
   } else {
-    expect(articlesBox.x).toBeGreaterThan(bookingBox.x + bookingBox.width);
+    expect(articlesBox.x).toBeGreaterThanOrEqual(bookingBox.x + bookingBox.width);
+  }
+
+  // Below lg, the advice pages come under the articles; from lg, on their right
+  const adviceBox = await page.locator('footer .footer-advices').boundingBox();
+  if (width < LG) {
+    expect(adviceBox.y).toBeGreaterThan(articlesBox.y + articlesBox.height);
+  } else {
+    expect(adviceBox.x).toBeGreaterThanOrEqual(articlesBox.x + articlesBox.width);
   }
 });
 

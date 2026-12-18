@@ -46,14 +46,29 @@
           </li>
         </ul>
       </div>
-      <div class="footer-articles col-12 col-sm-6 col-lg-4 mb-3">
-        <p class="text-uppercase fw-semibold small opacity-75 mb-3">Articles</p>
-        <ul class="list-unstyled small mb-0">
-          {% for article in site.data.articles %}
-            <li class="mb-2"><a class="link-white" href="{{ article.url }}">{{ article.nav_title }}</a></li>
-          {% endfor %}
-        </ul>
-        <a class="link-white small fw-semibold d-inline-block mt-1" href="/articles/">Tous les articles <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      <!-- Below lg, the advice pages come under the articles; from lg, on their right -->
+      <div class="col-12 col-sm-6 col-lg-8">
+        <div class="row">
+          <div class="footer-articles col-12 col-lg-6 mb-3">
+            <p class="text-uppercase fw-semibold small opacity-75 mb-3">Articles</p>
+            <ul class="list-unstyled small mb-0">
+              {% for article in site.data.articles %}
+                <li class="mb-2"><a class="link-white" href="{{ article.url }}">{{ article.nav_title }}</a></li>
+              {% endfor %}
+            </ul>
+            <a class="link-white small fw-semibold d-inline-block mt-1" href="/articles/">Tous les articles <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="footer-advices col-12 col-lg-6 mb-3">
+            <p class="text-uppercase fw-semibold small opacity-75 mb-3">Conseils</p>
+            <ul class="list-unstyled small mb-0">
+              {% for item in site.data.advices %}
+                {% assign advice = site.pages | where: 'url', item.url | first %}
+                <li class="mb-2"><a class="link-white" href="{{ advice.url }}">{{ advice.title }}</a></li>
+              {% endfor %}
+            </ul>
+            <a class="link-white small fw-semibold d-inline-block mt-1" href="/conseils/">Tous les conseils <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
