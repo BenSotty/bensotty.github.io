@@ -10,10 +10,12 @@
         </button>
         <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
           <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            <!-- Hidden: the headings of the two sections are enough, but screen readers still announce the panel by this title -->
+            <h5 class="offcanvas-title visually-hidden" id="offcanvasNavbarLabel">Menu</h5>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="offcanvas" aria-label="Close"></button>
           </div>
           <div class="offcanvas-body justify-content-end">
+            <p class="nav-menu-heading d-md-none">Sur cette page</p>
             <ul class="navbar-nav">
               {% for item in page.sections %}
                 {% assign sectionName = item[0] %}
@@ -58,19 +60,26 @@
                 </div>
               </li>
             </ul>
-            <div class="nav-articles d-md-none mt-5 p-3 rounded-4">
-              <p class="nav-articles-title d-flex align-items-center gap-2 mb-2">
-                <i class="bi bi-journal-text" aria-hidden="true"></i>
-                Articles
-              </p>
+            <!-- Below md: links to the articles page and to the advice list, in a section of their own -->
+            <div class="nav-editorial d-md-none">
+              <p class="nav-menu-heading">À lire aussi</p>
               <ul class="navbar-nav">
-                {% for article in site.data.articles %}
-                  <li class="nav-item">
-                    <a class="nav-link nav-article-link" href="{{ article.url }}">{{ article.nav_title }}</a>
-                  </li>
-                {% endfor %}
+                <li class="nav-item">
+                  <a class="nav-link nav-articles-all d-flex align-items-center gap-2" href="/articles/">
+                    <i class="bi bi-journal-text" aria-hidden="true"></i>
+                    Articles
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <hr class="my-1 text-gray-600">
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link nav-advices-all d-flex align-items-center gap-2" href="/conseils/">
+                    <i class="bi bi-lightbulb" aria-hidden="true"></i>
+                    Conseils
+                  </a>
+                </li>
               </ul>
-              <a class="nav-articles-all" href="/articles/">Tous les articles <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
           </div>
         </div>

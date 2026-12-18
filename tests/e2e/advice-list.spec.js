@@ -3,7 +3,7 @@
 const { test, expect } = require('@playwright/test');
 const { existsSync } = require('node:fs');
 const path = require('node:path');
-const { LG, ROOT, readAdvice, readData } = require('../helpers');
+const { LG, ROOT, isMobileLayout, readAdvice, readData } = require('../helpers');
 
 const allAdvice = readAdvice();
 const listedUrls = readData('advices').map((item) => item.url);
@@ -62,4 +62,14 @@ test('a click anywhere on an advice card opens its page', async ({ page }) => {
   await page.locator('.editorial-card').first().click({ position: { x: 20, y: 20 } });
   await expect(page).toHaveURL(new RegExp(`${advicePages[0].permalink}$`));
   await expect(page.locator('h1')).toHaveText(advicePages[0].title);
+});
+
+test('the "Conseils" link of the burger menu of the home page leads to the advice list', async ({ page }) => {
+  await page.goto('/');
+  test.skip(!isMobileLayout(page), 'Burger menu only below md');
+
+  await page.locator('.navbar-toggler').click();
+  await page.locator('.nav-editorial .nav-advices-all').click();
+  await expect(page).toHaveURL(/\/conseils\/$/);
+  await expect(page.locator('.editorial-card').first()).toBeVisible();
 });

@@ -12,16 +12,25 @@ test('the header shows the right menu for the screen size', async ({ page }) => 
   if (width < MD) {
     await expect(toggler).toBeVisible();
     await expect(firstLink).toBeHidden();
-    await expect(page.locator('.nav-articles')).toBeHidden();
+    await expect(page.locator('.nav-editorial')).toBeHidden();
 
     await toggler.click();
     await expect(firstLink).toBeVisible();
-    await expect(page.locator('.nav-articles')).toBeVisible();
+    // Two sections: the sections of the page, then only a link to the articles page and one to the advice list
+    await expect(page.locator('#offcanvasNavbar .nav-menu-heading')).toHaveText(['Sur cette page', 'À lire aussi']);
+    await expect(page.locator('.nav-editorial .nav-link')).toHaveText(['Articles', 'Conseils']);
+    await expect(page.locator('.nav-editorial')).toBeVisible();
+    // Everything is aligned on the left
+    const left = (await firstLink.boundingBox()).x;
+    for (const element of await page.locator('#offcanvasNavbar .nav-menu-heading, .nav-editorial .nav-link').all()) {
+      expect(Math.round((await element.boundingBox()).x)).toBe(Math.round(left));
+    }
   } else {
     await expect(toggler).toBeHidden();
     await expect(firstLink).toBeVisible();
-    // The articles block is only for the mobile menu
-    await expect(page.locator('.nav-articles')).toBeHidden();
+    // The headings and the links to the articles page and to the advice list are only for the mobile menu
+    await expect(page.locator('.nav-editorial')).toBeHidden();
+    await expect(page.locator('#offcanvasNavbar .nav-menu-heading').first()).toBeHidden();
   }
 });
 

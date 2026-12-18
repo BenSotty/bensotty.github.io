@@ -68,7 +68,7 @@ test('every article is listed in the "Articles" block of the menu', ({}, testInf
 
 test('the "Articles" menu opens and closes', async ({ page }) => {
   await page.goto('/');
-  test.skip(isMobileLayout(page), '"Articles" menu from md, the burger menu has its own block');
+  test.skip(isMobileLayout(page), '"Articles" menu from md, the burger menu links to the articles page');
 
   const toggle = page.locator('.nav-articles-toggle');
   const menu = page.locator('.nav-articles-dropdown .dropdown-menu');
@@ -85,20 +85,10 @@ test('the "Articles" menu opens and closes', async ({ page }) => {
 for (const article of menuArticles) {
   test(`the link "${article.nav_title}" of the "Articles" menu opens the article`, async ({ page }) => {
     await page.goto('/');
-    test.skip(isMobileLayout(page), '"Articles" menu from md, the burger menu has its own block');
+    test.skip(isMobileLayout(page), '"Articles" menu from md, the burger menu links to the articles page');
 
     await page.locator('.nav-articles-toggle').click();
     await page.locator('.nav-article-dropdown-link', { hasText: article.nav_title }).click();
-    await expect(page).toHaveURL(new RegExp(`${article.url}$`));
-    await expect(page.locator('h1')).toBeVisible();
-  });
-
-  test(`the "Articles" link "${article.nav_title}" of the mobile menu opens the article`, async ({ page }) => {
-    await page.goto('/');
-    test.skip(!isMobileLayout(page), 'Articles block only below md');
-
-    await page.locator('.navbar-toggler').click();
-    await page.locator('.nav-article-link', { hasText: article.nav_title }).click();
     await expect(page).toHaveURL(new RegExp(`${article.url}$`));
     await expect(page.locator('h1')).toBeVisible();
   });

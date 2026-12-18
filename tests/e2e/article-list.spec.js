@@ -61,7 +61,7 @@ test('the menus of the home page lead to the articles page', async ({ page }) =>
 
   if (isMobileLayout(page)) {
     await page.locator('.navbar-toggler').click();
-    await page.locator('.nav-articles .nav-articles-all').click();
+    await page.locator('.nav-editorial .nav-articles-all').click();
   } else {
     await page.locator('.nav-articles-toggle').click();
     await page.locator('.nav-articles-dropdown .nav-articles-all').click();
