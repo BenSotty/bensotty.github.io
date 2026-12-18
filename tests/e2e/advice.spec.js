@@ -1,22 +1,44 @@
 // Advice pages (docs/conseils/, layout editorial.html with editorial_type: advice): the header of the articles with "Conseils" instead of
-// "Articles", only a link to the home page, and the title that moves up into the header on scroll.
+// "Articles", the same site links but no table of contents, and the title that moves up into the header on scroll.
 const { test, expect } = require('@playwright/test');
-const { LG, readAdvice, readExercise } = require('../helpers');
+const { MD, readAdvice, readExercise } = require('../helpers');
+
+// Site links for the screen size: in the header from md, never behind three dots;
+// in the panel of the burger icon below md (opened first)
+async function siteLinks(page) {
+  await expect(page.locator('.editorial-header-more')).toHaveCount(0);
+  if (page.viewportSize().width >= MD) {
+    await expect(page.locator('.editorial-header-menu-btn')).toBeHidden();
+    return page.locator('.editorial-header-nav > a');
+  }
+  await expect(page.locator('.editorial-header-nav')).toBeHidden();
+  await page.locator('.editorial-header-menu-btn').click();
+  await expect(page.locator('.article-toc-offcanvas')).toHaveClass(/show/);
+  return page.locator('.article-menu-links a');
+}
 
 for (const advice of readAdvice()) {
-  test(`${advice.permalink}: the header says "Conseils" and only links to the home page`, async ({ page }) => {
+  test(`${advice.permalink}: the header says "Conseils" and has the site links of an article, without table of contents`, async ({ page }) => {
     await page.goto(advice.permalink);
 
     const label = page.locator('.editorial-header-section');
 
     await expect(label).toHaveText('Conseils');
-    await expect(label).not.toHaveAttribute('href');
-    await expect(page.locator('.editorial-header-menu-btn')).toHaveCount(0);
-    await expect(page.locator('.article-toc-offcanvas')).toHaveCount(0);
-    await expect(page.locator('.editorial-header-nav a')).toHaveText(['Accueil']);
-    await expect(page.locator('.editorial-header-nav a')).toHaveAttribute('href', '/');
-    await expect(page.locator('.editorial-header-nav')).toBeVisible({ visible: page.viewportSize().width >= LG });
+    await expect(label).toHaveAttribute('href', '/conseils/');
     await expect(page.locator('.editorial-header-brand')).toHaveAttribute('href', '/');
+    await expect(page.locator('.editorial-header-toc-btn')).toHaveCount(0);
+    await expect(page.locator('.article-toc')).toHaveCount(0);
+    await expect(page.locator('.article-toc-menu-list')).toHaveCount(0);
+
+    const links = await siteLinks(page);
+
+    await expect(links).toHaveText(['Articles', 'Conseils', 'Accueil']);
+    for (const [index, href] of ['/articles/', '/conseils/', '/'].entries()) {
+      await expect(links.nth(index)).toHaveAttribute('href', href);
+    }
+    if (page.viewportSize().width < MD) {
+      await expect(page.locator('.article-toc-offcanvas .article-menu-heading')).toHaveText(['Sur le site']);
+    }
   });
 
   test(`${advice.permalink}: the title moves up into the header on scroll`, async ({ page }) => {

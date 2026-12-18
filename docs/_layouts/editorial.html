@@ -7,8 +7,8 @@
       editorial_type, set for each folder by the defaults of _config.yml, says which one the page is.
       - An article with more than 2 h2 gets a table of contents (article-toc.js): a box in the text, and
         a button of the header that opens its links in a panel. has_toc is read by editorial-header.html.
-      - An advice page (is_advice) has no table of contents, and its header only links to the home page,
-        with "Conseils" instead of "Articles" (editorial-header.html).
+      - An advice page (is_advice) has no table of contents, and "Conseils" instead of "Articles" in its header
+        (editorial-header.html), which has the same site links as an article.
     {% endcomment %}
     {% assign is_advice = false %}
     {% assign has_toc = false %}

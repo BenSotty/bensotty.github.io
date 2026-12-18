@@ -15,7 +15,8 @@ export function initArticleToc() {
   const panel = document.querySelector('.article-toc-offcanvas');
   const content = document.querySelector('.editorial-content');
 
-  if (!panel || !content) {
+  // Only the articles with a table of contents (has_toc) have its place in the panel; an advice page never does
+  if (!panel || !content || !panel.querySelector('.article-menu-toc')) {
     return;
   }
 

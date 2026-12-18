@@ -6,24 +6,23 @@
     </a>
     <div class="editorial-header-context">
       {% if is_advice %}
-        <span class="editorial-header-section">Conseils</span>
+        <a class="editorial-header-section" href="/conseils/">Conseils</a>
       {% else %}
         <a class="editorial-header-section" href="/articles/">Articles</a>
       {% endif %}
       <div class="editorial-header-title" aria-hidden="true"></div>
     </div>
     {% comment %}
-      In an article, links in the header, separated like the menu of the home page: from md, the button that opens the
-      table of contents of the article ("Dans cet article", article-toc.js), if any; from lg, the articles page, the
-      advice list and the home page; between md and lg, instead, three dots that open a small menu: articles page, advice list, home page.
-      Below md, the burger icon opens the panel.
-      On an advice page (is_advice, set by editorial.html), only the link to the home page, and no burger menu below lg:
-      the logo leads home.
+      In an article or an advice page, links in the header, separated like the menu of the home page: from md, the button
+      that opens the table of contents of an article ("Dans cet article", article-toc.js), if any (never on an advice
+      page); the articles page, the advice list and the home page, from md on an advice page, from lg in an article,
+      where between md and lg three dots instead open a small menu with the same links. Below md, the burger icon opens
+      the panel.
       On the pages that list the articles or the advice pages (is_editorial_list, set by editorial-list.html), from sm,
       the link to the other list ("Conseils" or "Articles") and the home page; below sm, three dots open a small menu
       with the same links.
     {% endcomment %}
-    <nav class="editorial-header-nav d-none {% if is_editorial_list %}d-sm-flex{% elsif is_advice %}d-lg-flex{% else %}d-md-flex{% endif %}" aria-label="Navigation du site">
+    <nav class="editorial-header-nav d-none {% if is_editorial_list %}d-sm-flex{% else %}d-md-flex{% endif %}" aria-label="Navigation du site">
       {% if has_toc %}
         <button class="editorial-header-toc-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#article-toc-offcanvas" aria-controls="article-toc-offcanvas" aria-expanded="false">
           Dans cet article <i class="bi bi-chevron-down" aria-hidden="true"></i>
@@ -37,13 +36,15 @@
           <a class="editorial-header-nav-link" href="/conseils/">Conseils</a>
         {% endif %}
         <div class="vr"></div>
-      {% elsif is_advice == false %}
-        <a class="editorial-header-nav-link d-none d-lg-flex" href="/articles/">Articles</a>
-        <div class="vr d-none d-lg-block"></div>
-        <a class="editorial-header-nav-link d-none d-lg-flex" href="/conseils/">Conseils</a>
-        <div class="vr d-none d-lg-block"></div>
+      {% else %}
+        {% comment %} In an article, between md and lg, the three dots below take their place {% endcomment %}
+        {% unless is_advice %}{% assign from_lg = ' d-none d-lg-flex' %}{% assign vr_from_lg = ' d-none d-lg-block' %}{% endunless %}
+        <a class="editorial-header-nav-link{{ from_lg }}" href="/articles/">Articles</a>
+        <div class="vr{{ vr_from_lg }}"></div>
+        <a class="editorial-header-nav-link{{ from_lg }}" href="/conseils/">Conseils</a>
+        <div class="vr{{ vr_from_lg }}"></div>
       {% endif %}
-      <a class="editorial-header-nav-link{% unless is_editorial_list or is_advice %} d-none d-lg-flex{% endunless %}" href="/">Accueil</a>
+      <a class="editorial-header-nav-link{{ from_lg }}" href="/">Accueil</a>
       {% unless is_editorial_list or is_advice %}
         {% include editorial-header-more.html class="d-lg-none" articles=true advices=true %}
       {% endunless %}
@@ -55,7 +56,7 @@
         {% include editorial-header-more.html class="d-sm-none" advices=true %}
       {% endif %}
     {% endif %}
-    {% unless is_editorial_list or is_advice %}
+    {% unless is_editorial_list %}
       {% comment %}
         Below md, the burger icon of the home page opens the panel: the table of contents, if any, then the site links
       {% endcomment %}
@@ -65,9 +66,10 @@
     {% endunless %}
   </div>
 </header>
-{% unless is_editorial_list or is_advice %}
+{% unless is_editorial_list %}
 {% comment %}
-  Panel on the right, opened by "Dans cet article" from md, by the burger icon below md.
+  Panel on the right, opened by "Dans cet article" from md, by the burger icon below md (an advice page has no
+  table of contents: its panel only has the site links).
   From md: its title, "Dans cet article", then the links of the table of contents (article-toc.js).
   Below md, the style of the burger menu of the home page: no visible title, a heading per section, aligned on the left:
   "Dans cet article" (if any) with the links of the table of contents, then, set apart by a line, "Sur le site",
