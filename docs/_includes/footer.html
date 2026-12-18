@@ -1,7 +1,7 @@
 <footer class="bd-footer py-4 py-md-5 bg-primary-700">
   <div class="container-md py-sm-4 py-md-5 px-sm-4 text-white">
-    <div class="row align-items-center align-items-sm-start">
-      <div class="col col-sm-6 col-lg-4 mb-3">
+    <div class="row">
+      <div class="col-12 col-sm-6 col-lg-4 mb-3">
         {% include logo.html %}
         <ul class="list-unstyled small">
           <li class="mb-2">
@@ -41,9 +41,11 @@
               </a>
             </div>
           </li>
+          <li class="footer-booking mt-3">
+            {% include booking-button.html class="btn-white btn-responsive" %}
+          </li>
         </ul>
       </div>
-      <!-- From sm, the articles take the place of the booking button; from lg, there is room for both -->
       <div class="footer-articles d-none d-sm-block col-sm-6 col-lg-4 mb-3">
         <p class="text-uppercase fw-semibold small opacity-75 mb-3">Articles</p>
         <ul class="list-unstyled small mb-0">
@@ -52,9 +54,6 @@
           {% endfor %}
         </ul>
         <a class="link-white small fw-semibold d-inline-block mt-1" href="/articles/">Tous les articles <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-      </div>
-      <div class="footer-booking col col-lg-4 mb-3 text-end d-sm-none d-lg-block">
-        {% include booking-button.html class="btn-white btn-responsive" %}
       </div>
     </div>
   </div>

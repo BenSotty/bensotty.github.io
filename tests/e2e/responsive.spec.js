@@ -25,7 +25,7 @@ test('the header shows the right menu for the screen size', async ({ page }) => 
   }
 });
 
-test('the footer lists the articles from sm, and keeps the booking button where there is room', async ({ page }) => {
+test('the footer lists the articles from sm, and always shows the booking button', async ({ page }) => {
   await page.goto('/');
 
   const width = page.viewportSize().width;
@@ -37,8 +37,12 @@ test('the footer lists the articles from sm, and keeps the booking button where 
   } else {
     await expect(articles).toHaveText(readData('articles').map((article) => article.nav_title));
   }
-  // Between sm and lg, the articles take the place of the booking button
-  await expect(page.locator('footer .footer-booking')).toBeVisible({ visible: width < SM || width >= LG });
+  // The booking button sits at the bottom of the first column, under the social links
+  const booking = page.locator('footer .footer-booking');
+  await expect(booking).toBeVisible();
+  const socialBox = await page.locator('footer .bi-google').boundingBox();
+  const bookingBox = await booking.boundingBox();
+  expect(bookingBox.y).toBeGreaterThan(socialBox.y + socialBox.height);
 });
 
 test('the "Articles" menu and the short labels follow the screen size', async ({ page }) => {
