@@ -127,31 +127,18 @@ header {
       .offcanvas {
         // Mobile menu only: headings of its two sections, the sections of the page and the links to the rest of the site
         .nav-menu-heading {
-          margin-bottom: .5rem;
-          font-size: 1rem;
-          font-weight: $font-weight-bold;
-          letter-spacing: .05em;
-          text-transform: uppercase;
-          color: $primary-700;
+          @include nav-panel-heading;
         }
 
         // Second section, clearly set apart from the first one
         .nav-editorial {
-          margin-top: .75rem;
-          padding-top: 1.5rem;
-          border-top: 1px solid $primary-500;
+          @include nav-panel-section;
         }
 
         // Mobile menu only (from md, the navbar resets these paddings): with no visible title,
         // the first heading comes closer to the top of the panel
         @include media-breakpoint-down(md) {
-          .offcanvas-header {
-            padding-bottom: 0;
-          }
-
-          .offcanvas-body {
-            padding-top: 0;
-          }
+          @include nav-panel-compact;
         }
 
         &:not(.show) {

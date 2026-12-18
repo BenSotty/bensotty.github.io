@@ -95,8 +95,8 @@ function fillOffcanvas(panel, headings) {
     offcanvas.hide();
   });
 
-  // Above the site links of the panel
-  panel.querySelector('.offcanvas-body').prepend(list);
+  // Under the "Dans cet article" heading of small screens, above the site links of the panel
+  panel.querySelector('.article-menu-toc').append(list);
 }
 
 // Bold link for the last heading that has gone under the header.

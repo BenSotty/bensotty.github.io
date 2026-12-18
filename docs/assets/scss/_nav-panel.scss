@@ -1,0 +1,30 @@
+// Look of the side panels of small screens: the burger menu of the home page (_header.scss)
+// and the panel of the articles (_article-toc.scss).
+
+// Heading of a section of the panel ("Sur cette page", "Dans cet article", "À lire aussi"…)
+@mixin nav-panel-heading {
+  margin-bottom: .5rem;
+  font-size: 1rem;
+  font-weight: $font-weight-bold;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: $primary-700;
+}
+
+// Section clearly set apart from the one above it
+@mixin nav-panel-section {
+  margin-top: .75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $primary-500;
+}
+
+// With no visible title, the first heading comes closer to the top of the panel
+@mixin nav-panel-compact {
+  .offcanvas-header {
+    padding-bottom: 0;
+  }
+
+  .offcanvas-body {
+    padding-top: 0;
+  }
+}

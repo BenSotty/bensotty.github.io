@@ -1,5 +1,5 @@
-// Navigation from the article pages: links to every article and to the home page, in the header from lg,
-// in the panel opened by the burger icon below lg. The articles page only links to the home page.
+// Navigation from the article pages: in the header from lg, links to every article and to the home page;
+// below lg, in the panel opened by the burger icon, links to the articles page, the advice list and the home page.
 const { test, expect } = require('@playwright/test');
 const { LG, SM, readArticles } = require('../helpers');
 
@@ -24,19 +24,38 @@ async function siteLinks(page) {
 }
 
 for (const url of pages) {
-  test(`${url}: links to every article and to the home page`, async ({ page }) => {
+  test(`${url}: links to every article and to the home page, and below lg to the advice list`, async ({ page }) => {
     await page.goto(url);
 
     const links = await siteLinks(page);
-    const allArticles = links.filter({ hasText: 'Tous les articles' });
-    const home = links.filter({ hasText: 'Accueil' });
 
-    await expect(allArticles).toBeVisible();
-    await expect(allArticles).toHaveAttribute('href', '/articles/');
-    await expect(home).toBeVisible();
-    await expect(home).toHaveAttribute('href', '/');
+    if (isLarge(page)) {
+      await expect(links).toHaveText(['Tous les articles', 'Accueil']);
+    } else {
+      await expect(links).toHaveText(['Articles', 'Conseils', 'Accueil']);
+    }
+    await expect(links.and(page.locator('[href="/articles/"]'))).toBeVisible();
+    await expect(links.and(page.locator('[href="/"]'))).toBeVisible();
   });
 }
+
+test('below lg, the panel of an article has the style of the burger menu of the home page', async ({ page }) => {
+  await page.goto(pages[0]);
+  test.skip(isLarge(page), 'Below lg');
+
+  await page.locator('.editorial-header-menu-btn').click();
+  const panel = page.locator('.article-toc-offcanvas');
+  await expect(panel).toHaveClass(/show/);
+  // No visible title: a heading per section, aligned on the left with the links
+  await expect(panel.locator('.offcanvas-title')).toHaveCSS('position', 'absolute');
+  const headings = panel.locator('.article-menu-heading');
+  const hasToc = (await panel.locator('.article-toc-menu-list').count()) > 0;
+  await expect(headings).toHaveText(hasToc ? ['Dans cet article', 'Sur le site'] : ['Sur le site']);
+  const left = Math.round((await panel.locator('.article-menu-links a').first().boundingBox()).x);
+  for (const heading of await headings.all()) {
+    expect(Math.round((await heading.boundingBox()).x)).toBe(left);
+  }
+});
 
 test('the articles page has no burger menu, and its header links to the advice list and to the home page from sm', async ({ page }) => {
   await page.goto('/articles/');
@@ -47,10 +66,13 @@ test('the articles page has no burger menu, and its header links to the advice l
   await expect(page.locator('.editorial-header-nav')).toBeVisible({ visible: page.viewportSize().width >= SM });
 });
 
-for (const [label, target] of [['Tous les articles', /\/articles\/$/], ['Accueil', /\/$/]]) {
-  test(`from an article, "${label}" opens its page`, async ({ page }) => {
+for (const [href, target] of [['/articles/', /\/articles\/$/], ['/conseils/', /\/conseils\/$/], ['/', /\/$/]]) {
+  test(`from an article, the link to ${href} opens its page`, async ({ page }) => {
     await page.goto(pages[0]);
-    await (await siteLinks(page)).filter({ hasText: label }).click();
+
+    const links = await siteLinks(page);
+    test.skip(href === '/conseils/' && isLarge(page), 'From lg, the header of an article does not link to the advice list');
+    await links.and(page.locator(`[href="${href}"]`)).click();
     await expect(page).toHaveURL(target);
   });
 }
