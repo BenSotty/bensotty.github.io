@@ -62,12 +62,26 @@ for (const advice of readAdvice().filter((page) => page.exercise)) {
   test(`${advice.permalink}: the patient models are drawn, and only move with an exercise`, async ({ page }) => {
     // Waits for up to a whole loop for each word of the caption, while other tests draw in 3D too
     test.setTimeout(60000);
+
+    // Errors and warnings of the console (three.js, the browser), shown if a model is not drawn
+    const consoleMessages = [];
+
+    page.on('console', (message) => {
+      if (['error', 'warning'].includes(message.type())) {
+        consoleMessages.push(`${message.type()}: ${message.text()}`);
+      }
+    });
+    page.on('pageerror', (error) => consoleMessages.push(`page error: ${error.message}`));
     await page.goto(advice.permalink);
 
     for (const model of await page.locator('.patient-model').all()) {
       const canvas = model.locator('canvas');
 
-      await expect(model).toHaveAttribute('data-state', 'ready');
+      try {
+        await expect(model).toHaveAttribute('data-state', 'ready');
+      } catch (error) {
+        throw new Error(`${error.message}\n\nConsole:\n${consoleMessages.join('\n') || '(empty)'}`);
+      }
       await model.scrollIntoViewIfNeeded();
       await expect(canvas).toBeVisible();
 

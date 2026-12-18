@@ -13,7 +13,9 @@ export function initPatientModels() {
         drawPatientModel(figure);
       }
     })
-    .catch(() => {
+    .catch((error) => {
+      // The cause, for whoever looks at the console (the tests show it when a model is not drawn)
+      console.error('Patient model:', error);
       for (const figure of figures) {
         figure.dataset.state = 'error';
       }
