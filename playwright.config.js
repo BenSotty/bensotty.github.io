@@ -17,15 +17,7 @@ module.exports = defineConfig({
   },
   projects: [
     { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'] } },
-    {
-      name: 'desktop-firefox',
-      use: {
-        ...devices['Desktop Firefox'],
-        // The CI machine has no graphics card: Chromium draws WebGL (the patient model) in software,
-        // Firefox only when asked to
-        launchOptions: { firefoxUserPrefs: { 'webgl.force-enabled': true } },
-      },
-    },
+    { name: 'desktop-firefox', use: { ...devices['Desktop Firefox'] } },
     { name: 'desktop-webkit', use: { ...devices['Desktop Safari'] } },
     { name: 'mobile-pixel', use: { ...devices['Pixel 7'] } },
     { name: 'mobile-iphone', use: { ...devices['iPhone 14'] } },

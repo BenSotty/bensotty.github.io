@@ -59,7 +59,10 @@ for (const advice of readAdvice()) {
 // one with an exercise plays it in a loop, one without stays still.
 // The reader cannot move them: a drag does not turn a still model.
 for (const advice of readAdvice().filter((page) => page.exercise)) {
-  test(`${advice.permalink}: the patient models are drawn, and only move with an exercise`, async ({ page }) => {
+  test(`${advice.permalink}: the patient models are drawn, and only move with an exercise`, async ({ page, browserName }) => {
+    // On the CI machine, Firefox finds no GL driver to create a WebGL context ("Exhausted GL driver options"),
+    // where Chromium draws in software: the model is checked there by Chromium and WebKit, and by Firefox locally
+    test.skip(!!process.env.CI && browserName === 'firefox', 'No WebGL for Firefox on the CI machine');
     // Waits for up to a whole loop for each word of the caption, while other tests draw in 3D too
     test.setTimeout(60000);
 
