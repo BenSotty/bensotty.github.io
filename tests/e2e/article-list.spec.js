@@ -8,21 +8,21 @@ const listed = readData('articles').map((item) => articles.find((article) => art
 test('the articles page shows a card for every article, in the order of the menu', async ({ page }) => {
   await page.goto('/articles/');
 
-  const cards = page.locator('.article-card');
+  const cards = page.locator('.editorial-card');
 
   await expect(cards).toHaveCount(listed.length);
 
   for (const [index, article] of listed.entries()) {
     const card = cards.nth(index);
 
-    await expect(card.locator('.article-card-link')).toHaveText(article.title);
-    await expect(card.locator('.article-card-link')).toHaveAttribute('href', article.permalink);
+    await expect(card.locator('.editorial-card-link')).toHaveText(article.title);
+    await expect(card.locator('.editorial-card-link')).toHaveAttribute('href', article.permalink);
     if (article.banner) {
-      await expect(card.locator('.article-card-img')).toHaveAttribute('src', article.banner);
+      await expect(card.locator('.editorial-card-img')).toHaveAttribute('src', article.banner);
     }
 
     // The start of the first paragraph, as plain text: no Markdown or call to a source left
-    const intro = await card.locator('.article-card-intro').innerText();
+    const intro = await card.locator('.editorial-card-intro').innerText();
 
     expect(intro.length, `${article.file}: empty summary`).toBeGreaterThan(40);
     expect(intro, `${article.file}: Markdown left in the summary`).not.toMatch(/[[\]*#]|\]\(|\{:/);
@@ -41,7 +41,7 @@ test('the title of the articles page stays out of the header on scroll', async (
 test('a click anywhere on a card opens its article', async ({ page }) => {
   await page.goto('/articles/');
 
-  const card = page.locator('.article-card').first();
+  const card = page.locator('.editorial-card').first();
 
   // On the paper of the drawing, away from the title: the link covers the whole card
   await card.click({ position: { x: 20, y: 20 } });
@@ -68,5 +68,5 @@ test('the menus of the home page lead to the articles page', async ({ page }) =>
   }
 
   await expect(page).toHaveURL(/\/articles\/$/);
-  await expect(page.locator('.article-card').first()).toBeVisible();
+  await expect(page.locator('.editorial-card').first()).toBeVisible();
 });

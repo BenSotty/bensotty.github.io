@@ -1,6 +1,7 @@
-// Page that lists the articles (docs/articles/index.html, _layouts/article-list.html)
+// Pages that list the articles and the advice pages (docs/articles/index.html, docs/conseils/index.html,
+// _layouts/editorial-list.html)
 
-.article-list {
+.editorial-list {
   // Same title as the articles (editorial.scss)
   h1 {
     @include section-title;
@@ -8,7 +9,7 @@
     line-height: 1.2;
   }
 
-  .article-list-lead {
+  .editorial-list-lead {
     max-width: 48rem;
     margin-bottom: 2rem;
 
@@ -16,8 +17,8 @@
   }
 }
 
-// Card of an article (_includes/article-card.html): the whole card is a link
-.article-card {
+// Card of an article or of an advice page (_includes/editorial-card.html): the whole card is a link
+.editorial-card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -38,31 +39,39 @@
     outline-offset: 2px;
   }
 
-  // Same paper as the banner of the articles (_editorial-banner.scss)
-  .article-card-paper {
+  // Picture at the top of the card: the drawing of an article, the patient model of an advice page,
+  // on the white of the card, as on the advice page
+  .editorial-card-media {
     padding: 0.75rem;
-    background:
-      linear-gradient(rgba($white, 0.3), rgba($white, 0.3)),
-      url("../images/articles/banner-paper.webp") center / cover;
     aspect-ratio: 1260 / 740;
   }
 
-  .article-card-img {
+  // Same paper as the banner of the articles (_editorial-banner.scss)
+  .editorial-card-paper {
+    background:
+      linear-gradient(rgba($white, 0.3), rgba($white, 0.3)),
+      url("../images/articles/banner-paper.webp") center / cover;
+
+    .editorial-card-img {
+      mix-blend-mode: multiply;
+    }
+  }
+
+  .editorial-card-img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    mix-blend-mode: multiply;
   }
 
-  .article-card-body {
+  .editorial-card-body {
     display: flex;
     flex: 1;
     flex-direction: column;
     padding: 1.25rem 1.25rem 1rem;
   }
 
-  .article-card-title {
+  .editorial-card-title {
     margin-bottom: 0.75rem;
     line-height: 1.3;
     font-weight: $font-weight-bold;
@@ -70,7 +79,7 @@
     @include font-size(1.25rem);
   }
 
-  .article-card-link {
+  .editorial-card-link {
     color: $primary-800;
     text-decoration: none;
 
@@ -86,13 +95,15 @@
     }
   }
 
-  .article-card-intro {
+  .editorial-card-intro {
     flex: 1;
     margin-bottom: 0.75rem;
     font-size: $font-size-sm;
   }
 
-  .article-card-more {
+  // At the bottom of the card, even without an introduction above it
+  .editorial-card-more {
+    margin-top: auto;
     margin-bottom: 0;
     font-size: $font-size-sm;
     font-weight: 500;
@@ -100,7 +111,7 @@
   }
 }
 
-// How the articles are written: as wide as the grid of cards
+// How the articles are written (articles page only): as wide as the grid of cards
 .article-list-method {
   @include rfs(3rem, margin-top);
 

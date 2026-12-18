@@ -1,0 +1,27 @@
+---
+layout: editorial-list
+permalink: /conseils/
+title: Conseils
+description: "Les conseils donnés en consultation, à retrouver chez vous : exercices de mobilité, d’étirement et de respiration, expliqués pas à pas."
+---
+{% comment %}
+  Every advice page of advices.yml, in its order, as a card (_includes/editorial-card.html): the patient model, the title, no summary.
+  The picture of a page that shows the model is a capture of its first pose, saved as
+  assets/images/conseils/<slug of the page>.webp by .claude/skills/new-advice/card-image.mjs.
+{% endcomment %}
+<h1>Conseils</h1>
+<p class="editorial-list-lead">Ces pages ont pour objectif de vous rappeler ce qui vous a été conseillé en consultation.</p>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+  {% for item in site.data.advices %}
+    {% assign advice = site.pages | where: 'url', item.url | first %}
+    {% assign image = nil %}
+    {% if advice.exercise %}
+      {% assign slug = advice.url | split: '/' | last %}
+      {% assign image = '/assets/images/conseils/' | append: slug | append: '.webp' %}
+    {% endif %}
+    <div class="col">
+      {% include editorial-card.html page=advice image=image more='Voir le conseil' %}
+    </div>
+  {% endfor %}
+</div>

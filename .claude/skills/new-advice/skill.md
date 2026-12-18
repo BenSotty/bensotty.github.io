@@ -99,7 +99,7 @@ exercise: <clé>
 - **Précautions** : reprends celles de Benjamin. S'il n'en donne pas, reprends celles de la fiche modèle, qui valent pour tout exercice, et signale-le dans le rapport.
 - N'ajoute aucun fait, chiffre ou promesse que Benjamin n'a pas donné. Reste dans le cadre légal de l'ostéopathie : pas de promesse de guérison, pas de diagnostic.
 - Typographie : une espace insécable (U+00A0) avant « : », « ; », « ? » et « ! » dans le texte, pour qu'ils ne passent pas seuls à la ligne.
-- Ne lie pas la fiche aux articles et ne l'ajoute pas à `articles.yml` : les fiches conseils ne sont pas dans le menu, Benjamin envoie leur lien aux patients.
+- Ne lie pas la fiche aux articles et ne l'ajoute pas à `articles.yml` : les fiches conseils ne sont pas dans le menu, Benjamin envoie leur lien aux patients. Ajoute en revanche son adresse à `docs/_data/advices.yml`, la liste des fiches de la page `/conseils/` (une ligne `- url: /conseils/<slug>`, à la place voulue dans l'ordre des cartes) : un test vérifie que chaque fiche y figure.
 
 ## 6. Vérifier
 
@@ -108,13 +108,14 @@ exercise: <clé>
 - `node .claude/skills/new-advice/capture.mjs /conseils/<slug> <dossier temporaire>` : une image du mannequin par seconde sur une boucle (`frames.png`), et la page entière sur ordinateur et sur mobile.
 - Regarde `frames.png` toi-même avant de le montrer : le mouvement doit correspondre à la description de Benjamin, rester dans le cadre et ne rien faire d'anatomiquement impossible ; le mot sous l'image doit changer au bon moment. Ajuste les poses, les étapes ou la durée du JSON si besoin, puis recommence.
 - Montre ensuite `frames.png` et les deux captures de page à Benjamin, et ajuste selon ses retours.
+- Une fois le mouvement validé, fais l'image de la carte de la fiche sur la page `/conseils/` : `npm run test:build`, puis `node .claude/skills/new-advice/card-image.mjs /conseils/<slug>`. Elle montre le mannequin dans sa première pose (la position de départ) et s'enregistre dans `docs/assets/images/conseils/<slug>.webp`. Regarde-la : le mannequin entier, avec son ombre, centré. Refais-la à chaque changement de la première pose, de la vue ou de la posture. Puis `npx playwright test advice-list --project=desktop-chromium`.
 
 ## 7. Rapport
 
 Termine par un court résumé en français :
 - le chemin de la fiche, son titre et son adresse ;
 - la clé et le chemin du JSON de l'exercice, avec la vue, la posture, la durée et les poses (en une ligne chacune) ;
-- le chemin des captures ;
+- le chemin des captures et de l'image de la carte ;
 - ce que tu as reformulé ou ajouté (une précaution reprise de la fiche modèle, par exemple), et les mots dont tu n'es pas sûr ;
 - ce que le mannequin ne sait pas encore faire et qui manquerait à la fiche, s'il y en a ;
 - le résultat du lint et des tests.

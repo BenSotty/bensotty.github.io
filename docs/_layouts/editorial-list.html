@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+  {% include head/head.html %}
+  <body class="js-not-loaded">
+    {% comment %}
+      Pages that list the articles (docs/articles/index.html) or the advice pages (docs/conseils/index.html):
+      the header of the editorial pages, without table of contents, and a wider column than an article,
+      for the grid of cards (_includes/editorial-card.html).
+      is_editorial_list: the header has no link to this page, and no burger menu.
+      is_advice, for the advice list (editorial_type: advice, from the defaults of _config.yml): "Conseils" in the header.
+      No .editorial class: the title of the page must not move up into the header on scroll (editorial-header.js).
+    {% endcomment %}
+    {% assign has_toc = false %}
+    {% assign is_editorial_list = true %}
+    {% assign is_advice = false %}
+    {% if page.editorial_type == 'advice' %}{% assign is_advice = true %}{% endif %}
+    {% include editorial-header.html %}
+    <main tabindex="0">
+      <div class="container min-vh-100 py-4 py-md-5">
+        <div class="row justify-content-center">
+          <div class="col-12 col-xxl-10 editorial-list">
+            {{ content }}
+          </div>
+        </div>
+      </div>
+    </main>
+    {% include footer.html %}
+  </body>
+</html>

@@ -1,0 +1,42 @@
+{% comment %}
+  Card of an editorial page, on the pages that list them (_layouts/editorial-list.html). The whole card is a link to the page.
+  Parameters:
+  - page: the article or the advice page;
+  - image: path of the picture at the top of the card, 1260 × 740 (optional);
+  - paper: true to put the picture over the paper texture, as the banner of an article (its drawing has no background);
+  - intro: true to show the first 30 words of the introduction (the paragraph right after the title of the page).
+    The content of the page may not be rendered yet: markdownify turns it into HTML in any case.
+    The calls to the sources (<sup>…</sup>) are removed, and a "." or "," is not left before the "…";
+  - more: the words at the bottom of the card ("Lire l’article", "Voir le conseil").
+{% endcomment %}
+{% assign card_page = include.page %}
+{% if include.intro %}
+  {% assign intro_html = card_page.content | markdownify | split: '</h1>' | last | split: '</p>' | first %}
+  {% assign intro_parts = intro_html | split: '<sup' %}
+  {% capture intro_text %}{% for part in intro_parts %}{% if forloop.first %}{{ part }}{% else %}{{ part | split: '</sup>' | last }}{% endif %}{% endfor %}{% endcapture %}
+  {% assign intro_words = intro_text | strip_html | strip_newlines | split: ' ' %}
+  {% assign intro = intro_words | join: ' ' %}
+  {% if intro_words.size > 30 %}
+    {% assign intro = intro_words | slice: 0, 30 | join: ' ' %}
+    {% assign intro_last = intro | slice: -1 %}
+    {% if '.,;:' contains intro_last %}
+      {% assign intro_length = intro | size | minus: 1 %}
+      {% assign intro = intro | slice: 0, intro_length %}
+    {% endif %}
+    {% assign intro = intro | append: '…' %}
+  {% endif %}
+{% endif %}
+<article class="editorial-card">
+  {% if include.image %}
+    <div class="editorial-card-media{% if include.paper %} editorial-card-paper{% endif %}">
+      <img class="editorial-card-img" src="{{ include.image | relative_url }}" alt="" width="1260" height="740">
+    </div>
+  {% endif %}
+  <div class="editorial-card-body">
+    <h2 class="editorial-card-title">
+      <a class="editorial-card-link" href="{{ card_page.url }}">{{ card_page.title }}</a>
+    </h2>
+    {% if include.intro %}<p class="editorial-card-intro">{{ intro }}</p>{% endif %}
+    <p class="editorial-card-more" aria-hidden="true">{{ include.more }} <i class="bi bi-arrow-right"></i></p>
+  </div>
+</article>
