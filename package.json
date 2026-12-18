@@ -38,6 +38,6 @@
     "yaml": "^2.9.1"
   },
   "simple-git-hooks": {
-    "pre-commit": "npm run lint && npx playwright test --project=desktop-chromium --project=mobile-pixel"
+    "pre-commit": "node tests/pre-commit.mjs"
   }
 }
