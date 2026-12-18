@@ -7,14 +7,14 @@
   "caption": { "angle": "arms", "forward": "Expirez", "backward": "Inspirez" },
   "poses": {
     "flexion": {
-      "spine": { "lumbar": 4, "thoracic": 28, "cervical": 30 },
+      "spine": { "lumbar": 4, "thoracic": 20, "cervical": 30 },
       "arms": 80,
-      "elbows": 3
+      "elbows": 0
     },
     "extension": {
       "spine": { "lumbar": -3, "thoracic": -14, "cervical": -30 },
       "arms": -40,
-      "elbows": 3
+      "elbows": 0
     }
   },
   "steps": [

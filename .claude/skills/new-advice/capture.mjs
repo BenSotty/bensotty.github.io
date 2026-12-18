@@ -1,7 +1,7 @@
 // Captures the patient model of an advice page, to check its movement before showing it to Benjamin.
 // Usage: node .claude/skills/new-advice/capture.mjs <permalink> [output folder]
 // Needs the test site, built by `npm run test:build`. Serves it on port 4100, then saves in the output folder:
-// - frames.png: one image of the model per second over one loop, with the word under it;
+// - frames.png: one image of the model per second over one loop (at least 8, for a short loop), with the word under it;
 // - page-desktop.png and page-mobile.png: the whole page, on a large screen and on a phone.
 import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
@@ -43,12 +43,16 @@ try {
   const duration = Number(JSON.parse(await page.locator('.patient-model-exercise').textContent()).duration) || 8;
   const frames = [];
 
-  for (let second = 0; second < Math.ceil(duration); second++) {
-    const file = `frame-${second}.png`;
+  const count = Math.max(8, Math.ceil(duration));
+  const start = Date.now();
 
+  for (let index = 0; index < count; index++) {
+    const file = `frame-${index}.png`;
+    const time = (index * duration) / count;
+
+    await page.waitForTimeout(Math.max(0, start + time * 1000 - Date.now()));
     await model.locator('.patient-model-card').screenshot({ path: path.join(output, file) });
-    frames.push(`<figure><img src="${file}"><figcaption>${second} s</figcaption></figure>`);
-    await page.waitForTimeout(1000);
+    frames.push(`<figure><img src="${file}"><figcaption>${Number(time.toFixed(2))} s</figcaption></figure>`);
   }
   await page.screenshot({ path: path.join(output, 'page-desktop.png'), fullPage: true });
 

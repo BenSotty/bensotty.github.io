@@ -1,0 +1,29 @@
+{
+  "title": "Balancement de la jambe d’avant en arrière en position debout",
+  "description": "Mannequin debout, vu de profil. Appuyé sur la jambe gauche, le genou un peu fléchi, il balance sa jambe droite, la plus proche, d’avant en arrière, le genou un peu plié vers l’avant, en boucle. Le bassin et le bas du dos suivent le mouvement de la jambe.",
+  "view": "profile-right",
+  "posture": "standing",
+  "duration": 2,
+  "poses": {
+    "forward": {
+      "pelvis": -12,
+      "spine": { "lumbar": 11 },
+      "legs": { "right": { "hip": 95, "knee": 20 }, "left": { "hip": 4, "knee": 8 } }
+    },
+    "down": {
+      "legs": { "right": { "hip": 0, "knee": 15 }, "left": { "hip": 4, "knee": 8 } }
+    },
+    "backward": {
+      "pelvis": 16,
+      "spine": { "lumbar": -13 },
+      "legs": { "right": { "hip": -65, "knee": 5 }, "left": { "hip": 4, "knee": 8 } }
+    }
+  },
+  "steps": [
+    { "at": 0, "pose": "forward" },
+    { "at": 30, "pose": "down", "ease": "in" },
+    { "at": 50, "pose": "backward", "ease": "out" },
+    { "at": 70, "pose": "down", "ease": "in" },
+    { "at": 100, "pose": "forward", "ease": "out" }
+  ]
+}

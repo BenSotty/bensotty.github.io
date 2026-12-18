@@ -3,7 +3,14 @@
 // Each exercise has its settings in docs/_data/exercises/<key>.json, written in the figure by patient-model.html:
 // - view: "front", or "profile-right" (seen from the side, looking to the right of the screen);
 // - posture: "standing", or "seated" (on a stool, hips and knees at 90°, feet on the ground);
-// - duration of the loop (s), poses, and steps: the pose to reach at each moment of the loop (% of the duration);
+// - poses: in degrees, the tilt of the pelvis, the spine by region, both arms, both elbows, both wrists, and each leg ("right", "left":
+//   the right leg is the one nearest to the camera in "profile-right"), with the flexion of its hip and its knee.
+//   They are added to the natural stance of the posture: the curves of the back (lumbar lordosis, thoracic
+//   kyphosis, cervical lordosis), elbows and wrists slightly bent, and the hips and knees of the posture;
+// - duration of the loop (s), poses, and steps: the pose to reach at each moment of the loop (% of the duration),
+//   and how to reach it ("ease"): "in-out" by default, slow at both ends; "in", faster and faster, as a leg
+//   that falls; "out", slower and slower, as a leg that rises. An "in" step followed by an "out" step goes on
+//   without stopping, at the same speed, when their durations are in the ratio of their angles;
 // - caption: the word under the model, which follows the sign of an angle of the pose ("arms", or a region of
 //   the spine): "forward" while it is positive, "backward" while it is negative.
 // Without an exercise, the model stands still, seen from the front.
@@ -38,11 +45,36 @@ const VIEWS = {
   'profile-right': { yaw: -Math.PI / 2 }
 };
 
-// Height of the hips above the ground, point the camera looks at, and its distance
+// Height of the hips above the ground, point the camera looks at, its distance, and the natural stance
+// (degrees), to which the angles of the poses are added: the flexion of the hips and the knees, and the curves
+// of the back. "pelvis" tilts the base of the spine forward, as the sacrum; the lumbar lordosis (negative)
+// then brings it back, the thoracic kyphosis (positive) forward, and the cervical lordosis (negative) puts the
+// head upright: their sum is 0. Seated, the pelvis tilts less forward, and the lordoses are flatter.
 const POSTURES = {
-  standing: { hipHeight: 0.95, target: [0, 0.88, 0], distance: 3.9 },
-  seated: { hipHeight: 0.508, target: [0, 0.76, 0.12], distance: 2.75 }
+  standing: {
+    hipHeight: 0.95,
+    target: [0, 0.88, 0],
+    distance: 3.9,
+    hips: 0,
+    knees: 0,
+    spine: { pelvis: 14, lumbar: -28, thoracic: 32, cervical: -18 }
+  },
+  seated: {
+    hipHeight: 0.508,
+    target: [0, 0.76, 0.12],
+    distance: 2.75,
+    hips: 90,
+    knees: 90,
+    spine: { pelvis: 6, lumbar: -14, thoracic: 26, cervical: -18 }
+  }
 };
+
+// Elbows and wrists never locked: slight bend at rest (degrees), to which those of the poses are added.
+// The wrists bend the hands toward the palm, which faces the thigh when the arms hang.
+const RELAXED = { elbows: 12, wrists: 12 };
+
+// The legs of the model, in the order addModel builds them: its right leg is on the -x side
+const LEG_SIDES = ['right', 'left'];
 
 // Spine, from the bottom (L5) to the top (C1): number of segments and height of each
 const SPINE_REGIONS = [
@@ -51,27 +83,53 @@ const SPINE_REGIONS = [
   { zone: 'cervical', count: 7, height: 0.018 }
 ];
 
-// Arms hanging along the body: angle forward from the vertical, and slight bend of the elbows (radians)
-const ARMS_DOWN = { spine: {}, arms: 0.04, elbows: 0.18 };
+// Arms hanging along the body, slightly forward from the vertical (radians)
+const ARMS_DOWN = { spine: {}, arms: 0.04 };
+
+// Ways to go from one pose to the next, from a progress from 0 to 1 between two steps. "in" and "out" are
+// cubic: the speed changes a lot, from almost still at one end to three times the mean speed at the other.
+const EASINGS = {
+  'in-out': (mix) => MathUtils.smoothstep(mix, 0, 1),
+  in: (mix) => mix ** 3,
+  out: (mix) => 1 - (1 - mix) ** 3
+};
 
 // Pose of the model at a progress from 0 to 1 of the loop of an exercise (docs/_data/exercises/<key>.json):
-// between two steps, it goes smoothly from the pose of the first to the pose of the second.
-// A pose gives, in degrees: the angle of each region of the spine, shared by its vertebrae (positive:
-// flexion, bending forward), the angle of the arms from the vertical (positive: forward), the bend of the elbows.
+// between two steps, it goes from the pose of the first to the pose of the second, with the easing of the second.
+// A pose gives, in degrees: the tilt of the pelvis (positive: forward, anteversion; negative: backward,
+// retroversion), which carries the spine but not the legs, the angle of each region of the spine, shared by its vertebrae (positive:
+// flexion, bending forward), the angle of the arms from the vertical (positive: forward), the bend of the elbows
+// and of the wrists, and for each leg, the flexion of its hip (positive: the thigh goes forward; negative: backward, in extension)
+// and of its knee (positive: the shin goes backward).
 function poseAt(exercise, progress) {
   const at = progress * 100;
   const steps = exercise.steps;
   const next = Math.max(1, steps.findIndex((step) => step.at > at));
   const from = exercise.poses[steps[next - 1].pose];
   const to = exercise.poses[steps[next].pose];
-  const mix = MathUtils.smoothstep(at, steps[next - 1].at, steps[next].at);
+  const ease = EASINGS[steps[next].ease] || EASINGS['in-out'];
+  const mix = ease(MathUtils.clamp((at - steps[next - 1].at) / (steps[next].at - steps[next - 1].at), 0, 1));
   const angle = (start, end) => MathUtils.lerp(start || 0, end || 0, mix) * DEG;
   const spine = {};
+  const legs = {};
 
   for (const { zone } of SPINE_REGIONS) {
     spine[zone] = angle(from.spine?.[zone], to.spine?.[zone]);
   }
-  return { spine, arms: angle(from.arms, to.arms), elbows: angle(from.elbows, to.elbows) };
+  for (const side of LEG_SIDES) {
+    legs[side] = {
+      hip: angle(from.legs?.[side]?.hip, to.legs?.[side]?.hip),
+      knee: angle(from.legs?.[side]?.knee, to.legs?.[side]?.knee)
+    };
+  }
+  return {
+    pelvis: angle(from.pelvis, to.pelvis),
+    spine,
+    arms: angle(from.arms, to.arms),
+    elbows: angle(from.elbows, to.elbows),
+    wrists: angle(from.wrists, to.wrists),
+    legs
+  };
 }
 
 const MAX_FPS = 30;
@@ -115,10 +173,9 @@ export function drawPatientModel(figure) {
   addLights(scene, view.yaw);
   addFloor(scene);
 
-  const model = addModel(scene, framing.hipHeight);
+  const model = addModel(scene, framing.hipHeight, framing);
 
   if (posture === 'seated') {
-    sit(model);
     addStool(scene, framing.hipHeight);
   }
 
@@ -267,8 +324,8 @@ function joint(parent, [x, y, z] = [0, 0, 0]) {
   return group;
 }
 
-// The model faces +z. Returns its joints, to pose it.
-function addModel(scene, hipHeight) {
+// The model faces +z. Returns its joints, to pose it, and the natural stance of its posture (radians).
+function addModel(scene, hipHeight, posture) {
   materials ??= modelMaterials();
 
   const { body, joints } = materials;
@@ -286,7 +343,7 @@ function addModel(scene, hipHeight) {
     part(knee, body, [0.052, 0.19, 0.054], [0, -0.205, 0]);
     part(ankle, joints, [0.034, 0.034, 0.034]);
     part(ankle, body, [0.046, 0.03, 0.115], [0, -0.058, 0.05]);
-    legs.push({ hip, knee });
+    legs.push({ hip, knee, side: LEG_SIDES[legs.length] });
   }
 
   const pelvis = joint(root);
@@ -299,7 +356,15 @@ function addModel(scene, hipHeight) {
   part(head, body, [0.095, 0.118, 0.105], [0, 0.11, 0.035]);
   part(head, body, [0.02, 0.026, 0.022], [0, 0.095, 0.142]);
 
-  return { legs, vertebrae, arms: addArms(shoulders) };
+  const stance = {
+    hips: posture.hips * DEG,
+    knees: posture.knees * DEG,
+    elbows: RELAXED.elbows * DEG,
+    wrists: RELAXED.wrists * DEG,
+    spine: Object.fromEntries(Object.entries(posture.spine).map(([zone, angle]) => [zone, angle * DEG]))
+  };
+
+  return { legs, pelvis, vertebrae, arms: addArms(shoulders), stance };
 }
 
 // Vertebrae, each one in the joint of the one below. Returns them, the top one,
@@ -361,19 +426,15 @@ function addArms(shoulders) {
     part(shoulder, body, [0.05, 0.15, 0.052], [0, -0.165, 0]);
     part(elbow, joints, [0.038, 0.038, 0.038]);
     part(elbow, body, [0.04, 0.13, 0.042], [0, -0.145, 0]);
-    part(elbow, body, [0.034, 0.06, 0.02], [0, -0.33, 0]);
-    arms.push({ shoulder, elbow, side });
+
+    const wrist = joint(elbow, [0, -0.285, 0]);
+
+    // Hand, flat, the palm toward the thigh
+    part(wrist, body, [0.02, 0.06, 0.034], [0, -0.05, 0]);
+    arms.push({ shoulder, elbow, wrist, side });
   }
 
   return arms;
-}
-
-// Seated: thighs forward (hips at 90°), shins straight down (knees at 90°), feet flat on the ground
-function sit(model) {
-  for (const { hip, knee } of model.legs) {
-    hip.rotation.x = -Math.PI / 2;
-    knee.rotation.x = Math.PI / 2;
-  }
 }
 
 // Stool, with no back, under the thighs and the pelvis of the seated model
@@ -391,22 +452,36 @@ function addStool(scene, hipHeight) {
   }
 }
 
-// Bends the spine, and turns the arms from the vertical. The arms keep their angle to the ground
+// Bends the spine from the natural curves of the posture, and turns the arms from the vertical. The arms keep their angle to the ground
 // whatever the bend of the back, as when the patient holds them still in space.
 const parentRotation = new Quaternion();
 const armRotation = new Quaternion();
 const armEuler = new Euler();
 
-function applyPose(scene, model, { spine, arms, elbows }) {
-  for (const { segment, region } of model.vertebrae) {
-    segment.rotation.x = (spine[region.zone] || 0) / region.count;
+function applyPose(scene, model, { pelvis = 0, spine, arms, elbows = 0, wrists = 0, legs }) {
+  const { stance } = model;
+
+  // Turns around the hips: the pelvis and the spine move, the legs keep their angles
+  model.pelvis.rotation.x = pelvis;
+  model.vertebrae.forEach(({ segment, region }, index) => {
+    const curve = (stance.spine[region.zone] + (spine[region.zone] || 0)) / region.count;
+
+    // The first lumbar vertebra also carries the forward tilt of the base of the spine
+    segment.rotation.x = curve + (index === 0 ? stance.spine.pelvis : 0);
+  });
+  // Seated: thighs forward (hips at 90°), shins straight down (knees at 90°), feet flat on the ground
+  for (const { hip, knee, side } of model.legs) {
+    hip.rotation.x = -(stance.hips + (legs?.[side]?.hip || 0));
+    knee.rotation.x = stance.knees + (legs?.[side]?.knee || 0);
   }
 
   scene.updateMatrixWorld(true);
-  for (const { shoulder, elbow, side } of model.arms) {
+  for (const { shoulder, elbow, wrist, side } of model.arms) {
     shoulder.parent.getWorldQuaternion(parentRotation);
     armRotation.setFromEuler(armEuler.set(-arms, 0, side * 0.09, 'YXZ'));
     shoulder.quaternion.copy(parentRotation.invert().multiply(armRotation));
-    elbow.rotation.x = -elbows;
+    elbow.rotation.x = -(stance.elbows + elbows);
+    // Toward the palm, which faces the middle of the body: +x for the right hand, -x for the left one
+    wrist.rotation.z = -side * (stance.wrists + wrists);
   }
 }

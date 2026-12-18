@@ -29,9 +29,12 @@ Le mannequin est dessiné par `docs/assets/js/components/patient-model-scene.js`
 - **mouvements**, en degrés :
   - la colonne, par région : `lumbar` (5 lombaires), `thoracic` (12 dorsales), `cervical` (7 cervicales). Positif : flexion, on se penche en avant ; négatif : extension. L'angle d'une région est partagé entre ses vertèbres, ce qui arrondit le dos progressivement. Les cervicales portent la tête : leur flexion baisse la tête, leur extension la relève ;
   - `arms` : les deux bras ensemble, angle depuis la verticale. Positif : vers l'avant (90 : à l'horizontale devant soi) ; négatif : vers l'arrière. Les bras gardent leur angle par rapport au sol, quelle que soit la flexion du dos ;
-  - `elbows` : la flexion des deux coudes.
+  - `elbows` : la flexion des deux coudes ;
+  - `wrists` : la flexion des deux poignets, vers la paume ;
+  - `pelvis` : la bascule du bassin, positive vers l'avant (antéversion), négative vers l'arrière (rétroversion). Elle emporte la colonne mais pas les jambes : compense-la par les lombaires pour garder le tronc droit ;
+  - `legs` : pour chaque jambe (`right`, la plus proche en vue de profil, et `left`), la flexion de la hanche (`hip`, positif vers l'avant, négatif en extension) et du genou (`knee`).
 
-Si le mouvement demande autre chose (rotation ou inclinaison latérale du tronc, un bras différent de l'autre, bras écartés sur les côtés, jambes qui bougent, posture allongée, à quatre pattes ou à genoux, vue de dos, de trois quarts ou de profil vers la gauche…), **arrête-toi avant d'écrire la fiche**. Explique à Benjamin ce que le mannequin ne sait pas encore faire et ce qu'il faudrait ajouter au moteur, puis attends son accord. Ne détourne pas un mouvement existant pour en imiter un autre. Une fois d'accord, ajoute la capacité au moteur de façon générale (elle servira à d'autres exercices), documente-la dans le commentaire en tête de `patient-model-scene.js` et dans « Patient model » de `CLAUDE.md`, puis reprends ici.
+Si le mouvement demande autre chose (rotation ou inclinaison latérale du tronc, un bras différent de l'autre, bras écartés sur les côtés, jambes écartées sur les côtés, posture allongée, à quatre pattes ou à genoux, vue de dos, de trois quarts ou de profil vers la gauche…), **arrête-toi avant d'écrire la fiche**. Explique à Benjamin ce que le mannequin ne sait pas encore faire et ce qu'il faudrait ajouter au moteur, puis attends son accord. Ne détourne pas un mouvement existant pour en imiter un autre. Une fois d'accord, ajoute la capacité au moteur de façon générale (elle servira à d'autres exercices), documente-la dans le commentaire en tête de `patient-model-scene.js` et dans « Patient model » de `CLAUDE.md`, puis reprends ici.
 
 ## 3. Choisir les noms
 
@@ -48,10 +51,10 @@ Crée `docs/_data/exercises/<clé>.json`, sur le modèle de `thoracic-mob-flex-e
 - `duration` : la durée d'une boucle, en secondes. Pars du rythme décrit par Benjamin (respiration, temps de maintien) : environ 10 secondes pour un aller-retour lent avec deux temps de maintien ;
 - `caption` (facultatif) : le mot sous le mannequin. `forward` s'affiche tant que l'angle choisi (`angle` : `arms`, ou une région de la colonne) est positif, `backward` tant qu'il est négatif. Pour un exercice rythmé par la respiration : `Expirez` et `Inspirez`, dans le sens décrit par Benjamin ;
 - `poses` : chaque position nommée, avec ses angles en degrés (une valeur absente vaut 0) ;
-- `steps` : la pose à atteindre à chaque moment de la boucle, en % de la durée (`at`, de 0 à 100). Entre deux étapes, le mannequin passe en douceur d'une pose à l'autre ; deux étapes de suite sur la même pose font un temps de maintien. La boucle doit finir sur la pose du début.
+- `steps` : la pose à atteindre à chaque moment de la boucle, en % de la durée (`at`, de 0 à 100). Entre deux étapes, le mannequin passe en douceur d'une pose à l'autre, lentement au départ et à l'arrivée. Une étape peut le changer avec `ease` : `in`, de plus en plus vite (une jambe qui descend), `out`, de plus en plus lentement (une jambe qui remonte). Une étape `in` suivie d'une étape `out` s'enchaînent sans s'arrêter, si leurs durées sont dans le rapport de leurs angles (voir `psoas-relax-leg-swing-standing.json`) ; deux étapes de suite sur la même pose font un temps de maintien. La boucle doit finir sur la pose du début.
 - Pour un mannequin immobile, mets une seule pose et deux étapes, à 0 et à 100, sur cette pose.
 
-Garde des amplitudes réalistes et modérées : le mannequin montre le mouvement à un patient, il ne pousse pas à l'extrême. Les amplitudes de la fiche modèle donnent l'ordre de grandeur (dorsales : 28° en flexion, -14° en extension).
+Garde des amplitudes réalistes et modérées : le mannequin montre le mouvement à un patient, il ne pousse pas à l'extrême. Les angles des poses s'ajoutent à la position naturelle du mannequin : les courbures du dos (lordose lombaire, cyphose dorsale, lordose cervicale, moins marquées assis), les coudes et les poignets un peu pliés. Les amplitudes de la fiche modèle donnent l'ordre de grandeur (dorsales : 20° en flexion, -14° en extension).
 
 ## 5. Écrire la fiche
 
@@ -105,7 +108,7 @@ exercise: <clé>
 
 - `npm run lint` : il construit aussi le site de test. Corrige toute erreur dans le fichier source. Une clé d'exercice inconnue arrête le build avec « Unknown exercise ».
 - `npx playwright test advice responsive --project=desktop-chromium --project=mobile-pixel` : les tests des fiches (mannequin dessiné, qui bouge, mots sous l'image, titre) et des débordements. Ne lance pas toute la suite.
-- `node .claude/skills/new-advice/capture.mjs /conseils/<slug> <dossier temporaire>` : une image du mannequin par seconde sur une boucle (`frames.png`), et la page entière sur ordinateur et sur mobile.
+- `node .claude/skills/new-advice/capture.mjs /conseils/<slug> <dossier temporaire>` : une image du mannequin par seconde sur une boucle, au moins 8 pour une boucle courte (`frames.png`), et la page entière sur ordinateur et sur mobile.
 - Regarde `frames.png` toi-même avant de le montrer : le mouvement doit correspondre à la description de Benjamin, rester dans le cadre et ne rien faire d'anatomiquement impossible ; le mot sous l'image doit changer au bon moment. Ajuste les poses, les étapes ou la durée du JSON si besoin, puis recommence.
 - Montre ensuite `frames.png` et les deux captures de page à Benjamin, et ajuste selon ses retours.
 - Une fois le mouvement validé, fais l'image de la carte de la fiche sur la page `/conseils/` : `npm run test:build`, puis `node .claude/skills/new-advice/card-image.mjs /conseils/<slug>`. Elle montre le mannequin dans sa première pose (la position de départ) et s'enregistre dans `docs/assets/images/conseils/<slug>.webp`. Regarde-la : le mannequin entier, avec son ombre, centré. Refais-la à chaque changement de la première pose, de la vue ou de la posture. Puis `npx playwright test advice-list --project=desktop-chromium`.
