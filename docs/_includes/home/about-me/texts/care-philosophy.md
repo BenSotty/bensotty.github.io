@@ -9,7 +9,7 @@ Dans ma pratique, je m’intéresse à la personne dans sa globalité. Pour trai
 
 ## Vous donner les moyens d’agir
 
-Votre prise en charge ne s’arrête pas nécessairement à la consultation. Lorsque c’est utile, je vous propose des exercices, des étirements ou des conseils adaptés à votre situation. Ils vous donnent des outils pour mieux gérer vos symptômes au quotidien, entre les consultations.
+Votre prise en charge ne s’arrête pas nécessairement à la consultation. Lorsque c’est utile, je vous propose des exercices, des [étirements](/articles/utilite-des-etirements) ou des conseils adaptés à votre situation. Ils vous donnent des outils pour mieux gérer vos symptômes au quotidien, entre les consultations.
 
 ## Des décisions guidées par les données scientifiques
 

@@ -60,7 +60,7 @@ La bonne nouvelle, c’est que de petits gestes, répétés souvent, font une vr
 
 C’est le réflexe le plus important : interrompre souvent le temps passé assis a un effet bénéfique sur la santé<sup>[10](#source-10)</sup>. Le conseil courant est de faire une pause de 5 à 10 minutes toutes les 2 heures<sup>[2](#source-2)</sup>. Si vous le pouvez, faites mieux : levez-vous toutes les heures, même quelques minutes, pour vous dégourdir les jambes<sup>[4](#source-4)</sup>. Des pauses très courtes, d’une à cinq minutes, sont aussi conseillées, même si l’on manque encore de preuves sur leur effet<sup>[1](#source-1)</sup>.
 
-Profitez-en pour marcher quelques minutes et vous étirer<sup>[9](#source-9)</sup>. Quelques idées faciles :
+Profitez-en pour marcher quelques minutes et vous [étirer](/articles/utilite-des-etirements)<sup>[9](#source-9)</sup>. Quelques idées faciles :
 - aller boire un verre d’eau ou saluer un collègue<sup>[4](#source-4)</sup> ;
 - tenir vos réunions debout, ou en marchant<sup>[4](#source-4)</sup> ;
 - prendre les escaliers plutôt que l’ascenseur<sup>[2](#source-2)</sup> ;

@@ -11,7 +11,8 @@ for (const article of readArticles()) {
   test(`article ${article.file} shows its title and all its sections`, async ({ page }) => {
     await page.goto(article.permalink);
 
-    await expect(page).toHaveTitle(new RegExp(`^${article.title}`));
+    // The title may contain regular expression characters, such as « ? »
+    await expect(page).toHaveTitle(new RegExp(`^${article.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
     await expect(page.locator('h1')).toHaveText(article.title);
     await expect(page.locator('.editorial-content h2')).toHaveCount(article.h2Count);
     expect(await page.locator('meta[name="description"]').getAttribute('content')).toBe(article.description);
